@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatCount, formatLongDate, formatPercent, formatShortDate } from "./format";
+import {
+  formatCount,
+  formatDate,
+  formatDays,
+  formatLongDate,
+  formatPercent,
+  formatShortDate,
+} from "./format";
 
 describe("format", () => {
   const date = new Date(2026, 11, 3);
@@ -20,5 +27,15 @@ describe("format", () => {
   it("menambah nol di depan angka satuan", () => {
     expect(formatCount(6)).toBe("06");
     expect(formatCount(12)).toBe("12");
+  });
+
+  it("menulis tanggal tanpa nama hari", () => {
+    expect(formatDate(new Date(2026, 11, 31))).toBe("31 December 2026");
+  });
+
+  it("menulis jumlah hari, tunggal untuk 1 hari", () => {
+    expect(formatDays(1)).toBe("1 day");
+    expect(formatDays(6)).toBe("6 days");
+    expect(formatDays(0.5)).toBe("0.5 days");
   });
 });

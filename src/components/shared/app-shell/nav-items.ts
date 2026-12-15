@@ -1,5 +1,9 @@
 import {
+  Bell,
   CalendarCheck,
+  CalendarDays,
+  ClipboardList,
+  History,
   Files,
   LayoutGrid,
   Plane,
@@ -75,7 +79,10 @@ const EMPLOYEE_NAV: NavSection[] = [
   {
     items: [
       { label: "Home", icon: LayoutGrid, href: "/" },
-      { label: "History", icon: CalendarCheck, href: "/riwayat" },
+      { label: "Request leave", icon: ClipboardList, soon: true },
+      { label: "History", icon: History, href: "/riwayat" },
+      { label: "Team calendar", icon: CalendarDays, soon: true },
+      { label: "Notifications", icon: Bell, soon: true },
     ],
   },
 ];

@@ -33,3 +33,15 @@ export function formatPercent(part: number, total: number): string {
 export function formatCount(value: number): string {
   return String(value).padStart(2, "0");
 }
+
+/** "31 December 2026" */
+export function formatDate(date: Date): string {
+  return new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "long", year: "numeric" }).format(
+    date,
+  );
+}
+
+/** 1 → "1 day", 6 → "6 days", 0.5 → "0.5 days" (sesuai Figma) */
+export function formatDays(days: number): string {
+  return `${days} ${days === 1 ? "day" : "days"}`;
+}
