@@ -13,19 +13,19 @@ AI: kalau nemu istilah baru, tambahkan di sini dulu sebelum dipakai.
 
 ## Pengajuan
 
-| Istilah                  | Label UI          | Nama di kode                      | Arti                                                                          |
-| ------------------------ | ----------------- | --------------------------------- | ----------------------------------------------------------------------------- |
-| Pengajuan                | Pengajuan         | `LeaveRequest` / `leave_requests` | Satu permohonan cuti, izin telat, izin pulang cepat, atau WFH                 |
-| Jenis pengajuan          | Jenis             | `RequestKind`                     | `leave` (cuti), `late` (izin telat), `early_leave` (izin pulang cepat), `wfh` |
-| Jenis cuti               | Jenis cuti        | `LeaveType` / `leave_types`       | Tahunan, sakit, melahirkan, menikah, khusus, tidak dibayar. Diatur admin      |
-| Cuti khusus              | Cuti khusus       | `special_leave`                   | Pakai kuota per peristiwa, bukan saldo tahunan                                |
-| Peristiwa                | Peristiwa         | `event`                           | Alasan cuti khusus (menikah, anak lahir, duka) dengan kuota hari sendiri      |
-| Satuan durasi            | —                 | `DurationUnit`                    | `full_day`, `half_day_morning`, `half_day_afternoon`                          |
-| Izin telat               | Izin telat        | `late`                            | Dicatat sebagai cuti setengah hari pagi, potong 0,5 hari                      |
-| Izin pulang cepat        | Izin pulang cepat | `early_leave`                     | Cuti setengah hari siang                                                      |
-| WFH                      | WFH               | `wfh`                             | Tidak memotong saldo cuti, dibatasi jatah WFH bulanan                         |
-| Lampiran                 | Lampiran          | `attachment`                      | JPG/PNG/PDF, maks 5 MB. Wajib untuk cuti sakit di atas batas hari             |
-| Peringatan kapasitas tim | —                 | `teamCapacityWarning`             | Muncul bila ≥30% tim off di tanggal sama. Tidak memblokir                     |
+| Istilah                  | Label UI          | Nama di kode                      | Arti                                                                                                         |
+| ------------------------ | ----------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Pengajuan                | Pengajuan         | `LeaveRequest` / `leave_requests` | Satu permohonan cuti, izin telat, izin pulang cepat, atau WFH                                                |
+| Jenis pengajuan          | Jenis             | `RequestKind`                     | `leave` (cuti), `late` (izin telat), `early_leave` (izin pulang cepat), `wfh`                                |
+| Jenis cuti               | Jenis cuti        | `LeaveType` / `leave_types`       | Tahunan, sakit, melahirkan, menikah, khusus, tidak dibayar. Diatur admin                                     |
+| Cuti khusus              | Cuti khusus       | `special_leave`                   | Pakai kuota per peristiwa, bukan saldo tahunan                                                               |
+| Peristiwa                | Peristiwa         | `event`                           | Alasan cuti khusus (menikah, anak lahir, duka) dengan kuota hari sendiri                                     |
+| Satuan durasi            | —                 | `DurationUnit`                    | `full_day`, `half_day_morning`, `half_day_afternoon`                                                         |
+| Izin telat               | Izin telat        | `late`                            | Dicatat sebagai cuti setengah hari pagi, potong 0,5 hari                                                     |
+| Izin pulang cepat        | Izin pulang cepat | `early_leave`                     | Cuti setengah hari siang                                                                                     |
+| WFH                      | WFH               | `wfh`                             | Tidak memotong saldo cuti, dibatasi jatah WFH bulanan                                                        |
+| Lampiran                 | Lampiran          | `attachment`                      | JPG/PNG/PDF, maks `MAX_ATTACHMENT_MB` (5). Wajib untuk cuti sakit di atas batas hari. Cek: `checkAttachment` |
+| Peringatan kapasitas tim | —                 | `teamCapacityWarning`             | Muncul bila ≥30% tim off di tanggal sama. Tidak memblokir                                                    |
 
 ## Status pengajuan
 

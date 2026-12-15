@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatCount, formatLongDate, formatPercent, formatShortDate } from "./format";
+import {
+  formatCount,
+  formatFileSize,
+  formatLongDate,
+  formatPercent,
+  formatShortDate,
+} from "./format";
 
 describe("format", () => {
   const date = new Date(2026, 11, 3);
@@ -20,5 +26,12 @@ describe("format", () => {
   it("menambah nol di depan angka satuan", () => {
     expect(formatCount(6)).toBe("06");
     expect(formatCount(12)).toBe("12");
+  });
+
+  it("menulis ukuran file dalam KB atau MB", () => {
+    expect(formatFileSize(8.2 * 1024 * 1024)).toBe("8.2 MB");
+    expect(formatFileSize(5 * 1024 * 1024)).toBe("5 MB");
+    expect(formatFileSize(2048)).toBe("2 KB");
+    expect(formatFileSize(100)).toBe("1 KB");
   });
 });
