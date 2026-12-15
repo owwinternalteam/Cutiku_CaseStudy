@@ -6,7 +6,7 @@ import { SquareButton } from "@/components/shared/square-button";
 import type { QueueItem } from "../types";
 
 function Trailing({ item }: { item: QueueItem }) {
-  if (item.overdueDays) return <Pill tone="overdue">Menunggu {item.overdueDays} hari</Pill>;
+  if (item.overdueDays) return <Pill tone="overdue">Waiting {item.overdueDays} days</Pill>;
   return <span className="text-caption text-text-secondary shrink-0">{item.submittedLabel}</span>;
 }
 
@@ -14,9 +14,9 @@ function Trailing({ item }: { item: QueueItem }) {
 export function NextInQueuePanel({ items }: { items: QueueItem[] }) {
   return (
     <Panel
-      title="Antrian berikutnya"
+      title="Next in queue"
       icon={ListOrdered}
-      actions={<SquareButton icon={Ellipsis} label="Opsi lain" />}
+      actions={<SquareButton icon={Ellipsis} label="More options" />}
     >
       {items.length === 0 ? (
         <p className="text-body text-text-secondary px-3 py-8 text-center">

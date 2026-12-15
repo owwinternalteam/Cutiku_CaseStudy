@@ -17,8 +17,8 @@ export function OutOfOfficeCard({ count, total, href }: OutOfOfficeCardProps) {
           <DoorOpen className="size-4" strokeWidth={2.25} aria-hidden />
         </span>
         <div className="flex flex-col gap-1">
-          <h3 className="text-title text-text-primary">Tidak di kantor</h3>
-          <p className="text-caption text-text-secondary">Hari ini</p>
+          <h3 className="text-title text-text-primary">Out of office</h3>
+          <p className="text-caption text-text-secondary">Today</p>
         </div>
       </div>
 
@@ -47,7 +47,7 @@ export function OutOfOfficeCard({ count, total, href }: OutOfOfficeCardProps) {
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
           <p className="text-stat font-medium">{formatPercent(count, total)}</p>
           <p className="text-caption">
-            {count} dari {total} orang
+            {count} of {total} people
           </p>
         </div>
       </div>
@@ -55,9 +55,9 @@ export function OutOfOfficeCard({ count, total, href }: OutOfOfficeCardProps) {
       <div className="relative">
         <StatFooter
           value={formatCount(count)}
-          caption="Tim tidak di kantor"
+          caption="Team out of office"
           href={href}
-          linkLabel="Lihat siapa saja yang tidak di kantor"
+          linkLabel="See who is out of office"
         />
       </div>
     </article>

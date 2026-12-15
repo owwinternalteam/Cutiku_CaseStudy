@@ -19,7 +19,7 @@ export type NavItem = {
   href?: string;
   /** Sub-menu. Kalau ada, item jadi grup */
   children?: NavLink[];
-  /** Ada di desain tapi fiturnya belum dibuat: tampil non-aktif dengan label "Segera" */
+  /** Ada di desain tapi fiturnya belum dibuat: tampil non-aktif dengan label "Soon" */
   soon?: true;
 };
 
@@ -29,44 +29,44 @@ export type AppRole = "admin" | "employee";
 
 // Susunan mengikuti sidebar Figma. Yang di luar scope PRD ditandai `soon`.
 const ADMIN_NAV: NavSection[] = [
-  { items: [{ label: "Dasbor", icon: LayoutGrid, soon: true }] },
+  { items: [{ label: "Dashboard", icon: LayoutGrid, soon: true }] },
   {
-    title: "Orang",
+    title: "People",
     items: [
-      { label: "Karyawan", icon: Users, href: "/admin/karyawan" },
-      { label: "Kehadiran", icon: CalendarCheck, soon: true },
+      { label: "Employees", icon: Users, href: "/admin/karyawan" },
+      { label: "Attendance", icon: CalendarCheck, soon: true },
     ],
   },
   {
-    title: "Cuti & izin",
+    title: "Time off",
     items: [
       {
-        label: "Cuti & izin",
+        label: "Time off",
         icon: Plane,
         children: [
-          { label: "Ringkasan", href: "/admin" },
-          { label: "Kalender", href: "/admin/kalender" },
-          { label: "Persetujuan", href: "/admin/antrian" },
-          { label: "Kebijakan cuti", href: "/admin/kebijakan" },
-          { label: "Hari libur", href: "/admin/hari-libur" },
-          { label: "Rekap", href: "/admin/rekap" },
+          { label: "Overview", href: "/admin" },
+          { label: "Calendar", href: "/admin/kalender" },
+          { label: "Approvals", href: "/admin/antrian" },
+          { label: "Leave policy", href: "/admin/kebijakan" },
+          { label: "Holidays", href: "/admin/hari-libur" },
+          { label: "Reports", href: "/admin/rekap" },
         ],
       },
-      { label: "Penggajian", icon: Wallet, soon: true },
+      { label: "Payroll", icon: Wallet, soon: true },
     ],
   },
   {
-    title: "Talenta",
+    title: "Talent",
     items: [
-      { label: "Kinerja", icon: TrendingUp, soon: true },
-      { label: "Rekrutmen", icon: UserPlus, soon: true },
+      { label: "Performance", icon: TrendingUp, soon: true },
+      { label: "Recruitment", icon: UserPlus, soon: true },
     ],
   },
   {
-    title: "Perusahaan",
+    title: "Company",
     items: [
-      { label: "Dokumen", icon: Files, soon: true },
-      { label: "Pengaturan", icon: Settings, soon: true },
+      { label: "Documents", icon: Files, soon: true },
+      { label: "Settings", icon: Settings, soon: true },
     ],
   },
 ];
@@ -74,8 +74,8 @@ const ADMIN_NAV: NavSection[] = [
 const EMPLOYEE_NAV: NavSection[] = [
   {
     items: [
-      { label: "Beranda", icon: LayoutGrid, href: "/" },
-      { label: "Riwayat", icon: CalendarCheck, href: "/riwayat" },
+      { label: "Home", icon: LayoutGrid, href: "/" },
+      { label: "History", icon: CalendarCheck, href: "/riwayat" },
     ],
   },
 ];

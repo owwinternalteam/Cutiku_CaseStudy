@@ -9,12 +9,12 @@ const geistSans = Geist({
 
 export const metadata: Metadata = {
   title: "Cutiku",
-  description: "Pengajuan cuti, izin telat, dan WFH",
+  description: "Leave, late arrival, and WFH requests",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

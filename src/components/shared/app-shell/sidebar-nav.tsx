@@ -65,12 +65,12 @@ function NavEntry({
     return (
       <span
         aria-disabled="true"
-        title="Fitur ini belum tersedia"
+        title="This feature is not available yet"
         className={cn(itemBase, "text-text-placeholder hover:text-text-placeholder cursor-default")}
       >
         <Icon className="size-5" strokeWidth={2.25} aria-hidden />
         <span className="flex-1">{item.label}</span>
-        <span className="text-caption">Segera</span>
+        <span className="text-caption">Soon</span>
       </span>
     );
   }
@@ -106,7 +106,7 @@ function NavEntry({
 export function SidebarNav({ sections, badges, onNavigate }: SidebarNavProps) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Menu utama" className="flex flex-col gap-1">
+    <nav aria-label="Main menu" className="flex flex-col gap-1">
       {sections.map((section, index) => (
         <div key={section.title ?? index} className="flex flex-col gap-1">
           {section.title ? (

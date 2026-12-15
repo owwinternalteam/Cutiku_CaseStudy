@@ -24,15 +24,16 @@ export function NeedsAttentionAlert({
           <CircleAlert className="size-4" strokeWidth={2.5} aria-hidden />
         </span>
         <p className="text-body-lg text-text-inverse font-medium">
-          {overdueCount} pengajuan sudah menunggu lebih dari {overdueAfterDays} hari. Karyawan masih
-          menunggu jawabanmu.
+          {overdueCount === 1
+            ? `1 request has been waiting more than ${overdueAfterDays} days. The employee is waiting for an answer.`
+            : `${overdueCount} requests have been waiting more than ${overdueAfterDays} days. Employees are waiting for an answer.`}
         </p>
       </div>
       <Link
         href={href}
         className="rounded-control bg-surface-default text-body text-text-primary self-start px-4 py-3 font-medium sm:self-auto"
       >
-        Proses sekarang
+        Process now
       </Link>
     </div>
   );

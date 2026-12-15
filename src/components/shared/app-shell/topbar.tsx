@@ -32,14 +32,14 @@ export function Topbar({ breadcrumbs }: { breadcrumbs: Crumb[] }) {
           <span className="sr-only">Cari</span>
           <input
             type="search"
-            placeholder="Cari…"
+            placeholder="Search…"
             className="text-text-primary placeholder:text-text-placeholder min-w-0 flex-1 bg-transparent outline-none"
           />
           <kbd className="text-caption hidden sm:inline">⌘K</kbd>
         </label>
         <button
           type="button"
-          aria-label="Notifikasi"
+          aria-label="Notifications"
           className="rounded-control bg-surface-default text-icon-primary flex size-10 shrink-0 items-center justify-center"
         >
           <Bell className="size-5" strokeWidth={2.25} />

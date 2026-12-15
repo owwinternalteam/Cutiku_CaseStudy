@@ -17,7 +17,7 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         department: "Marketing",
         avatarSrc: "/sample/avatars/bagus-santoso.png",
         kind: "annual",
-        note: "sampai 4 Des 2026",
+        note: "until 4 Dec 2026",
       },
       {
         id: "2",
@@ -25,7 +25,7 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         department: "Finance",
         avatarSrc: "/sample/avatars/eka-putri.png",
         kind: "sick",
-        note: "Hari ini",
+        note: "Today",
       },
       {
         id: "3",
@@ -33,7 +33,7 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         department: "Engineering",
         avatarSrc: "/sample/avatars/joko-susilo.png",
         kind: "annual",
-        note: "sampai 7 Des 2026",
+        note: "until 7 Dec 2026",
       },
       {
         id: "4",
@@ -41,7 +41,7 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         department: "Marketing",
         avatarSrc: "/sample/avatars/andi-wijaya.png",
         kind: "late",
-        note: "Datang 10.00",
+        note: "Arrives 10:00",
       },
       {
         id: "5",
@@ -49,7 +49,7 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         department: "Marketing",
         avatarSrc: "/sample/avatars/citra-lestari.png",
         kind: "wfh",
-        note: "Hari ini",
+        note: "Today",
       },
       {
         id: "6",
@@ -57,7 +57,7 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         department: "Engineering",
         avatarSrc: "/sample/avatars/lukman-hakim.png",
         kind: "wfh",
-        note: "Hari ini",
+        note: "Today",
       },
     ],
     nextInQueue: [
@@ -65,8 +65,8 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         id: "q1",
         name: "Hendra Gunawan",
         avatarSrc: "/sample/avatars/bagus-santoso.png",
-        subtitle: "Izin telat · 4 Des 2026",
-        submittedLabel: "1 jam lalu",
+        subtitle: "Late arrival · 4 Dec 2026",
+        submittedLabel: "1 hour ago",
       },
       {
         id: "q2",
@@ -80,14 +80,14 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         name: "Citra Lestari",
         avatarSrc: "/sample/avatars/citra-lestari.png",
         subtitle: "Marketing",
-        submittedLabel: "3 hari lalu",
+        submittedLabel: "3 days ago",
       },
     ],
     attendanceWeek: [
-      { day: "mon", label: "S", percent: 67, tone: "late" },
-      { day: "tue", label: "S", percent: 100, tone: "present" },
-      { day: "wed", label: "R", percent: 94, tone: "present" },
-      { day: "thu", label: "K", percent: 22, tone: "absent" },
+      { day: "mon", label: "M", percent: 67, tone: "late" },
+      { day: "tue", label: "T", percent: 100, tone: "present" },
+      { day: "wed", label: "W", percent: 94, tone: "present" },
+      { day: "thu", label: "T", percent: 22, tone: "absent" },
     ],
   };
 }

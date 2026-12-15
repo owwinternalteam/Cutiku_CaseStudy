@@ -3,7 +3,7 @@ import { getTodayOverview, TodayOverview } from "@/features/approval";
 
 const SAMPLE_ADMIN = {
   name: "Anggraini Putri",
-  subtitle: "Tim HR",
+  subtitle: "HR team",
   avatarSrc: "/sample/avatars/anggraini-putri.png",
 };
 
@@ -13,7 +13,7 @@ export default async function AdminOverviewPage() {
     <AppShell
       role="admin"
       user={SAMPLE_ADMIN}
-      breadcrumbs={[{ label: "Cuti & izin" }, { label: "Ringkasan" }]}
+      breadcrumbs={[{ label: "Time off" }, { label: "Overview" }]}
       badges={{ "/admin/antrian": data.counts.queue }}
     >
       <TodayOverview data={data} />

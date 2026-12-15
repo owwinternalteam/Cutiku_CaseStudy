@@ -19,9 +19,8 @@ const TONE_TINT: Record<KpiCardProps["tone"], string> = {
   info: "[--kpi-tint:var(--gradient-kpi-info)]",
 };
 
-// Lapisan sesuai Figma: tint warna + putih 80% di area isi, gradient putih di area border.
-const GLASS_BG =
-  "[background:var(--kpi-tint)_padding-box,linear-gradient(var(--surface-glass),var(--surface-glass))_padding-box,var(--gradient-glass-stroke)_border-box]";
+// Sesuai Figma: tint warna di atas putih 80%, border putih 80%.
+const GLASS_BG = "border-surface-glass [background:var(--kpi-tint),var(--surface-glass)]";
 
 /** Kartu ringkasan kecil: judul, ilustrasi, angka, dan tombol ke daftarnya. */
 export function KpiCard({
@@ -36,7 +35,7 @@ export function KpiCard({
   return (
     <article
       className={cn(
-        "relative flex min-h-56 flex-col justify-between overflow-hidden rounded-md border border-transparent p-3",
+        "relative flex min-h-56 flex-col justify-between overflow-hidden rounded-md border p-3",
         GLASS_BG,
         TONE_TINT[tone],
       )}
@@ -58,7 +57,7 @@ export function KpiCard({
         className="pointer-events-none absolute top-1/2 left-1/2 size-32 -translate-x-1/2 -translate-y-1/3"
       />
       <div className="relative">
-        <StatFooter value={value} href={href} linkLabel={`Buka ${title.toLowerCase()}`} />
+        <StatFooter value={value} href={href} linkLabel={`Open ${title.toLowerCase()}`} />
       </div>
     </article>
   );

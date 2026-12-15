@@ -31,7 +31,7 @@ export function AbsenteeList({ absentees }: { absentees: Absentee[] }) {
 
   return (
     <Panel
-      title="Yang tidak di kantor hari ini"
+      title="Who's out of office today"
       icon={DoorOpen}
       className="lg:flex-[1.4]"
       actions={
@@ -41,21 +41,21 @@ export function AbsenteeList({ absentees }: { absentees: Absentee[] }) {
             className="bg-surface-control text-body-lg text-text-primary hidden h-12 items-center gap-2 rounded-md pr-4 pl-3 sm:flex"
           >
             <CalendarDays className="size-5" strokeWidth={2.25} aria-hidden />
-            Kalender
+            Calendar
           </Link>
-          <SquareButton icon={Ellipsis} label="Opsi lain" />
+          <SquareButton icon={Ellipsis} label="More options" />
         </>
       }
     >
       <div className="flex flex-col gap-3">
         <SegmentedTabs
-          label="Saring jenis"
+          label="Filter by type"
           value={filter}
           onChange={setFilter}
           tabs={[
-            { value: "all", label: `Semua · ${count("all")}` },
-            { value: "leave", label: `Cuti · ${count("leave")}` },
-            { value: "late", label: `Izin telat · ${count("late")}` },
+            { value: "all", label: `All · ${count("all")}` },
+            { value: "leave", label: `Leave · ${count("leave")}` },
+            { value: "late", label: `Late arrival · ${count("late")}` },
             { value: "wfh", label: `WFH · ${count("wfh")}` },
           ]}
         />
