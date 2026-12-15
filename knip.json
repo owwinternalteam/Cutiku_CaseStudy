@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "project": ["src/**/*.{ts,tsx}"],
+  "ignore": ["src/components/ui/**", "src/types/database.ts"],
+  "ignoreDependencies": ["prettier-plugin-tailwindcss", "tw-animate-css", "tailwindcss"],
+  "rules": {
+    "files": "error",
+    "dependencies": "error",
+    "exports": "error",
+    "types": "error",
+    "duplicates": "error"
+  }
+}

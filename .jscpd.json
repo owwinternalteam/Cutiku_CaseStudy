@@ -1,0 +1,11 @@
+{
+  "threshold": 1,
+  "minTokens": 50,
+  "minLines": 6,
+  "reporters": ["console"],
+  "format": ["typescript", "tsx", "css", "sql"],
+  "path": ["src", "supabase/migrations"],
+  "ignore": ["**/components/ui/**", "**/types/database.ts", "**/*.test.ts", "**/*.test.tsx"],
+  "gitignore": true,
+  "absolute": false
+}

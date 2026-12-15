@@ -1,0 +1,38 @@
+# Pemilik otomatis diminta review saat file di folder-nya berubah.
+# Pembagian lengkap: docs/ONBOARDING.md bagian "Siapa mengerjakan apa".
+# Udin = pemegang repo, Anton dan Dono = pemilik fitur.
+# TODO: ganti @udin, @anton, @dono dengan username GitHub asli masing-masing.
+
+*                                   @udin @anton @dono
+
+# Fondasi: database, aturan bisnis, util (review wajib Udin)
+/src/domain/                        @udin
+/src/lib/                           @udin
+/supabase/migrations/               @udin @anton @dono
+
+# Komponen bersama dan token desain (Dono)
+/src/components/                    @dono
+/src/app/globals.css                @udin @dono
+
+# Udin: kebijakan, data admin, rekap
+/src/features/policy/               @udin
+/src/features/employee/             @udin
+/src/features/report/               @udin
+
+# Anton: approval dan kalender perusahaan
+/src/features/approval/             @anton
+/src/features/company-calendar/     @anton
+
+# Dono: akses, notifikasi, saldo, kalender tim
+/src/features/auth/                 @dono
+/src/features/notification/         @dono
+/src/features/balance/              @dono
+/src/features/team-calendar/        @dono
+
+# leave-request dipakai bertiga (K-03/K-05/K-08 Anton, K-04 Udin, K-06/K-07 Dono)
+/src/features/leave-request/        @anton @udin @dono
+# schema.ts = kontrak form: Anton pemiliknya, Udin wajib ikut review
+/src/features/leave-request/schema.ts  @anton @udin
+
+/AGENTS.md                          @udin @anton @dono
+/docs/adr/                          @udin @anton @dono

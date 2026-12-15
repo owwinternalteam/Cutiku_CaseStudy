@@ -1,0 +1,92 @@
+# CONTEXT.md — Glosarium domain
+
+Satu istilah, satu arti, satu nama di kode. UI pakai **Label UI**, kode pakai **Nama di kode**.
+AI: kalau nemu istilah baru, tambahkan di sini dulu sebelum dipakai.
+
+## Peran
+
+| Istilah  | Label UI   | Nama di kode | Arti                                                             |
+| -------- | ---------- | ------------ | ---------------------------------------------------------------- |
+| Karyawan | Karyawan   | `employee`   | Pengguna yang mengajukan. Lihat datanya sendiri dan kalender tim |
+| Admin HR | Admin / HR | `admin`      | Satu-satunya pemberi keputusan. Approval satu tingkat            |
+| Tim      | Tim        | `team`       | Kelompok karyawan untuk kalender tim dan peringatan kapasitas    |
+
+## Pengajuan
+
+| Istilah                  | Label UI          | Nama di kode                      | Arti                                                                          |
+| ------------------------ | ----------------- | --------------------------------- | ----------------------------------------------------------------------------- |
+| Pengajuan                | Pengajuan         | `LeaveRequest` / `leave_requests` | Satu permohonan cuti, izin telat, izin pulang cepat, atau WFH                 |
+| Jenis pengajuan          | Jenis             | `RequestKind`                     | `leave` (cuti), `late` (izin telat), `early_leave` (izin pulang cepat), `wfh` |
+| Jenis cuti               | Jenis cuti        | `LeaveType` / `leave_types`       | Tahunan, sakit, melahirkan, menikah, khusus, tidak dibayar. Diatur admin      |
+| Cuti khusus              | Cuti khusus       | `special_leave`                   | Pakai kuota per peristiwa, bukan saldo tahunan                                |
+| Peristiwa                | Peristiwa         | `event`                           | Alasan cuti khusus (menikah, anak lahir, duka) dengan kuota hari sendiri      |
+| Satuan durasi            | —                 | `DurationUnit`                    | `full_day`, `half_day_morning`, `half_day_afternoon`                          |
+| Izin telat               | Izin telat        | `late`                            | Dicatat sebagai cuti setengah hari pagi, potong 0,5 hari                      |
+| Izin pulang cepat        | Izin pulang cepat | `early_leave`                     | Cuti setengah hari siang                                                      |
+| WFH                      | WFH               | `wfh`                             | Tidak memotong saldo cuti, dibatasi jatah WFH bulanan                         |
+| Lampiran                 | Lampiran          | `attachment`                      | JPG/PNG/PDF, maks 5 MB. Wajib untuk cuti sakit di atas batas hari             |
+| Peringatan kapasitas tim | —                 | `teamCapacityWarning`             | Muncul bila ≥30% tim off di tanggal sama. Tidak memblokir                     |
+
+## Status pengajuan
+
+| Label UI            | Nama di kode           | Efek ke saldo                                   |
+| ------------------- | ---------------------- | ----------------------------------------------- |
+| Menunggu            | `pending`              | Hari ditahan                                    |
+| Disetujui           | `approved`             | Hari dipotong                                   |
+| Ditolak             | `rejected`             | Dikembalikan                                    |
+| Dibatalkan          | `cancelled`            | Dikembalikan                                    |
+| Menunggu pembatalan | `cancellation_pending` | Masih dipotong, cuti tetap berlaku              |
+| Sedang cuti         | `ongoing`              | Turunan (dihitung dari tanggal), tidak disimpan |
+| Selesai             | `completed`            | Turunan (dihitung dari tanggal), tidak disimpan |
+
+`ongoing` dan `completed` **dihitung** dari `approved` + tanggal hari ini, bukan kolom di DB.
+Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di tempat lain.
+
+## Saldo
+
+| Istilah       | Label UI             | Nama di kode          | Arti                                                       |
+| ------------- | -------------------- | --------------------- | ---------------------------------------------------------- |
+| Saldo         | Saldo                | `Balance`             | Hari cuti tahunan yang bisa dipakai                        |
+| Jatah         | Jatah                | `entitlement`         | 12 hari tiap 1 Januari, atau prorata untuk karyawan baru   |
+| Prorata       | —                    | `proratedEntitlement` | 1 hari per bulan penuh setelah bulan masuk                 |
+| Tersedia      | Tersedia / Sisa      | `available`           | Jatah − terpakai − ditahan ± koreksi                       |
+| Terpakai      | Terpakai             | `used`                | Dari pengajuan disetujui dan cuti bersama yang memotong    |
+| Ditahan       | Menunggu persetujuan | `held`                | Dari pengajuan berstatus Menunggu                          |
+| Koreksi saldo | Koreksi saldo        | `BalanceAdjustment`   | Input manual admin, alasan wajib, tercatat di log          |
+| Saldo awal    | Saldo awal           | `openingBalance`      | Untuk migrasi dari sistem lama                             |
+| Hangus        | Hangus               | `expired`             | Sisa saldo hilang 31 Desember, tanpa carry-forward         |
+| Mutasi saldo  | Rincian saldo        | `balance_ledger`      | Setiap perubahan saldo dicatat sebagai baris (ADR 0002)    |
+| Jatah WFH     | Jatah WFH            | `wfhQuota`            | Per bulan: angka, `0`, atau `null` = tanpa batas           |
+| Masa tunggu   | Masa tunggu          | `probation`           | 3 bulan pertama. Cuti dan izin telat belum bisa, WFH boleh |
+
+## Kalender
+
+| Istilah             | Label UI            | Nama di kode       | Arti                                                  |
+| ------------------- | ------------------- | ------------------ | ----------------------------------------------------- |
+| Hari kerja          | Hari kerja          | `workingDay`       | Bukan Sabtu/Minggu, libur nasional, atau cuti bersama |
+| Libur nasional      | Libur nasional      | `public_holiday`   | Diatur admin per tahun                                |
+| Cuti bersama        | Cuti bersama        | `collective_leave` | Bisa memotong saldo tahunan bila admin centang        |
+| Kalender tim        | Kalender tim        | `TeamCalendar`     | Untuk karyawan. Tanpa alasan atau jenis sakit         |
+| Kalender perusahaan | Kalender perusahaan | `CompanyCalendar`  | Untuk admin. Semua karyawan                           |
+
+## Admin
+
+| Istilah               | Label UI            | Nama di kode    | Arti                                                           |
+| --------------------- | ------------------- | --------------- | -------------------------------------------------------------- |
+| Antrian persetujuan   | Antrian persetujuan | `approvalQueue` | Pengajuan Menunggu, urut tanggal mulai terdekat                |
+| Keputusan             | Setujui / Tolak     | `Decision`      | Setujui catatan opsional, tolak alasan wajib                   |
+| Menunggu terlalu lama | —                   | `isOverdue`     | Menunggu lebih dari N hari kerja (default 2)                   |
+| Kebijakan             | Kebijakan           | `Policy`        | Aturan per jenis cuti. Ada preview sebelum aktif               |
+| Log aktivitas         | Log aktivitas       | `activity_logs` | Koreksi saldo, keputusan, perubahan jatah WFH + pelaku + waktu |
+| Rekap                 | Rekap cuti          | `Report`        | Per karyawan, jenis, periode. Ekspor CSV                       |
+
+## Nilai default (dari "Pertanyaan terbuka" PRD, bisa berubah)
+
+| Aturan                      | Default                                   | Konstanta                                  |
+| --------------------------- | ----------------------------------------- | ------------------------------------------ |
+| Batas menunggu terlalu lama | 2 hari kerja                              | `OVERDUE_AFTER_WORKING_DAYS`               |
+| Cuti sakit wajib lampiran   | lebih dari 1 hari                         | disimpan di `leave_types`, bukan konstanta |
+| Ambang peringatan kapasitas | 30% tim                                   | `TEAM_CAPACITY_THRESHOLD`                  |
+| Pengajuan tanggal lampau    | hanya cuti sakit, maks 3 hari ke belakang | `MAX_BACKDATE_DAYS`                        |
+
+Konstanta ini tinggal di `src/domain/constants.ts`. Jangan tulis angkanya langsung di komponen.
