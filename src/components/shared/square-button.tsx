@@ -1,8 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-import type { ButtonHTMLAttributes } from "react";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-type SquareButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+type SquareButtonProps = ComponentProps<"button"> & {
   icon: LucideIcon;
   /** Wajib karena tombolnya cuma ikon */
   label: string;

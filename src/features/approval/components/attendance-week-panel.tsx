@@ -1,6 +1,6 @@
-import { ChartBarBig, Ellipsis } from "lucide-react";
+import { CalendarDays, ChartBarBig, FileChartColumn } from "lucide-react";
 import { Panel } from "@/components/shared/panel";
-import { SquareButton } from "@/components/shared/square-button";
+import { PanelMenu } from "@/components/shared/panel-menu";
 import { cn } from "@/lib/utils";
 import type { AttendanceDay } from "../types";
 
@@ -18,14 +18,26 @@ export function AttendanceWeekPanel({ days }: { days: AttendanceDay[] }) {
     <Panel
       title="Attendance this week"
       icon={ChartBarBig}
-      actions={<SquareButton icon={Ellipsis} label="More options" />}
+      actions={
+        <PanelMenu
+          items={[
+            { label: "View reports", href: "/admin/rekap", icon: <FileChartColumn /> },
+            { label: "Open calendar", href: "/admin/kalender", icon: <CalendarDays /> },
+          ]}
+        />
+      }
     >
       <div className="flex flex-col gap-5">
-        <ul className="flex flex-col gap-4 pl-2">
+        <ul className="flex flex-col gap-1">
           {days.map((day) => (
-            <li key={day.day} className="flex items-center gap-2">
-              <span className="text-body text-text-secondary w-6">{day.label}</span>
-              <div className="h-3.5 flex-1">
+            <li
+              key={day.day}
+              className="group/row hover:bg-surface-muted flex items-center gap-2 rounded-sm py-1.5 pl-2 transition-colors duration-200"
+            >
+              <span className="text-body text-text-secondary group-hover/row:text-text-primary w-6 transition-colors">
+                {day.label}
+              </span>
+              <div className="relative h-3.5 flex-1">
                 <div
                   role="meter"
                   aria-valuenow={day.percent}
@@ -35,6 +47,19 @@ export function AttendanceWeekPanel({ days }: { days: AttendanceDay[] }) {
                   className={cn("shadow-bar h-full rounded-xs", BAR_TONE[day.tone])}
                   style={{ width: `${day.percent}%` }}
                 />
+                {/* Angka persen muncul saat baris di-hover */}
+                <span
+                  aria-hidden
+                  style={{ left: `${day.percent}%` }}
+                  className={cn(
+                    "bg-primary text-primary-foreground text-caption pointer-events-none absolute top-1/2 rounded-xs px-2 py-0.5 opacity-0 transition-opacity duration-200 group-hover/row:opacity-100",
+                    day.percent > 80
+                      ? "-translate-x-[calc(100%+0.25rem)] -translate-y-1/2"
+                      : "translate-x-1 -translate-y-1/2",
+                  )}
+                >
+                  {day.percent}%
+                </span>
               </div>
             </li>
           ))}

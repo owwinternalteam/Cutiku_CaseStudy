@@ -263,6 +263,9 @@
 }
 
 @theme inline {
+  /* Animasi: samakan dengan SMOOTH di src/lib/motion.ts (ADR 0003) */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Tipografi: belum ada di Figma variables. Ganti saat text styles sudah ada */
   --font-sans: var(--font-sans-app), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;

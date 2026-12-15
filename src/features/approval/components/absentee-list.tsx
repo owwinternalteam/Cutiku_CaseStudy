@@ -1,13 +1,13 @@
 "use client";
 
-import { CalendarDays, DoorOpen, Ellipsis } from "lucide-react";
+import { CalendarDays, CalendarHeart, DoorOpen, FileChartColumn } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Panel } from "@/components/shared/panel";
 import { PersonRow } from "@/components/shared/person-row";
 import { Pill } from "@/components/shared/pill";
 import { SegmentedTabs } from "@/components/shared/segmented-tabs";
-import { SquareButton } from "@/components/shared/square-button";
+import { PanelMenu } from "@/components/shared/panel-menu";
 import { ABSENCE_KIND_LABEL } from "../constants";
 import type { Absentee, AbsenceKind } from "../types";
 
@@ -43,7 +43,13 @@ export function AbsenteeList({ absentees }: { absentees: Absentee[] }) {
             <CalendarDays className="size-5" strokeWidth={2.25} aria-hidden />
             Calendar
           </Link>
-          <SquareButton icon={Ellipsis} label="More options" />
+          <PanelMenu
+            items={[
+              { label: "Open calendar", href: "/admin/kalender", icon: <CalendarDays /> },
+              { label: "View holidays", href: "/admin/hari-libur", icon: <CalendarHeart /> },
+              { label: "View reports", href: "/admin/rekap", icon: <FileChartColumn /> },
+            ]}
+          />
         </>
       }
     >
@@ -61,7 +67,7 @@ export function AbsenteeList({ absentees }: { absentees: Absentee[] }) {
         />
         {visible.length === 0 ? (
           <p className="text-body text-text-secondary px-3 py-8 text-center">
-            Semua orang masuk kantor hari ini.
+            Everyone is in the office today.
           </p>
         ) : (
           <ul className="flex flex-col">

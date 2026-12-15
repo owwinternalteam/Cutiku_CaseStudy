@@ -14,7 +14,7 @@ type PersonRowProps = {
 /** Satu baris karyawan di daftar: avatar, nama, keterangan, dan label di kanan. */
 export function PersonRow({ name, subtitle, avatarSrc, meta, trailing }: PersonRowProps) {
   return (
-    <li className="border-border flex items-center gap-3 border-b px-3 last:border-b-0">
+    <li className="border-border hover:bg-surface-muted flex items-center gap-3 rounded-sm border-b px-3 transition-colors duration-200 last:border-b-0 hover:border-transparent">
       <PersonAvatar name={name} {...(avatarSrc ? { src: avatarSrc } : {})} />
       <div className="flex min-w-0 flex-1 items-center gap-3 py-3">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
