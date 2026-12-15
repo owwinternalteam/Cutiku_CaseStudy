@@ -14,6 +14,14 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Sidebar mode ikon (desktop saja). Dipicu data-sidebar-collapsed="true" di <aside>. */
+@custom-variant collapsed {
+  @media (width >= 64rem) {
+    &:where([data-sidebar-collapsed="true"], [data-sidebar-collapsed="true"] *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   /* ---------- Figma: Color (mode Light) ---------- */
