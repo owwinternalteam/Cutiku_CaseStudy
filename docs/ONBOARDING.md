@@ -6,7 +6,7 @@ Panduan ini buat **Anton, Udin, dan Dono**: kalian gak perlu jadi developer untu
 
 Udin sudah menyiapkan repo dan struktur folder awalnya. Tugas kalian: ambil (pull) project itu sekali, lalu kerjakan bagian masing-masing tanpa saling tabrakan.
 
-Repo tim: **`https://github.com/ikosetiawan/Cutiku_CaseStudy`**.
+Repo tim: **`https://github.com/owwinternalteam/Cutiku_CaseStudy`**.
 
 Setelah selesai baca dan ikuti panduan ini, kamu bisa:
 
@@ -86,7 +86,7 @@ git config --global user.email "email-github-kamu@contoh.com"
 
 ```bash
 cd ~/Documents
-gh repo clone ikosetiawan/Cutiku_CaseStudy
+gh repo clone owwinternalteam/Cutiku_CaseStudy
 cd Cutiku_CaseStudy
 nvm install
 corepack enable
@@ -178,14 +178,14 @@ Urutan pentingnya: **fondasi dulu, komponen bersama kedua, baru fitur.** Kalau s
 
 ```bash
 cd ~/Documents/Cutiku_CaseStudy
-git remote add origin https://github.com/ikosetiawan/Cutiku_CaseStudy.git
+git remote add origin https://github.com/owwinternalteam/Cutiku_CaseStudy.git
 git add .
 git commit -m "chore: setup awal project"
 git branch -M main
 git push -u origin main
 ```
 
-Kalau push ditolak karena repo di GitHub sudah berisi README, jalankan dulu `git pull origin main --allow-unrelated-histories`, lalu push lagi. Atau minta Claude Code: _"Hubungkan folder ini ke repo ikosetiawan/Cutiku_CaseStudy dan push sebagai commit pertama ke main."_
+Kalau push ditolak karena repo di GitHub sudah berisi README, jalankan dulu `git pull origin main --allow-unrelated-histories`, lalu push lagi. Atau minta Claude Code: _"Hubungkan folder ini ke repo owwinternalteam/Cutiku_CaseStudy dan push sebagai commit pertama ke main."_
 
 Setelah push berhasil, langsung nyalakan proteksi: di GitHub buka **Settings → Rules → Rulesets** (atau **Settings → Branches** di tampilan lama), buat aturan untuk `main`: wajib Pull Request dengan 1 approval, wajib status check `ci` lolos, dan blokir force push. Mulai dari sini Udin juga wajib lewat branch dan PR.
 
