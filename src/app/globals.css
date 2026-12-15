@@ -295,6 +295,9 @@
   --text-title: 1rem;
   --text-title--line-height: 1.125rem;
   --text-title--letter-spacing: -0.06em;
+  --text-heading: 1.125rem; /* judul EmptyState admin (Figma 18/22) */
+  --text-heading--line-height: 1.375rem;
+  --text-heading--letter-spacing: -0.03em;
   --text-body-lg: 1rem;
   --text-body-lg--line-height: 1.25rem;
   --text-body-lg--letter-spacing: -0.02em;
