@@ -1,8 +1,8 @@
-import { Ellipsis, ListOrdered } from "lucide-react";
+import { Clock, ListChecks, ListOrdered } from "lucide-react";
 import { Panel } from "@/components/shared/panel";
 import { PersonRow } from "@/components/shared/person-row";
 import { Pill } from "@/components/shared/pill";
-import { SquareButton } from "@/components/shared/square-button";
+import { PanelMenu } from "@/components/shared/panel-menu";
 import type { QueueItem } from "../types";
 
 function Trailing({ item }: { item: QueueItem }) {
@@ -16,11 +16,22 @@ export function NextInQueuePanel({ items }: { items: QueueItem[] }) {
     <Panel
       title="Next in queue"
       icon={ListOrdered}
-      actions={<SquareButton icon={Ellipsis} label="More options" />}
+      actions={
+        <PanelMenu
+          items={[
+            { label: "Open approvals", href: "/admin/antrian", icon: <ListChecks /> },
+            {
+              label: "Show waiting too long",
+              href: "/admin/antrian?filter=overdue",
+              icon: <Clock />,
+            },
+          ]}
+        />
+      }
     >
       {items.length === 0 ? (
         <p className="text-body text-text-secondary px-3 py-8 text-center">
-          Tidak ada pengajuan yang menunggu.
+          No requests are waiting.
         </p>
       ) : (
         <ul className="flex flex-col">

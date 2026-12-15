@@ -9,6 +9,8 @@ Ditambah lewat `pnpm dlx shadcn@latest add <nama>`. Styling sudah ikut token Fig
 Rencana awal: `button input label textarea select checkbox radio-group form dialog alert-dialog sheet popover calendar
 card badge table tabs tooltip sonner skeleton avatar dropdown-menu separator`.
 
+Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
+
 Aturan:
 
 - Varian baru (misal tombol `danger`) ditambah di file ui-nya pakai `cva`, bukan bikin `DangerButton`.
@@ -37,6 +39,7 @@ Aturan:
 | `IconTile`           | Kotak ikon dekoratif di samping judul                                        | `icon`, `size?: 'sm' \| 'md'`                                                 | ada    |
 | `SquareButton`       | Tombol ikon persegi (menu titik tiga, panah gelap)                           | `icon`, `label`, `tone?: 'soft' \| 'dark'`                                    | ada    |
 | `SegmentedTabs`      | Tab filter, tab aktif gelap (client)                                         | `tabs`, `value`, `onChange`, `label`                                          | ada    |
+| `PanelMenu`          | Tombol titik tiga + dropdown aksi (tautan) di pojok panel (client)           | `items: { label, href, icon }[]`, `label?`                                    | ada    |
 
 Toast pakai `sonner` lewat helper `toast` dari `@/lib/toast` biar copy konsisten.
 

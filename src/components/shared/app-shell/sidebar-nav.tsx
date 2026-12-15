@@ -12,6 +12,7 @@ type SidebarNavProps = {
   /** Angka di samping menu, dikunci pakai href. Contoh: { "/admin/antrian": 4 } */
   badges?: Partial<Record<string, number>>;
   onNavigate?: () => void;
+  collapsed: boolean;
 };
 
 function NavEntry({
@@ -19,11 +20,13 @@ function NavEntry({
   pathname,
   badges,
   onNavigate,
+  collapsed,
 }: {
   item: NavItem;
   pathname: string;
   badges: SidebarNavProps["badges"];
   onNavigate: (() => void) | undefined;
+  collapsed: boolean;
 }) {
   const Icon = item.icon;
   if (item.soon) {
@@ -53,19 +56,25 @@ function NavEntry({
       pathname={pathname}
       badges={badges}
       onNavigate={onNavigate}
+      collapsed={collapsed}
     />
   );
 }
 
 /** Daftar menu samping. Menandai halaman aktif dari URL. */
-export function SidebarNav({ sections, badges, onNavigate }: SidebarNavProps) {
+export function SidebarNav({ sections, badges, onNavigate, collapsed }: SidebarNavProps) {
   const pathname = usePathname();
   return (
     <nav aria-label="Main menu" className="flex flex-col gap-1">
       {sections.map((section, index) => (
         <div key={section.title ?? index} className="flex flex-col gap-1">
           {section.title ? (
-            <p className={cn("text-caption text-text-secondary px-5 pt-4 pb-1", label)}>
+            <p
+              className={cn(
+                "text-caption text-text-secondary ease-smooth collapsed:h-0 collapsed:pt-0 collapsed:pb-0 h-9 overflow-hidden px-5 pt-4 pb-1 transition-all duration-300",
+                label,
+              )}
+            >
               {section.title}
             </p>
           ) : null}
@@ -76,6 +85,7 @@ export function SidebarNav({ sections, badges, onNavigate }: SidebarNavProps) {
               pathname={pathname}
               badges={badges}
               onNavigate={onNavigate}
+              collapsed={collapsed}
             />
           ))}
         </div>
