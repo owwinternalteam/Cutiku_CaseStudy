@@ -1,10 +1,7 @@
+import { redirect } from "next/navigation";
+
+// Sementara: beranda karyawan belum ada, jadi langsung ke dashboard admin.
+// Ganti dengan beranda karyawan (K-01) begitu login dan role sudah jalan.
 export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-2 p-6 text-center">
-      <h1 className="text-foreground text-2xl font-semibold">Cutiku</h1>
-      <p className="text-muted-foreground">
-        Struktur awal sudah siap. Mulai kerjakan fitur sesuai pembagian di docs/ONBOARDING.md.
-      </p>
-    </main>
-  );
+  redirect("/admin");
 }
