@@ -16,9 +16,9 @@ const AXIS = ["0%", "20%", "40%", "60%", "80%", "100%"];
 export function AttendanceWeekPanel({ days }: { days: AttendanceDay[] }) {
   return (
     <Panel
-      title="Kehadiran minggu ini"
+      title="Attendance this week"
       icon={ChartBarBig}
-      actions={<SquareButton icon={Ellipsis} label="Opsi lain" />}
+      actions={<SquareButton icon={Ellipsis} label="More options" />}
     >
       <div className="flex flex-col gap-5">
         <ul className="flex flex-col gap-4 pl-2">
@@ -31,7 +31,7 @@ export function AttendanceWeekPanel({ days }: { days: AttendanceDay[] }) {
                   aria-valuenow={day.percent}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-label={`Kehadiran ${day.percent}%`}
+                  aria-label={`Attendance ${day.percent}%`}
                   className={cn("shadow-bar h-full rounded-xs", BAR_TONE[day.tone])}
                   style={{ width: `${day.percent}%` }}
                 />

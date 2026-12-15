@@ -25,7 +25,7 @@ src/
 ├── lib/
 │   ├── supabase/             # client.ts (browser), server.ts (server), proxy.ts (refresh sesi)
 │   ├── utils.ts              # cn() dan util umum
-│   └── format.ts             # format tanggal & "0,5 hari" (locale id-ID)
+│   └── format.ts             # format tanggal & "0.5 day" (locale en-GB)
 └── types/
     └── database.ts           # HASIL GENERATE Supabase. Jangan edit manual
 supabase/

@@ -18,7 +18,7 @@ type SidebarProps = {
 
 function Logo({ href }: { href: string }) {
   return (
-    <Link href={href} className="flex h-9 items-center" aria-label="Cutiku, ke beranda">
+    <Link href={href} className="flex h-9 items-center" aria-label="Cutiku, go to home">
       <Image src="/logo.svg" alt="" width={120} height={36} priority />
     </Link>
   );
@@ -36,7 +36,7 @@ export function Sidebar({ role, badges, user, homeHref }: SidebarProps) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Buka menu"
+          aria-label="Open menu"
           aria-expanded={open}
           className="rounded-control bg-surface-default text-icon-primary flex size-10 items-center justify-center"
         >
@@ -47,7 +47,7 @@ export function Sidebar({ role, badges, user, homeHref }: SidebarProps) {
       {open ? (
         <button
           type="button"
-          aria-label="Tutup menu"
+          aria-label="Close menu"
           onClick={close}
           className="bg-surface-overlay fixed inset-0 z-40 lg:hidden"
         />
@@ -65,7 +65,7 @@ export function Sidebar({ role, badges, user, homeHref }: SidebarProps) {
             <button
               type="button"
               onClick={close}
-              aria-label="Tutup menu"
+              aria-label="Close menu"
               className="rounded-control text-icon-primary flex size-10 items-center justify-center lg:hidden"
             >
               <X className="size-5" strokeWidth={2.25} />

@@ -4,12 +4,12 @@ import { formatCount, formatLongDate, formatPercent, formatShortDate } from "./f
 describe("format", () => {
   const date = new Date(2026, 11, 3);
 
-  it("menulis tanggal panjang dalam bahasa Indonesia", () => {
-    expect(formatLongDate(date)).toBe("Kamis, 3 Desember 2026");
+  it("menulis tanggal panjang dalam bahasa Inggris tanpa koma", () => {
+    expect(formatLongDate(date)).toBe("Thursday 3 December 2026");
   });
 
   it("menulis tanggal pendek tanpa titik", () => {
-    expect(formatShortDate(date)).toBe("3 Des 2026");
+    expect(formatShortDate(date)).toBe("3 Dec 2026");
   });
 
   it("menghitung persen dan aman untuk total nol", () => {

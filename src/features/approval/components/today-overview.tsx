@@ -12,8 +12,8 @@ export function TodayOverview({ data }: { data: TodayOverviewData }) {
   return (
     <>
       <PageHeader
-        title={`Hari ini, ${formatLongDate(data.today)}`}
-        description="Siapa yang tidak di kantor dan apa yang menunggu keputusanmu."
+        title={`Today, ${formatLongDate(data.today)}`}
+        description="Who is out of office and what needs your decision."
       />
       <NeedsAttentionAlert
         overdueCount={data.counts.overdue}
