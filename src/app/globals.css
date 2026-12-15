@@ -89,26 +89,34 @@
     #d3b8f5 55%,
     #e7d3fa 100%
   );
+  /* Kartu KPI: dari Figma (gradient 4 titik, opacity layer 20%) di atas putih 80%,
+     plus garis tepi putih bergradasi diagonal. */
   --gradient-kpi-danger: linear-gradient(
     180deg,
-    #fb43557a 0%,
-    #fb435500 18%,
-    #fb435552 66%,
-    #fb4355 100%
+    #fb435518 -3.1%,
+    #fb435500 15.8%,
+    #fb435510 64.7%,
+    #fb435533 100%
   );
   --gradient-kpi-success: linear-gradient(
     180deg,
-    #40ad347a 0%,
-    #40ad3400 18%,
-    #40ad3452 66%,
-    #40ad34 100%
+    #40ad3418 -3.1%,
+    #40ad3400 15.8%,
+    #40ad3410 64.7%,
+    #40ad3433 100%
   );
   --gradient-kpi-info: linear-gradient(
     180deg,
-    #437afb7a 0%,
-    #437afb00 18%,
-    #437afb52 66%,
-    #437afb 100%
+    #437afb18 -3.1%,
+    #437afb00 15.8%,
+    #437afb10 64.7%,
+    #437afb33 100%
+  );
+  --gradient-glass-stroke: linear-gradient(
+    to bottom right,
+    #ffffffcc 0%,
+    #ffffff00 48.6%,
+    #ffffffcc 100%
   );
 
   /* Banner gelap dan elemen aktif (menu, tab) */

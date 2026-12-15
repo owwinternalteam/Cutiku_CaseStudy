@@ -61,6 +61,19 @@ function NavEntry({
   onNavigate: (() => void) | undefined;
 }) {
   const Icon = item.icon;
+  if (item.soon) {
+    return (
+      <span
+        aria-disabled="true"
+        title="Fitur ini belum tersedia"
+        className={cn(itemBase, "text-text-placeholder hover:text-text-placeholder cursor-default")}
+      >
+        <Icon className="size-5" strokeWidth={2.25} aria-hidden />
+        <span className="flex-1">{item.label}</span>
+        <span className="text-caption">Segera</span>
+      </span>
+    );
+  }
   if (!item.children) {
     return (
       <Link href={item.href ?? "#"} onClick={onNavigate} className={itemBase}>

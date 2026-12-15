@@ -13,11 +13,15 @@ type KpiCardProps = {
   illustration: string;
 };
 
-const TONE_BG: Record<KpiCardProps["tone"], string> = {
-  danger: "bg-(image:--gradient-kpi-danger)",
-  success: "bg-(image:--gradient-kpi-success)",
-  info: "bg-(image:--gradient-kpi-info)",
+const TONE_TINT: Record<KpiCardProps["tone"], string> = {
+  danger: "[--kpi-tint:var(--gradient-kpi-danger)]",
+  success: "[--kpi-tint:var(--gradient-kpi-success)]",
+  info: "[--kpi-tint:var(--gradient-kpi-info)]",
 };
+
+// Lapisan sesuai Figma: tint warna + putih 80% di area isi, gradient putih di area border.
+const GLASS_BG =
+  "[background:var(--kpi-tint)_padding-box,linear-gradient(var(--surface-glass),var(--surface-glass))_padding-box,var(--gradient-glass-stroke)_border-box]";
 
 /** Kartu ringkasan kecil: judul, ilustrasi, angka, dan tombol ke daftarnya. */
 export function KpiCard({
@@ -32,8 +36,9 @@ export function KpiCard({
   return (
     <article
       className={cn(
-        "border-surface-glass bg-surface-glass relative flex min-h-56 flex-col justify-between overflow-hidden rounded-md border p-3",
-        TONE_BG[tone],
+        "relative flex min-h-56 flex-col justify-between overflow-hidden rounded-md border border-transparent p-3",
+        GLASS_BG,
+        TONE_TINT[tone],
       )}
     >
       <div className="flex items-start gap-3">
