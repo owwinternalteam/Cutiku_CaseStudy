@@ -90,6 +90,13 @@
   --gradient-kind-wfh: linear-gradient(135deg, #a6c1ff, #437afb);
   --gradient-overdue: linear-gradient(135deg, #ff9298, #f8616a);
 
+  /* ---------- Dari halaman "05 · Request history" (belum jadi variabel Figma) ---------- */
+  /* Tag status (StatusBadge). Status lain memakai gradien jenis di atas */
+  --gradient-status-approved: linear-gradient(90deg, #4ad980, #29bd63);
+  --surface-tag: #ebedf2; /* Completed, Cancelled */
+  --text-tag: #111113; /* Completed */
+  --text-tag-muted: #6b707d; /* Cancelled */
+
   /* Kartu ringkasan */
   --gradient-out-of-office: radial-gradient(
     circle at 30% 20%,
@@ -349,6 +356,9 @@
   --color-surface-orange-tint: var(--surface-orange-tint);
   --color-surface-neutral: var(--surface-neutral);
   --color-surface-control: var(--surface-control);
+  --color-surface-tag: var(--surface-tag);
+  --color-text-tag: var(--text-tag);
+  --color-text-tag-muted: var(--text-tag-muted);
   --color-chart-late: var(--chart-late);
   --color-chart-present: var(--chart-present);
   --color-chart-absent: var(--chart-absent);
