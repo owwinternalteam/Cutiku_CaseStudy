@@ -9,6 +9,8 @@ Ditambah lewat `pnpm dlx shadcn@latest add <nama>`. Styling sudah ikut token Fig
 Rencana awal: `button input label textarea select checkbox radio-group form dialog alert-dialog sheet popover calendar
 card badge table tabs tooltip sonner skeleton avatar dropdown-menu separator`.
 
+Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
+
 Aturan:
 
 - Varian baru (misal tombol `danger`) ditambah di file ui-nya pakai `cva`, bukan bikin `DangerButton`.
@@ -27,9 +29,17 @@ Aturan:
 | `DurationUnitSelect` | Hari penuh / setengah pagi / setengah siang                                  | `value`, `onChange`                                                           | belum  |
 | `AttachmentUpload`   | Upload JPG/PNG/PDF maks 5 MB                                                 | `value`, `onChange`, `required`                                               | belum  |
 | `CalendarMonth`      | Kalender bulanan dengan event per hari (tim & perusahaan)                    | `events`, `filters`                                                           | belum  |
-| `PageHeader`         | Judul halaman + aksi                                                         | `title`, `actions?`                                                           | belum  |
+| `PageHeader`         | Judul halaman + aksi                                                         | `title`, `description?`, `actions?`                                           | ada    |
 | `FilterBar`          | Filter jenis/status/tim/periode                                              | `filters`, `onChange`                                                         | belum  |
-| `AppShell`           | Layout + navigasi per role + badge antrian                                   | `role`                                                                        | belum  |
+| `AppShell`           | Layout + navigasi per role + badge antrian                                   | `role`, `user`, `breadcrumbs`, `badges?`                                      | ada    |
+| `Panel`              | Papan putih berjudul (ikon + judul + aksi) untuk satu bagian halaman         | `title`, `icon`, `actions?`                                                   | ada    |
+| `Pill`               | Label kecil bergradien: jenis pengajuan atau peringatan menunggu             | `tone: 'annual' \| 'sick' \| 'late' \| 'wfh' \| 'overdue'`                    | ada    |
+| `PersonRow`          | Baris karyawan: avatar, nama, keterangan, label di kanan                     | `name`, `subtitle`, `avatarSrc?`, `meta?`, `trailing?`                        | ada    |
+| `PersonAvatar`       | Foto karyawan, inisial kalau tanpa foto                                      | `name`, `src?`, `size?`                                                       | ada    |
+| `IconTile`           | Kotak ikon dekoratif di samping judul                                        | `icon`, `size?: 'sm' \| 'md'`                                                 | ada    |
+| `SquareButton`       | Tombol ikon persegi (menu titik tiga, panah gelap)                           | `icon`, `label`, `tone?: 'soft' \| 'dark'`                                    | ada    |
+| `SegmentedTabs`      | Tab filter, tab aktif gelap (client)                                         | `tabs`, `value`, `onChange`, `label`                                          | ada    |
+| `PanelMenu`          | Tombol titik tiga + dropdown aksi (tautan) di pojok panel (client)           | `items: { label, href, icon }[]`, `label?`                                    | ada    |
 
 Toast pakai `sonner` lewat helper `toast` dari `@/lib/toast` biar copy konsisten.
 

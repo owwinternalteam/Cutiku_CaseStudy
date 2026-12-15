@@ -14,6 +14,14 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Sidebar mode ikon (desktop saja). Dipicu data-sidebar-collapsed="true" di <aside>. */
+@custom-variant collapsed {
+  @media (width >= 64rem) {
+    &:where([data-sidebar-collapsed="true"], [data-sidebar-collapsed="true"] *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   /* ---------- Figma: Color (mode Light) ---------- */
@@ -71,6 +79,55 @@
 
   /* surface: netral */
   --surface-neutral: #e9e9e9;
+
+  /* ---------- Dari halaman "08 · Time Off › Overview" (belum jadi variabel Figma) ---------- */
+  --surface-control: #f9f9fb; /* tombol ikon, tab, select */
+
+  /* Pill jenis pengajuan */
+  --gradient-kind-annual: linear-gradient(135deg, #d3b8f5, #ab6ef1);
+  --gradient-kind-sick: linear-gradient(135deg, #fcc2c2, #fc8080);
+  --gradient-kind-late: linear-gradient(135deg, #ffbf8a, #fd9355);
+  --gradient-kind-wfh: linear-gradient(135deg, #a6c1ff, #437afb);
+  --gradient-overdue: linear-gradient(135deg, #ff9298, #f8616a);
+
+  /* Kartu ringkasan */
+  --gradient-out-of-office: radial-gradient(
+    circle at 30% 20%,
+    #c9a6f1 0%,
+    #d3b8f5 55%,
+    #e7d3fa 100%
+  );
+  /* Kartu KPI: persis dari CSS Figma, ditumpuk di atas --surface-glass */
+  --gradient-kpi-danger: linear-gradient(
+    180deg,
+    rgb(251 67 85 / 0.1) -3.14%,
+    rgb(251 67 85 / 0) 15.7%,
+    rgb(251 67 85 / 0.06) 64.76%,
+    rgb(251 67 85 / 0.2) 100%
+  );
+  --gradient-kpi-success: linear-gradient(
+    180deg,
+    rgb(64 173 52 / 0.1) -3.14%,
+    rgb(64 173 52 / 0) 15.7%,
+    rgb(64 173 52 / 0.06) 64.76%,
+    rgb(64 173 52 / 0.2) 100%
+  );
+  --gradient-kpi-info: linear-gradient(
+    180deg,
+    rgb(67 122 251 / 0.1) -3.14%,
+    rgb(67 122 251 / 0) 15.7%,
+    rgb(67 122 251 / 0.06) 64.76%,
+    rgb(67 122 251 / 0.2) 100%
+  );
+
+  /* Banner gelap dan elemen aktif (menu, tab) */
+  --gradient-banner: linear-gradient(180deg, #2e2f37 0%, #121318 50%, #030305 100%);
+  --gradient-raised: linear-gradient(180deg, #3b3b3b 0%, #292929 50%);
+
+  /* Grafik kehadiran */
+  --chart-late: #fd9355;
+  --chart-present: #40ad34;
+  --chart-absent: #fc8080;
 
   /* ---------- Figma: Palette (mode "Color 1" = default) ---------- */
   --palette-primary: #3aade7;
@@ -206,6 +263,9 @@
 }
 
 @theme inline {
+  /* Animasi: samakan dengan SMOOTH di src/lib/motion.ts (ADR 0003) */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Tipografi: belum ada di Figma variables. Ganti saat text styles sudah ada */
   --font-sans: var(--font-sans-app), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
@@ -215,6 +275,41 @@
   --radius-md: var(--radius);
   --radius-lg: var(--radius);
   --radius-xl: var(--radius);
+
+  /* Radius tambahan dari halaman Overview (belum ada di variabel Figma) */
+  --radius-xs: 0.5rem; /* pill 8 */
+  --radius-control: 1rem; /* tombol, avatar, search 16 */
+  --radius-banner: 1.5rem; /* banner 24 */
+  --radius-board: 2rem; /* papan putih dan kartu besar 32 */
+
+  /* Tipografi dari halaman Overview (font Geist) */
+  --text-display: 2.5rem;
+  --text-display--line-height: 2.75rem;
+  --text-display--letter-spacing: -0.04em;
+  --text-stat: 2rem;
+  --text-stat--line-height: 2.25rem;
+  --text-stat--letter-spacing: -0.04em;
+  --text-number: 1.5rem;
+  --text-number--line-height: 1.75rem;
+  --text-number--letter-spacing: -0.04em;
+  --text-title: 1rem;
+  --text-title--line-height: 1.125rem;
+  --text-title--letter-spacing: -0.06em;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.25rem;
+  --text-body-lg--letter-spacing: -0.02em;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.25rem;
+  --text-body--letter-spacing: -0.03em;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--letter-spacing: -0.03em;
+
+  /* Bayangan dari halaman Overview */
+  --shadow-raised: 0 10px 20px #0b0b1038, inset 0 1px 2px #ffffff2e;
+  --shadow-glass: inset 0 0 34px #ffffffd9, inset 0 0 7px #ffffff80;
+  --shadow-pill: inset 0 2px 4px #ffffff59;
+  --shadow-bar: 0 4px 10px #00000014;
 
   /* Spacing Figma space/1..12 = 4..48px sama dengan skala bawaan Tailwind (0.25rem), jadi tidak diubah */
 
@@ -253,6 +348,10 @@
   --color-surface-orange-strong: var(--surface-orange-strong);
   --color-surface-orange-tint: var(--surface-orange-tint);
   --color-surface-neutral: var(--surface-neutral);
+  --color-surface-control: var(--surface-control);
+  --color-chart-late: var(--chart-late);
+  --color-chart-present: var(--chart-present);
+  --color-chart-absent: var(--chart-absent);
   --color-palette-primary-bg: var(--palette-primary-bg);
   --color-palette-secondary-bg: var(--palette-secondary-bg);
   --color-palette-accent-bg: var(--palette-accent-bg);
