@@ -79,6 +79,9 @@ Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di t
 | Kebijakan             | Kebijakan           | `Policy`        | Aturan per jenis cuti. Ada preview sebelum aktif               |
 | Log aktivitas         | Log aktivitas       | `activity_logs` | Koreksi saldo, keputusan, perubahan jatah WFH + pelaku + waktu |
 | Rekap                 | Rekap cuti          | `Report`        | Per karyawan, jenis, periode. Ekspor CSV                       |
+| Tidak di kantor       | Tidak di kantor     | `Absentee`      | Karyawan yang cuti, izin telat, atau WFH hari ini (A-01)       |
+| Jenis ketidakhadiran  | —                   | `AbsenceKind`   | `annual`, `sick`, `late`, `wfh`. Untuk label di dashboard      |
+| Ringkasan hari ini    | Ringkasan           | `TodayOverview` | Isi dashboard admin hari ini (A-01)                            |
 
 ## Nilai default (dari "Pertanyaan terbuka" PRD, bisa berubah)
 
