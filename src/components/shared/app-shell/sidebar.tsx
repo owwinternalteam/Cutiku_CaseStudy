@@ -1,12 +1,13 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { getNavSections, type AppRole } from "./nav-items";
 import { SidebarNav } from "./sidebar-nav";
+import { useSidebarCollapsed } from "./use-sidebar-collapsed";
 import { UserCard, type ShellUser } from "./user-card";
 
 type SidebarProps = {
@@ -18,7 +19,11 @@ type SidebarProps = {
 
 function Logo({ href }: { href: string }) {
   return (
-    <Link href={href} className="flex h-9 items-center" aria-label="Cutiku, go to home">
+    <Link
+      href={href}
+      className="collapsed:hidden flex h-9 items-center"
+      aria-label="Cutiku, go to home"
+    >
       <Image src="/logo.svg" alt="" width={120} height={36} priority />
     </Link>
   );
@@ -28,6 +33,8 @@ function Logo({ href }: { href: string }) {
 export function Sidebar({ role, badges, user, homeHref }: SidebarProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const { collapsed, toggle } = useSidebarCollapsed();
+  const ToggleIcon = collapsed ? PanelLeftOpen : PanelLeftClose;
 
   return (
     <>
@@ -54,14 +61,25 @@ export function Sidebar({ role, badges, user, homeHref }: SidebarProps) {
       ) : null}
 
       <aside
+        data-sidebar-collapsed={collapsed}
         className={cn(
-          "bg-background fixed inset-y-0 left-0 z-50 flex w-73 flex-col justify-between gap-8 overflow-y-auto px-5 pt-5 pb-8 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
+          "bg-background collapsed:w-24 fixed inset-y-0 left-0 z-50 flex w-73 shrink-0 flex-col justify-between gap-8 overflow-y-auto px-5 pt-5 pb-8 transition-[transform,width] lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div className="flex flex-col gap-6">
-          <div className="flex items-center justify-between">
+          <div className="collapsed:justify-center flex items-center justify-between">
             <Logo href={homeHref} />
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              aria-pressed={collapsed}
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className="rounded-control text-icon-secondary hover:text-icon-primary hidden size-10 items-center justify-center transition-colors lg:flex"
+            >
+              <ToggleIcon className="size-5" strokeWidth={2.25} aria-hidden />
+            </button>
             <button
               type="button"
               onClick={close}

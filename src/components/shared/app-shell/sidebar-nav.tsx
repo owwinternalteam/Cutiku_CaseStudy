@@ -14,7 +14,9 @@ type SidebarNavProps = {
 };
 
 const itemBase =
-  "flex items-center gap-6 rounded-md px-5 py-4 text-body text-text-secondary transition-colors hover:text-text-primary";
+  "flex items-center gap-6 rounded-md px-5 py-4 text-body text-text-secondary transition-colors hover:text-text-primary collapsed:justify-center collapsed:px-0";
+/** Teks yang disembunyikan saat sidebar mode ikon */
+const label = "collapsed:hidden";
 
 function SubLink({
   link,
@@ -33,7 +35,7 @@ function SubLink({
       onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "text-body flex items-center justify-between rounded-sm py-2 pr-3 pl-14 transition-colors",
+        "text-body collapsed:hidden flex items-center justify-between rounded-sm py-2 pr-3 pl-14 transition-colors",
         active
           ? "text-text-inverse shadow-raised ml-7 bg-(image:--gradient-raised) pl-6"
           : "text-text-secondary hover:text-text-primary",
@@ -65,30 +67,42 @@ function NavEntry({
     return (
       <span
         aria-disabled="true"
-        title="This feature is not available yet"
+        title={`${item.label} (not available yet)`}
         className={cn(itemBase, "text-text-placeholder hover:text-text-placeholder cursor-default")}
       >
-        <Icon className="size-5" strokeWidth={2.25} aria-hidden />
-        <span className="flex-1">{item.label}</span>
-        <span className="text-caption">Soon</span>
+        <Icon className="size-5 shrink-0" strokeWidth={2.25} aria-hidden />
+        <span className={cn("flex-1", label)}>{item.label}</span>
+        <span className={cn("text-caption", label)}>Soon</span>
       </span>
     );
   }
   if (!item.children) {
     return (
-      <Link href={item.href ?? "#"} onClick={onNavigate} className={itemBase}>
-        <Icon className="size-5" strokeWidth={2.25} aria-hidden />
-        {item.label}
+      <Link href={item.href ?? "#"} onClick={onNavigate} title={item.label} className={itemBase}>
+        <Icon className="size-5 shrink-0" strokeWidth={2.25} aria-hidden />
+        <span className={label}>{item.label}</span>
       </Link>
     );
   }
+  const groupActive = item.children.some((link) => link.href === pathname);
   return (
-    <div className="flex flex-col gap-1 rounded-md px-2 pb-2">
-      <p className={cn(itemBase, "text-text-primary px-3")}>
-        <Icon className="size-5" strokeWidth={2.25} aria-hidden />
-        <span className="flex-1">{item.label}</span>
-        <ChevronDown className="size-4" strokeWidth={2.25} aria-hidden />
-      </p>
+    <div className="collapsed:p-0 flex flex-col gap-1 rounded-md px-2 pb-2">
+      {/* Mode ikon: header grup jadi tautan ke sub-menu pertama */}
+      <Link
+        href={item.children[0]?.href ?? "#"}
+        onClick={onNavigate}
+        title={item.label}
+        className={cn(
+          itemBase,
+          "text-text-primary px-3",
+          groupActive &&
+            "collapsed:text-text-inverse collapsed:shadow-raised collapsed:bg-(image:--gradient-raised)",
+        )}
+      >
+        <Icon className="size-5 shrink-0" strokeWidth={2.25} aria-hidden />
+        <span className={cn("flex-1", label)}>{item.label}</span>
+        <ChevronDown className={cn("size-4", label)} strokeWidth={2.25} aria-hidden />
+      </Link>
       {item.children.map((link) => (
         <SubLink
           key={link.href}
@@ -110,7 +124,9 @@ export function SidebarNav({ sections, badges, onNavigate }: SidebarNavProps) {
       {sections.map((section, index) => (
         <div key={section.title ?? index} className="flex flex-col gap-1">
           {section.title ? (
-            <p className="text-caption text-text-secondary px-5 pt-4 pb-1">{section.title}</p>
+            <p className={cn("text-caption text-text-secondary px-5 pt-4 pb-1", label)}>
+              {section.title}
+            </p>
           ) : null}
           {section.items.map((item) => (
             <NavEntry
