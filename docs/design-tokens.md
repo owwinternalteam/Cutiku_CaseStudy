@@ -9,22 +9,52 @@ Token hidup di `src/app/globals.css`. Figma adalah sumbernya; kode mengikuti.
 - Spacing pakai skala Tailwind (4px). Kalau Figma memakai skala lain, set `--spacing` di `@theme`.
 - Perubahan token = PR sendiri, di-review pemilik `globals.css`.
 
-## Pemetaan (isi dari Figma variables)
+## Pemetaan
 
-| Variabel Figma                | CSS variable                                           | Kelas Tailwind            | Nilai |
-| ----------------------------- | ------------------------------------------------------ | ------------------------- | ----- |
-| _contoh: color/brand/primary_ | `--primary`                                            | `bg-primary`              | _isi_ |
-|                               | `--primary-foreground`                                 | `text-primary-foreground` |       |
-|                               | `--secondary`                                          | `bg-secondary`            |       |
-|                               | `--background` / `--foreground`                        | `bg-background`           |       |
-|                               | `--muted` / `--muted-foreground`                       | `text-muted-foreground`   |       |
-|                               | `--border` / `--input` / `--ring`                      | `border-border`           |       |
-|                               | `--destructive`                                        | `bg-destructive`          |       |
-|                               | `--success` / `--warning` / `--info`                   | `bg-success`              |       |
-|                               | `--status-*` (7 status)                                | `bg-status-pending`       |       |
-|                               | `--calendar-*` (cuti, telat, WFH, libur, cuti bersama) | `bg-calendar-wfh`         |       |
-| _radius/md_                   | `--radius`                                             | `rounded-lg`              |       |
-| _font family_                 | `--font-sans-app` (next/font)                          | `font-sans`               |       |
+Sumber: Figma "HR Management HiFi" → Variables. Diisi manual dari screenshot (2026-12-15).
+
+### Collection Color (mode Light)
+
+| Variabel Figma                                | CSS variable  | Nilai                          |
+| --------------------------------------------- | ------------- | ------------------------------ |
+| text/primary, secondary, placeholder, inverse | `--text-*`    | 292929, 737373, A2A2A2, FFFFFF |
+| icon/primary, secondary, inverse              | `--icon-*`    | 292929, 737373, FFFFFF         |
+| bg/page                                       | `--bg-page`   | EDEDED                         |
+| surface (26 variabel)                         | `--surface-*` | lihat `globals.css`            |
+
+**Nama surface belum pasti.** Nama variabel di grup surface tidak kelihatan di screenshot, jadi namanya ditebak dari warna dan urutan (`--surface-glass`, `--surface-info-soft`, `--surface-warning-strong`, dst). Nilainya sudah sesuai Figma. Kalau nama Figma aslinya beda, samakan namanya lewat PR.
+
+### Collection Palette (5 mode)
+
+`--palette-primary`, `-secondary`, `-accent`, `-*-bg`, `hero-base`, `on-*`, `-*-end`. Mode "Color 1" (primary 3AADE7) jadi default di `:root`. Mode lain bisa dipakai dengan `data-theme="palette-2"` s/d `palette-5` di elemen `<html>`.
+
+### Semantik shadcn
+
+| CSS variable                         | Menunjuk ke                                                           | Kelas                   |
+| ------------------------------------ | --------------------------------------------------------------------- | ----------------------- |
+| `--background` / `--foreground`      | `--bg-page` / `--text-primary`                                        | `bg-background`         |
+| `--card`, `--popover`                | `--surface-default`                                                   | `bg-card`               |
+| `--primary` / `--primary-foreground` | `--text-primary` / `--text-inverse` (pill dan tombol hitam di desain) | `bg-primary`            |
+| `--secondary`, `--accent`            | `--palette-secondary`, `--palette-accent`                             | `bg-secondary`          |
+| `--muted` / `--muted-foreground`     | `--surface-muted` / `--text-secondary`                                | `text-muted-foreground` |
+| `--border`, `--input`                | `--surface-divider` (000000 10%)                                      | `border-border`         |
+| `--ring`                             | `--palette-primary`                                                   | `ring-ring`             |
+| `--destructive`                      | `--surface-danger`                                                    | `bg-destructive`        |
+| `--success`, `--warning`, `--info`   | `--surface-success`, `-warning`, `-info`                              | `bg-success`            |
+| `--status-*`, `--calendar-*`         | warna surface                                                         | `bg-status-pending`     |
+
+Token mentah Figma juga punya kelas sendiri, contoh `text-text-secondary`, `bg-surface-glass`, `bg-palette-primary-bg`. Pakai semantik shadcn dulu, token mentah kalau tidak ada padanannya.
+
+### Radius dan spacing
+
+| Figma                                      | Tailwind                                                 |
+| ------------------------------------------ | -------------------------------------------------------- |
+| radius/sm 12                               | `rounded-sm`                                             |
+| radius/md 20                               | `rounded-md`, `rounded-lg`, `rounded-xl`                 |
+| radius/full 999                            | `rounded-full`                                           |
+| space/1, 2, 3, 4, 5, 6, 8, 10, 12 (4–48px) | `p-1` … `p-12` (skala bawaan Tailwind 4px, tidak diubah) |
+
+Font belum ada di Figma variables, jadi `--font-sans` masih bawaan.
 
 ## Tipografi
 
