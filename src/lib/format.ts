@@ -33,3 +33,8 @@ export function formatPercent(part: number, total: number): string {
 export function formatCount(value: number): string {
   return String(value).padStart(2, "0");
 }
+
+/** "December 2026" (judul kalender) */
+export function formatMonthYear(date: Date): string {
+  return new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric" }).format(date);
+}

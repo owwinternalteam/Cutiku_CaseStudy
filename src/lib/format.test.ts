@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatCount, formatLongDate, formatPercent, formatShortDate } from "./format";
+import {
+  formatCount,
+  formatLongDate,
+  formatMonthYear,
+  formatPercent,
+  formatShortDate,
+} from "./format";
 
 describe("format", () => {
   const date = new Date(2026, 11, 3);
@@ -20,5 +26,9 @@ describe("format", () => {
   it("menambah nol di depan angka satuan", () => {
     expect(formatCount(6)).toBe("06");
     expect(formatCount(12)).toBe("12");
+  });
+
+  it("menulis bulan dan tahun untuk judul kalender", () => {
+    expect(formatMonthYear(date)).toBe("December 2026");
   });
 });
