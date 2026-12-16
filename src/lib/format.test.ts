@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   formatCount,
   formatDate,
+  formatDateRange,
+  formatDayMonth,
   formatDays,
   formatLongDate,
   formatPercent,
@@ -37,5 +39,18 @@ describe("format", () => {
     expect(formatDays(1)).toBe("1 day");
     expect(formatDays(6)).toBe("6 days");
     expect(formatDays(0.5)).toBe("0.5 days");
+  });
+
+  it("menulis tanggal tanpa tahun", () => {
+    expect(formatDayMonth(new Date(2026, 10, 30))).toBe("30 Nov");
+  });
+
+  it.each([
+    [new Date(2026, 11, 8), new Date(2026, 11, 8), "8 Dec 2026"],
+    [new Date(2026, 11, 17), new Date(2026, 11, 18), "17–18 Dec 2026"],
+    [new Date(2026, 10, 28), new Date(2026, 11, 2), "28 Nov – 2 Dec 2026"],
+    [new Date(2026, 11, 30), new Date(2027, 0, 2), "30 Dec 2026 – 2 Jan 2027"],
+  ])("menulis rentang %s – %s jadi %s", (start, end, expected) => {
+    expect(formatDateRange(start, end)).toBe(expected);
   });
 });
