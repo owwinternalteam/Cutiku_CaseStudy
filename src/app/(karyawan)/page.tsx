@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/shared/app-shell";
 import { PageHeader } from "@/components/shared/page-header";
 import { BalanceBoard, getBalanceBreakdown, getBalanceSummary } from "@/features/balance";
 import {
@@ -13,9 +12,8 @@ import {
   UpcomingHolidaysPanel,
 } from "@/features/team-calendar";
 import { formatLongDate } from "@/lib/format";
+import { EmployeeShell } from "@/app/(karyawan)/employee-shell";
 
-// Sementara: karyawan contoh dari Figma. Diganti user login begitu B-01 jalan.
-const SAMPLE_EMPLOYEE = { name: "Rina Anggraini", subtitle: "Marketing team" };
 const SAMPLE_TODAY = new Date(2026, 11, 3);
 
 /** Beranda karyawan (K-01). */
@@ -28,7 +26,7 @@ export default async function HomePage() {
     getUpcomingHolidays(),
   ]);
   return (
-    <AppShell role="employee" user={SAMPLE_EMPLOYEE} breadcrumbs={[{ label: "Home" }]}>
+    <EmployeeShell breadcrumbs={[{ label: "Home" }]}>
       <PageHeader
         title="Hi, Rina"
         description={formatLongDate(SAMPLE_TODAY)}
@@ -42,6 +40,6 @@ export default async function HomePage() {
           <UpcomingHolidaysPanel holidays={holidays} />
         </div>
       </div>
-    </AppShell>
+    </EmployeeShell>
   );
 }

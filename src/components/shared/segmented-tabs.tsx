@@ -1,8 +1,9 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type SegmentedTab<T extends string> = { value: T; label: string };
+type SegmentedTab<T extends string> = { value: T; label: string; icon?: LucideIcon };
 
 type SegmentedTabsProps<T extends string> = {
   tabs: SegmentedTab<T>[];
@@ -26,6 +27,7 @@ export function SegmentedTabs<T extends string>({
     >
       {tabs.map((tab) => {
         const active = tab.value === value;
+        const Icon = tab.icon;
         return (
           <button
             key={tab.value}
@@ -34,12 +36,13 @@ export function SegmentedTabs<T extends string>({
             aria-selected={active}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "text-body-lg focus-visible:ring-ring flex-1 rounded-sm px-4 py-2 whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none",
+              "text-body-lg focus-visible:ring-ring flex flex-1 items-center justify-center gap-2 rounded-sm px-4 py-2 whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none",
               active
                 ? "text-text-inverse shadow-raised bg-(image:--gradient-raised)"
                 : "text-text-secondary hover:text-text-primary",
             )}
           >
+            {Icon ? <Icon className="size-5" strokeWidth={2.25} aria-hidden /> : null}
             {tab.label}
           </button>
         );
