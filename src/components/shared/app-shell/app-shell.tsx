@@ -10,11 +10,20 @@ type AppShellProps = {
   breadcrumbs: Crumb[];
   /** Angka di menu, dikunci pakai href. Contoh: { "/admin/antrian": 4 } */
   badges?: Partial<Record<string, number>>;
+  /** Lonceng notifikasi di baris atas (dari `features/notification`) */
+  notifications?: ReactNode;
   children: ReactNode;
 };
 
 /** Kerangka halaman: menu samping per role, baris atas, dan isi halaman. */
-export function AppShell({ role, user, breadcrumbs, badges, children }: AppShellProps) {
+export function AppShell({
+  role,
+  user,
+  breadcrumbs,
+  badges,
+  notifications,
+  children,
+}: AppShellProps) {
   return (
     <div className="bg-background flex min-h-screen flex-col lg:flex-row">
       <Sidebar
@@ -24,7 +33,7 @@ export function AppShell({ role, user, breadcrumbs, badges, children }: AppShell
         {...(badges ? { badges } : {})}
       />
       <div className="flex min-w-0 flex-1 flex-col">
-        <Topbar breadcrumbs={breadcrumbs} />
+        <Topbar breadcrumbs={breadcrumbs} notifications={notifications} />
         <main className="flex flex-col gap-6 px-5 pt-6 pb-12 lg:px-12">{children}</main>
       </div>
     </div>

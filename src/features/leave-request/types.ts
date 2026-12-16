@@ -14,3 +14,30 @@ export type LeaveRequestSummary = {
   submittedAt: Date;
   status: RequestStatus;
 };
+
+/** Satu langkah di kartu "Status history" (Figma 06). */
+export type StatusStep = {
+  title: string;
+  detail: string;
+  /** done = hijau, current = oranye, upcoming = abu-abu */
+  state: "done" | "current" | "upcoming";
+};
+
+/** Satu baris di kartu "Balance impact". Angkanya dari database (ADR 0002), client hanya menampilkan. */
+export type BalanceImpactRow = {
+  label: string;
+  days: number;
+  kind: "balance" | "held" | "deducted" | "returned" | "total";
+};
+
+/** Detail pengajuan (K-07). */
+export type LeaveRequestDetail = LeaveRequestSummary & {
+  /** Keterangan durasi setelah jumlah hari, misalnya "full day" atau "24 Dec is collective leave" */
+  durationNote: string;
+  reason: string;
+  attachment: { name: string; url: string } | null;
+  hrNote: { author: string; text: string } | null;
+  steps: StatusStep[];
+  /** Kosong untuk jenis yang tidak memotong saldo tahunan (WFH, sakit, dst.) */
+  balanceImpact: BalanceImpactRow[];
+};
