@@ -13,6 +13,11 @@ const STATUS_BADGE: Record<RequestStatus, { label: string; tone: PillTone }> = {
   completed: { label: "Completed", tone: "completed" },
 };
 
+/** Teks status seperti di badge, untuk tempat lain (opsi filter, pengumuman) */
+export function getStatusLabel(status: RequestStatus): string {
+  return STATUS_BADGE[status].label;
+}
+
 type StatusBadgeProps = {
   status: RequestStatus;
   className?: string;
