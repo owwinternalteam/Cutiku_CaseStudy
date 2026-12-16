@@ -48,7 +48,6 @@
   --surface-divider: #0000001a; /* 000000 10% */
   --surface-inverse: #040f05;
   --surface-overlay: #00000066; /* 000000 40% */
-  --surface-scrim: #00000052; /* 000000 32%, latar di belakang drawer */
 
   /* surface: biru (info) */
   --surface-info: #86caff;
@@ -90,11 +89,13 @@
   --gradient-kind-late: linear-gradient(135deg, #ffbf8a, #fd9355);
   --gradient-kind-wfh: linear-gradient(135deg, #a6c1ff, #437afb);
   --gradient-overdue: linear-gradient(135deg, #ff9298, #f8616a);
-  --gradient-status-active: linear-gradient(
-    135deg,
-    #4ad980,
-    #29bd63
-  ); /* tag "Active" di preview saldo */
+
+  /* ---------- Dari halaman "05 · Request history" (belum jadi variabel Figma) ---------- */
+  /* Tag status (StatusBadge). Status lain memakai gradien jenis di atas */
+  --gradient-status-approved: linear-gradient(90deg, #4ad980, #29bd63);
+  --surface-tag: #ebedf2; /* Completed, Cancelled */
+  --text-tag: #111113; /* Completed */
+  --text-tag-muted: #6b707d; /* Cancelled */
 
   /* Kartu ringkasan */
   --gradient-out-of-office: radial-gradient(
@@ -124,6 +125,23 @@
     rgb(67 122 251 / 0) 15.7%,
     rgb(67 122 251 / 0.06) 64.76%,
     rgb(67 122 251 / 0.2) 100%
+  );
+
+  /* Halaman login (Figma 01): latar panel brand dan kartu pratinjau cuti tahunan */
+  --gradient-auth-brand:
+    linear-gradient(
+      124deg,
+      rgb(166 115 245 / 0.14) 0%,
+      rgb(67 122 251 / 0.08) 39.29%,
+      rgb(250 143 56 / 0.12) 71.43%
+    ),
+    linear-gradient(#f7f6f9, #f7f6f9);
+  --gradient-preview-annual: linear-gradient(
+    180deg,
+    rgb(166 115 245 / 0.1) -3.14%,
+    rgb(166 115 245 / 0) 15.43%,
+    rgb(166 115 245 / 0.08) 64.93%,
+    rgb(166 115 245 / 0.22) 100%
   );
 
   /* Banner gelap dan elemen aktif (menu, tab) */
@@ -334,6 +352,12 @@
   --text-title: 1rem;
   --text-title--line-height: 1.125rem;
   --text-title--letter-spacing: -0.06em;
+  --text-heading: 1.125rem; /* judul EmptyState admin (Figma 18/22) */
+  --text-heading--line-height: 1.375rem;
+  --text-heading--letter-spacing: -0.03em;
+  --text-dialog-title: 1.25rem; /* judul dialog (Figma 20/24) */
+  --text-dialog-title--line-height: 1.5rem;
+  --text-dialog-title--letter-spacing: -0.03em;
   --text-body-lg: 1rem;
   --text-body-lg--line-height: 1.25rem;
   --text-body-lg--letter-spacing: -0.02em;
@@ -349,9 +373,9 @@
   --shadow-glass: inset 0 0 34px #ffffffd9, inset 0 0 7px #ffffff80;
   --shadow-pill: inset 0 2px 4px #ffffff59;
   --shadow-bar: 0 4px 10px #00000014;
-  --shadow-drawer: -8px 0 32px #00000024;
-  --shadow-knob: 0 1px 2px #00000026;
-  --shadow-dialog: 0 12px 36px #00000029;
+  --shadow-drawer: -12px 0 36px #00000029; /* drawer kanan (Figma 03d) */
+  --shadow-dialog: 0 16px 40px #00000024; /* dialog konfirmasi (Figma 09c) */
+  --shadow-knob: 0 1px 2px #00000026; /* knob switch */
 
   /* Spacing Figma space/1..12 = 4..48px sama dengan skala bawaan Tailwind (0.25rem), jadi tidak diubah */
 
@@ -371,7 +395,6 @@
   --color-surface-divider: var(--surface-divider);
   --color-surface-inverse: var(--surface-inverse);
   --color-surface-overlay: var(--surface-overlay);
-  --color-surface-scrim: var(--surface-scrim);
   --color-surface-info: var(--surface-info);
   --color-surface-info-soft: var(--surface-info-soft);
   --color-surface-info-subtle: var(--surface-info-subtle);
@@ -392,6 +415,9 @@
   --color-surface-orange-tint: var(--surface-orange-tint);
   --color-surface-neutral: var(--surface-neutral);
   --color-surface-control: var(--surface-control);
+  --color-surface-tag: var(--surface-tag);
+  --color-text-tag: var(--text-tag);
+  --color-text-tag-muted: var(--text-tag-muted);
   --color-chart-late: var(--chart-late);
   --color-chart-present: var(--chart-present);
   --color-chart-absent: var(--chart-absent);

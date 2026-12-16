@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useState } from "react";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { applyLeaveTypeForm, createLeaveType } from "../form-values";
 import type { LeaveTypeFormValues } from "../schema";
@@ -34,9 +35,11 @@ export function LeaveTypeTable({ leaveTypes, highlightedId, onChange }: LeaveTyp
         replace(id, (type) => applyLeaveTypeForm(type, values)),
         id,
       );
+      toast.success(`${values.name} updated.`);
     } else {
       const created = createLeaveType(values, crypto.randomUUID());
       onChange([...leaveTypes, created], created.id);
+      toast.success(`${created.name} added.`);
     }
     setTarget(null);
   };

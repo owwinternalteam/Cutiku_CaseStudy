@@ -24,8 +24,8 @@ export function DrawerFormShell({
     <form noValidate onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
       <header className="border-border flex items-start justify-between gap-3 border-b px-6 py-5">
         <div className="flex flex-col gap-1">
-          <SheetDescription>{eyebrow}</SheetDescription>
-          <SheetTitle>{title}</SheetTitle>
+          <SheetDescription className="text-caption">{eyebrow}</SheetDescription>
+          <SheetTitle className="text-number pr-0 font-normal">{title}</SheetTitle>
         </div>
         <SheetClose
           aria-label="Close"

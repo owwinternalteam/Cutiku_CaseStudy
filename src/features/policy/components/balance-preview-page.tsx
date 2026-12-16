@@ -3,7 +3,6 @@
 import { CircleMinus, Hourglass, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { BalancePreview } from "../types";
@@ -16,7 +15,6 @@ import { SetupStepper } from "./setup-stepper";
 /** Halaman preview saldo sebelum aktivasi (frame Figma 11c, langkah 6 setup awal). */
 export function BalancePreviewPage({ data }: { data: BalancePreview }) {
   const router = useRouter();
-  const [confirming, setConfirming] = useState(false);
 
   return (
     <>
@@ -29,7 +27,13 @@ export function BalancePreviewPage({ data }: { data: BalancePreview }) {
             <Link href="/admin/kebijakan" className={buttonVariants({ variant: "outline" })}>
               ‹ Back to fix
             </Link>
-            <Button onClick={() => setConfirming(true)}>Activate policy</Button>
+            <ActivatePolicyDialog
+              trigger={<Button>Activate policy</Button>}
+              employeeCount={data.employeeCount}
+              activeTypeCount={data.activeTypeCount}
+              holidays={data.holidaySummary}
+              onConfirm={() => router.push("/admin/kebijakan")}
+            />
           </div>
         }
       />
@@ -72,14 +76,6 @@ export function BalancePreviewPage({ data }: { data: BalancePreview }) {
         />
       ) : null}
       <BalancePreviewTable rows={data.rows} employeeCount={data.employeeCount} />
-      <ActivatePolicyDialog
-        open={confirming}
-        onOpenChange={setConfirming}
-        employeeCount={data.employeeCount}
-        activeTypeCount={data.activeTypeCount}
-        holidays={data.holidaySummary}
-        onConfirm={() => router.push("/admin/kebijakan")}
-      />
     </>
   );
 }

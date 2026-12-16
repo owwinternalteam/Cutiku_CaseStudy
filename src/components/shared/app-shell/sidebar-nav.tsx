@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 import { NavGroup } from "./nav-group";
 import type { NavItem, NavSection } from "./nav-items";
@@ -61,9 +62,13 @@ function NavEntry({
   );
 }
 
-/** Daftar menu samping. Menandai halaman aktif dari URL. */
-export function SidebarNav({ sections, badges, onNavigate, collapsed }: SidebarNavProps) {
-  const pathname = usePathname();
+function NavList({
+  sections,
+  badges,
+  onNavigate,
+  collapsed,
+  pathname,
+}: SidebarNavProps & { pathname: string }) {
   return (
     <nav aria-label="Main menu" className="flex flex-col gap-1">
       {sections.map((section, index) => (
@@ -91,5 +96,21 @@ export function SidebarNav({ sections, badges, onNavigate, collapsed }: SidebarN
         </div>
       ))}
     </nav>
+  );
+}
+
+function CurrentNavList(props: SidebarNavProps) {
+  return <NavList {...props} pathname={usePathname()} />;
+}
+
+/**
+ * Daftar menu samping. Menandai halaman aktif dari URL.
+ * URL baru ada saat request, jadi dibungkus Suspense: saat prerender tampil menu tanpa item aktif.
+ */
+export function SidebarNav(props: SidebarNavProps) {
+  return (
+    <Suspense fallback={<NavList {...props} pathname="" />}>
+      <CurrentNavList {...props} />
+    </Suspense>
   );
 }

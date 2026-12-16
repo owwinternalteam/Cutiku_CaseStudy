@@ -56,6 +56,7 @@ export function LeaveTypeFields({ form, isNew }: LeaveTypeFieldsProps) {
         <Input
           id="leave-type-name"
           placeholder="e.g. Bereavement leave"
+          className="bg-surface-default text-body rounded-sm px-3"
           aria-invalid={errors.name ? true : undefined}
           {...form.register("name")}
         />

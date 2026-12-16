@@ -1,8 +1,8 @@
 import { ClipboardList } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import type { ReactNode } from "react";
 
-/** Info bahwa jenis cuti diisi dari template aturan umum di Indonesia. */
-export function TemplateBanner({ onReset }: { onReset: () => void }) {
+/** Info bahwa jenis cuti diisi dari template aturan umum di Indonesia. `action` = tombol reset. */
+export function TemplateBanner({ action }: { action: ReactNode }) {
   return (
     <section className="flex flex-col gap-3 rounded-md bg-(image:--gradient-banner-soft) px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-caption text-text-primary flex items-start gap-3 sm:items-center">
@@ -10,14 +10,7 @@ export function TemplateBanner({ onReset }: { onReset: () => void }) {
         We&apos;ve prepared leave types based on common rules in Indonesia. Adjust them to your
         company policy.
       </p>
-      <Button
-        variant="soft"
-        size="sm"
-        className="rounded-control self-start sm:self-auto"
-        onClick={onReset}
-      >
-        Reset to template
-      </Button>
+      {action}
     </section>
   );
 }

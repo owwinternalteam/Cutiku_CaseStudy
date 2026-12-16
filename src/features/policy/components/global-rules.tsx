@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent } from "@/components/ui/sheet";
+import { toast } from "@/lib/toast";
 import { describeGlobalRules } from "../global-rules";
 import type { GlobalSettings } from "../types";
 import { GlobalRulesForm } from "./global-rules-form";
@@ -33,12 +34,13 @@ export function GlobalRules({ settings, onChange }: GlobalRulesProps) {
         ))}
       </div>
       <Sheet open={editing} onOpenChange={setEditing}>
-        <SheetContent>
+        <SheetContent hideClose className="gap-0 overflow-hidden p-0">
           {editing ? (
             <GlobalRulesForm
               settings={settings}
               onSave={(next) => {
                 onChange(next);
+                toast.success("Global rules updated.");
                 setEditing(false);
               }}
             />

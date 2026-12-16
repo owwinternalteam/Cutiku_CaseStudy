@@ -1,7 +1,7 @@
 import { CalendarX, Hourglass, ListOrdered } from "lucide-react";
 import { formatCount } from "@/lib/format";
 import type { TodayOverview } from "../types";
-import { KpiCard } from "./kpi-card";
+import { KpiCard } from "@/components/shared/kpi-card";
 import { OutOfOfficeCard } from "./out-of-office-card";
 
 type SummaryBoardProps = {

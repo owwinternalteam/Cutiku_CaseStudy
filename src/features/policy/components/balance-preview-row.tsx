@@ -9,7 +9,7 @@ export const PREVIEW_GRID =
   "grid grid-cols-[1.66fr_1.1fr_1.9fr_1.1fr_1.1fr_0.64fr_0.72fr_0.9fr] items-center gap-3 px-4";
 
 const STATUS: Record<PreviewStatus, { label: string; tone: PillTone }> = {
-  active: { label: "Active", tone: "active" },
+  active: { label: "Active", tone: "approved" },
   prorated: { label: "Prorated", tone: "wfh" },
   waiting: { label: "Waiting period", tone: "late" },
 };
@@ -57,13 +57,13 @@ export function BalancePreviewRow({ row, index }: { row: Row; index: number }) {
         {formatDays(row.allowanceDays)}
       </span>
       <span role="cell" className="text-caption text-surface-danger">
-        {formatSigned(row.collectiveDays)}
+        {row.collectiveDays === 0 ? "0" : formatSigned(row.collectiveDays)}
       </span>
       <span role="cell" className="text-caption text-text-secondary">
-        {formatSigned(row.usedDays)}
+        {row.usedDays}
       </span>
       <span role="cell" className="text-caption text-text-secondary">
-        {formatSigned(row.pendingDays)}
+        {row.pendingDays}
       </span>
       <span role="cell" className="text-body text-text-primary">
         {formatDays(row.availableDays)}

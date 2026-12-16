@@ -6,7 +6,7 @@ export type PolicySetupStep = { label: string; status: SetupStepStatus };
 export type DurationUnit = "full_day" | "half_day_morning" | "half_day_afternoon";
 
 /** Peristiwa cuti khusus dengan kuota hari sendiri (menikah, duka, dst) */
-export type LeaveEvent = { id: string; name: string; days: number };
+type LeaveEvent = { id: string; name: string; days: number };
 
 /** Satu baris di tabel jenis cuti (A-07) */
 export type LeaveType = {

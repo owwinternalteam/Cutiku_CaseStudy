@@ -54,7 +54,7 @@ export function AllowanceField({ value, onChange, error }: AllowanceFieldProps) 
             onChange={(event) =>
               onChange({ kind: "days_per_year", days: event.target.valueAsNumber })
             }
-            className="w-24"
+            className="bg-surface-default text-body w-24 rounded-sm px-3"
           />
           days per year
         </label>

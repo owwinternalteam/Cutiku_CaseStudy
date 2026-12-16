@@ -15,7 +15,7 @@ type LeaveTypeDrawerProps = {
 export function LeaveTypeDrawer({ target, onClose, onSave }: LeaveTypeDrawerProps) {
   return (
     <Sheet open={target !== null} onOpenChange={(open) => (open ? undefined : onClose())}>
-      <SheetContent>
+      <SheetContent hideClose className="gap-0 overflow-hidden p-0">
         {target ? (
           <LeaveTypeForm
             key={target.mode === "add" ? "add" : target.leaveType.id}

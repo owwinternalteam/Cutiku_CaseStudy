@@ -1,10 +1,17 @@
 import { Bell, Search } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 export type Crumb = { label: string; href?: string };
 
+type TopbarProps = {
+  breadcrumbs: Crumb[];
+  /** Lonceng notifikasi dari fitur notifikasi. Tanpa ini, tampil lonceng statis */
+  notifications?: ReactNode;
+};
+
 /** Baris atas: breadcrumb, kotak cari, dan notifikasi. */
-export function Topbar({ breadcrumbs }: { breadcrumbs: Crumb[] }) {
+export function Topbar({ breadcrumbs, notifications }: TopbarProps) {
   return (
     <div className="flex items-center justify-between gap-4 px-5 py-3 lg:px-12">
       <nav aria-label="Breadcrumb" className="hidden sm:block">
@@ -37,13 +44,15 @@ export function Topbar({ breadcrumbs }: { breadcrumbs: Crumb[] }) {
           />
           <kbd className="text-caption hidden sm:inline">⌘K</kbd>
         </label>
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="rounded-control bg-surface-default text-icon-primary flex size-10 shrink-0 items-center justify-center"
-        >
-          <Bell className="size-5" strokeWidth={2.25} />
-        </button>
+        {notifications ?? (
+          <button
+            type="button"
+            aria-label="Notifications"
+            className="rounded-control bg-surface-default text-icon-primary flex size-10 shrink-0 items-center justify-center"
+          >
+            <Bell className="size-5" strokeWidth={2.25} />
+          </button>
+        )}
       </div>
     </div>
   );
