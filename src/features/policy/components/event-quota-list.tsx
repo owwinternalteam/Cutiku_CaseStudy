@@ -25,9 +25,10 @@ const EVENT_ICON: Partial<Record<string, LucideIcon>> = {
 export function EventQuotaList({ form }: { form: UseFormReturn<LeaveTypeFormValues> }) {
   const { fields, append } = useFieldArray({ control: form.control, name: "events" });
   const eventErrors = form.formState.errors.events;
-  const firstError = Array.isArray(eventErrors)
+  const rowError = Array.isArray(eventErrors)
     ? eventErrors.map((e) => e?.name?.message ?? e?.days?.message).find(Boolean)
     : undefined;
+  const firstError = rowError ?? eventErrors?.root?.message ?? eventErrors?.message;
 
   return (
     <section aria-labelledby="quota-per-event" className="flex flex-col gap-2">
