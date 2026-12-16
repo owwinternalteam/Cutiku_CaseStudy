@@ -375,6 +375,7 @@
   --shadow-bar: 0 4px 10px #00000014;
   --shadow-drawer: -12px 0 36px #00000029; /* drawer kanan (Figma 03d) */
   --shadow-dialog: 0 16px 40px #00000024; /* dialog konfirmasi (Figma 09c) */
+  --shadow-knob: 0 1px 2px #00000026; /* knob switch */
 
   /* Spacing Figma space/1..12 = 4..48px sama dengan skala bawaan Tailwind (0.25rem), jadi tidak diubah */
 

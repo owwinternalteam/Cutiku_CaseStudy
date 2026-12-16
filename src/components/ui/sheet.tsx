@@ -15,11 +15,19 @@ function SheetTrigger(props: ComponentProps<typeof SheetPrimitive.Trigger>) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
+function SheetClose(props: ComponentProps<typeof SheetPrimitive.Close>) {
+  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
+}
+
 function SheetContent({
   className,
   children,
+  hideClose = false,
   ...props
-}: ComponentProps<typeof SheetPrimitive.Content>) {
+}: ComponentProps<typeof SheetPrimitive.Content> & {
+  /** Sembunyikan tombol X bawaan kalau isi drawer punya tombol tutup sendiri */
+  hideClose?: boolean;
+}) {
   return (
     <SheetPrimitive.Portal>
       <SheetPrimitive.Overlay
@@ -36,10 +44,12 @@ function SheetContent({
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="text-icon-secondary hover:text-text-primary focus-visible:ring-ring absolute top-7 right-7 rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none">
-          <X className="size-5" aria-hidden />
-          <span className="sr-only">Close</span>
-        </SheetPrimitive.Close>
+        {hideClose ? null : (
+          <SheetPrimitive.Close className="text-icon-secondary hover:text-text-primary focus-visible:ring-ring absolute top-7 right-7 rounded-sm transition-colors focus-visible:ring-2 focus-visible:outline-none">
+            <X className="size-5" aria-hidden />
+            <span className="sr-only">Close</span>
+          </SheetPrimitive.Close>
+        )}
       </SheetPrimitive.Content>
     </SheetPrimitive.Portal>
   );
@@ -68,4 +78,4 @@ function SheetDescription({
   );
 }
 
-export { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger };
+export { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger };

@@ -1,4 +1,109 @@
-import type { LeavePolicy } from "./types";
+import type { BalancePreview, LeavePolicy, LeaveType, PolicySetupStep } from "./types";
+
+const SETUP_STEP_LABELS = [
+  "Template",
+  "Rules per type",
+  "Holidays & collective leave",
+  "Employees & opening balance",
+  "WFH allowance",
+  "Preview",
+];
+
+/** Stepper setup awal dengan langkah ke-`current` (mulai 0) yang sedang dikerjakan */
+function setupSteps(current: number): PolicySetupStep[] {
+  return SETUP_STEP_LABELS.map((label, index) => {
+    if (index < current) return { label, status: "done" };
+    return { label, status: index === current ? "current" : "upcoming" };
+  });
+}
+
+const HOLIDAY_SUMMARY = { year: 2026, dates: 25, deductingDates: 1 };
+
+/** Template jenis cuti berdasarkan aturan umum di Indonesia (DATA CONTOH dari Figma) */
+const TEMPLATE_LEAVE_TYPES: LeaveType[] = [
+  {
+    id: "annual",
+    name: "Annual leave",
+    deductsAnnual: true,
+    allowance: "12 days / year, granted 1 Jan",
+    units: ["full_day", "half_day_morning", "half_day_afternoon"],
+    attachmentRequired: false,
+    active: true,
+  },
+  {
+    id: "sick",
+    name: "Sick leave",
+    deductsAnnual: false,
+    allowance: "No limit",
+    units: ["full_day"],
+    attachmentRequired: true,
+    active: true,
+  },
+  {
+    id: "special_leave",
+    name: "Special leave",
+    deductsAnnual: false,
+    allowance: "Quota per event · 6 events",
+    units: ["full_day"],
+    attachmentRequired: false,
+    events: [
+      { id: "own-marriage", name: "Own marriage", days: 3 },
+      { id: "child-marriage", name: "Child's marriage", days: 2 },
+      { id: "child-circumcision", name: "Child's circumcision / baptism", days: 2 },
+      { id: "wife-birth", name: "Wife gives birth / miscarriage", days: 2 },
+      { id: "family-death", name: "Death of spouse, parent, child or in-law", days: 2 },
+      { id: "household-death", name: "Death of a household member", days: 1 },
+    ],
+    active: true,
+  },
+  {
+    id: "maternity",
+    name: "Maternity leave",
+    deductsAnnual: false,
+    allowance: "3 months per event",
+    units: ["full_day"],
+    attachmentRequired: true,
+    active: true,
+  },
+  {
+    id: "unpaid",
+    name: "Unpaid leave",
+    deductsAnnual: false,
+    allowance: "No limit",
+    units: ["full_day"],
+    attachmentRequired: false,
+    active: true,
+  },
+  {
+    id: "late",
+    name: "Late arrival",
+    deductsAnnual: true,
+    deductionDays: 0.5,
+    allowance: "Counted from annual balance",
+    units: ["half_day_morning"],
+    attachmentRequired: false,
+    active: true,
+  },
+  {
+    id: "early_leave",
+    name: "Early leave",
+    deductsAnnual: true,
+    deductionDays: 0.5,
+    allowance: "Counted from annual balance",
+    units: ["half_day_afternoon"],
+    attachmentRequired: false,
+    active: true,
+  },
+  {
+    id: "wfh",
+    name: "WFH",
+    deductsAnnual: false,
+    allowance: "Monthly quota per employee",
+    units: ["full_day", "half_day_morning", "half_day_afternoon"],
+    attachmentRequired: false,
+    active: true,
+  },
+];
 
 /**
  * Data halaman jenis cuti & kebijakan (A-07).
@@ -6,85 +111,111 @@ import type { LeavePolicy } from "./types";
  */
 export async function getLeavePolicy(): Promise<LeavePolicy> {
   return {
-    setupSteps: [
-      { label: "Template", status: "done" },
-      { label: "Rules per type", status: "current" },
-      { label: "Holidays & collective leave", status: "upcoming" },
-      { label: "Employees & opening balance", status: "upcoming" },
-      { label: "WFH allowance", status: "upcoming" },
-      { label: "Preview", status: "upcoming" },
+    setupSteps: setupSteps(1),
+    leaveTypes: TEMPLATE_LEAVE_TYPES,
+    templateLeaveTypes: TEMPLATE_LEAVE_TYPES,
+    activatedAt: null,
+    employeeCount: 42,
+    holidaySummary: HOLIDAY_SUMMARY,
+    globalSettings: {
+      annualAllowanceDays: 12,
+      waitingPeriodMonths: 3,
+      prorateNewEmployees: true,
+      allowWfhDuringWaiting: true,
+      pastDatesSickDays: 3,
+      overdueReminderWorkdays: 2,
+      teamCapacityPercent: 30,
+    },
+  };
+}
+
+/**
+ * Data preview saldo (frame Figma 11c). DATA CONTOH: 6 dari 42 karyawan.
+ * Nanti dihitung di database dari kebijakan draf (ADR 0002), bentuk datanya tetap.
+ */
+export async function getBalancePreview(): Promise<BalancePreview> {
+  const active = { status: "active" as const, allowanceDays: 12, collectiveDays: -1 };
+  return {
+    setupSteps: setupSteps(5),
+    employeeCount: 42,
+    proratedCount: 2,
+    waitingCount: 1,
+    waitingPeriodMonths: 3,
+    negativeCount: 0,
+    attention: {
+      employeeName: "Fajar",
+      message:
+        "Fajar joined 5 Oct 2026: 2 prorated days, minus 1 collective leave day (24 Dec). His waiting period ends 5 Jan 2027, after the balance expires on 31 Dec.",
+    },
+    rows: [
+      {
+        id: "ra",
+        name: "Rina Anggraini",
+        team: "Marketing",
+        joinDate: new Date(2022, 1, 1),
+        ...active,
+        usedDays: 2,
+        pendingDays: 3,
+        availableDays: 6,
+      },
+      {
+        id: "aw",
+        name: "Andi Wijaya",
+        team: "Marketing",
+        joinDate: new Date(2021, 2, 3),
+        ...active,
+        usedDays: 5,
+        pendingDays: 0,
+        availableDays: 6,
+      },
+      {
+        id: "hg",
+        name: "Hendra Gunawan",
+        team: "Engineering",
+        joinDate: new Date(2023, 7, 10),
+        ...active,
+        usedDays: 7,
+        pendingDays: 0.5,
+        availableDays: 3.5,
+      },
+      {
+        id: "sd",
+        name: "Sari Dewanti",
+        team: "Finance",
+        joinDate: new Date(2025, 0, 6),
+        ...active,
+        usedDays: 4,
+        pendingDays: 0,
+        availableDays: 7,
+      },
+      {
+        id: "pa",
+        name: "Putri Ayu",
+        team: "Engineering",
+        joinDate: new Date(2026, 5, 1),
+        status: "prorated",
+        statusNote: "Jul–Dec · eligible since 1 Sep",
+        allowanceDays: 6,
+        collectiveDays: -1,
+        usedDays: 0,
+        pendingDays: 0,
+        availableDays: 5,
+      },
+      {
+        id: "fn",
+        name: "Fajar Nugraha",
+        team: "Finance",
+        joinDate: new Date(2026, 9, 5),
+        status: "waiting",
+        statusNote: "Eligible 5 Jan 2027",
+        allowanceDays: 2,
+        collectiveDays: -1,
+        usedDays: 0,
+        pendingDays: 0,
+        availableDays: 1,
+      },
     ],
-    leaveTypes: [
-      {
-        id: "annual",
-        name: "Annual leave",
-        deductsAnnual: true,
-        allowance: "12 days / year, granted 1 Jan",
-        active: true,
-      },
-      { id: "sick", name: "Sick leave", deductsAnnual: false, allowance: "No limit", active: true },
-      {
-        id: "special_leave",
-        name: "Special leave",
-        deductsAnnual: false,
-        allowance: "Quota per event · 6 events",
-        active: true,
-      },
-      {
-        id: "maternity",
-        name: "Maternity leave",
-        deductsAnnual: false,
-        allowance: "3 months per event",
-        active: true,
-      },
-      {
-        id: "unpaid",
-        name: "Unpaid leave",
-        deductsAnnual: false,
-        allowance: "No limit",
-        active: true,
-      },
-      {
-        id: "late",
-        name: "Late arrival",
-        deductsAnnual: true,
-        deductionDays: 0.5,
-        allowance: "Counted from annual balance",
-        active: true,
-      },
-      {
-        id: "early_leave",
-        name: "Early leave",
-        deductsAnnual: true,
-        deductionDays: 0.5,
-        allowance: "Counted from annual balance",
-        active: true,
-      },
-      {
-        id: "wfh",
-        name: "WFH",
-        deductsAnnual: false,
-        allowance: "Monthly quota per employee",
-        active: true,
-      },
-    ],
-    globalRules: [
-      { key: "annual-allowance", label: "Annual allowance", value: "12 days on 1 January" },
-      {
-        key: "unused-balance",
-        label: "Unused balance",
-        value: "Expires 31 Dec · no carry-forward",
-      },
-      { key: "new-employees", label: "New employees", value: "Prorated 1 day per full month" },
-      { key: "waiting-period", label: "Waiting period", value: "3 months · WFH still allowed" },
-      { key: "past-dates", label: "Past dates", value: "Sick leave only · max 3 days back" },
-      { key: "overdue-reminder", label: "Overdue reminder", value: "After 2 workdays" },
-      {
-        key: "team-capacity",
-        label: "Team capacity warning",
-        value: "When ≥ 30% of a team is off",
-      },
-      { key: "half-day-units", label: "Half-day units", value: "½ day morning · ½ day afternoon" },
-    ],
+    activeTypeCount: TEMPLATE_LEAVE_TYPES.filter((type) => type.active).length,
+    holidaySummary: HOLIDAY_SUMMARY,
   };
 }

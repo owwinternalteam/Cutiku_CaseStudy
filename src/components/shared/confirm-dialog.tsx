@@ -28,6 +28,8 @@ type ConfirmDialogProps = {
   reasonField?: ReasonFieldConfig;
   /** Dipanggil dengan alasan (sudah di-trim, "" kalau tidak ada). Dialog tertutup setelah selesai */
   onConfirm: (reason: string) => Promise<void> | void;
+  /** Isi tambahan di bawah deskripsi, misalnya ringkasan yang terdampak */
+  children?: ReactNode;
 };
 
 const BUTTON =
@@ -43,6 +45,7 @@ export function ConfirmDialog({
   tone = "default",
   reasonField,
   onConfirm,
+  children,
 }: ConfirmDialogProps) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
@@ -85,6 +88,7 @@ export function ConfirmDialog({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </div>
+        {children}
         {reasonField ? (
           <ReasonField
             label={reasonField.label}

@@ -14,6 +14,8 @@ const buttonVariants = cva(
         outline: "border border-border bg-surface-default text-text-primary",
         /** Putih tanpa garis, di atas latar berwarna (Reset to template) */
         soft: "bg-surface-default text-text-primary",
+        /** Merah: aksi yang menimpa atau menghapus data (konfirmasi reset) */
+        danger: "bg-destructive text-destructive-foreground",
       },
       size: {
         md: "h-11 rounded-control px-5",
@@ -37,4 +39,4 @@ function Button({ className, variant, size, type = "button", ...props }: ButtonP
   );
 }
 
-export { Button };
+export { Button, buttonVariants };

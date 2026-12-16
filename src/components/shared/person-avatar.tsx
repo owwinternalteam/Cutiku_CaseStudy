@@ -8,7 +8,8 @@ type PersonAvatarProps = {
   className?: string;
 };
 
-function getInitials(name: string): string {
+/** "Rina Anggraini" → "RA" */
+export function getInitials(name: string): string {
   return name
     .split(" ")
     .slice(0, 2)
