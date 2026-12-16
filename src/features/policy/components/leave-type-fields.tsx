@@ -4,9 +4,9 @@ import { Input } from "@/components/ui/input";
 import type { LeaveTypeFormValues } from "../schema";
 import { AllowanceField } from "./allowance-field";
 import { EventQuotaList } from "./event-quota-list";
-import { FieldError } from "./field-error";
+import { FieldError } from "@/components/shared/field-error";
 import { ToggleRow } from "./toggle-row";
-import { TONE_ORDER } from "./tone-icon-box";
+import { TONE_ORDER } from "@/components/shared/tone-icon-box";
 import { UnitChips } from "./unit-chips";
 
 const QUOTA_NOTE =

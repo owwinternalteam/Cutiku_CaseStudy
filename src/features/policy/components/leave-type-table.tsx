@@ -9,7 +9,7 @@ import type { LeaveType } from "../types";
 import { LeaveTypeDrawer } from "./leave-type-drawer";
 import type { LeaveTypeDrawerTarget } from "./leave-type-form";
 import { LEAVE_TYPE_GRID, LeaveTypeRow } from "./leave-type-row";
-import { PolicyTable } from "./policy-table";
+import { DataTable } from "@/components/shared/data-table";
 
 const COLUMNS = ["Leave type", "Deducts annual leave", "Allowance / quota", "Active"];
 
@@ -45,10 +45,11 @@ export function LeaveTypeTable({ leaveTypes, highlightedId, onChange }: LeaveTyp
   };
 
   return (
-    <PolicyTable
+    <DataTable
       label="Leave types"
       grid={LEAVE_TYPE_GRID}
       columns={COLUMNS}
+      actionsLabel="Actions"
       tableClassName="relative min-w-180"
       {...(leaveTypes.length === 0
         ? { emptyMessage: "No leave types yet. Add one or reset to the template." }
@@ -78,6 +79,6 @@ export function LeaveTypeTable({ leaveTypes, highlightedId, onChange }: LeaveTyp
           onDetail={() => setTarget({ mode: "edit", leaveType })}
         />
       ))}
-    </PolicyTable>
+    </DataTable>
   );
 }

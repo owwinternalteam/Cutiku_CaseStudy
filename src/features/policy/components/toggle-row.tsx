@@ -1,11 +1,11 @@
 import type { LucideIcon } from "lucide-react";
 import { useId } from "react";
 import { Switch } from "@/components/ui/switch";
-import { ToneIconBox, type PolicyTone } from "./tone-icon-box";
+import { ToneIconBox, type IconTone } from "@/components/shared/tone-icon-box";
 
 type ToggleRowProps = {
   icon: LucideIcon;
-  tone: PolicyTone;
+  tone: IconTone;
   title: string;
   description: string;
   checked: boolean;

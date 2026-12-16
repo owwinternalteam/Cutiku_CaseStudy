@@ -1,22 +1,16 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Wallet, X } from "lucide-react";
+import { Wallet } from "lucide-react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { DateField } from "@/components/shared/date-range-picker";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HOLIDAY_KINDS, HOLIDAY_KIND_LABEL } from "../holidays";
 import { holidayFormSchema, type HolidayFormValues } from "../schema";
-import { Chip } from "./chip";
-import { FieldError } from "./field-error";
+import { ChoiceChip } from "@/components/shared/choice-chip";
+import { FieldError } from "@/components/shared/field-error";
+import { FormDialog } from "@/components/shared/form-dialog";
+import { FIELD_BOX, FormField } from "@/components/shared/form-field";
 import { ToggleRow } from "./toggle-row";
 
 type AddHolidayDialogProps = {
@@ -58,92 +52,73 @@ export function AddHolidayDialog({
   });
 
   return (
-    <AlertDialog open={open} onOpenChange={handleOpenChange}>
-      <AlertDialogContent>
-        <form noValidate onSubmit={submit} className="flex flex-col gap-5">
-          <header className="flex items-center justify-between gap-3">
-            <AlertDialogTitle className="text-number">Add date</AlertDialogTitle>
-            <AlertDialogCancel
-              aria-label="Close"
-              className="bg-surface-muted text-icon-primary focus-visible:ring-ring flex size-8 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:outline-none"
+    <FormDialog
+      open={open}
+      onOpenChange={handleOpenChange}
+      title="Add date"
+      description="Add a public holiday or collective leave date."
+      descriptionHidden
+      submitLabel="Add date"
+      onSubmit={submit}
+    >
+      <div className="flex flex-col gap-2">
+        <Controller
+          control={form.control}
+          name="date"
+          render={({ field }) => (
+            <DateField
+              label="Date"
+              className={`${FIELD_BOX} h-11`}
+              {...(field.value ? { value: field.value } : {})}
+              onChange={field.onChange}
+            />
+          )}
+        />
+        <FieldError message={errors.date?.message} />
+      </div>
+
+      <FormField label="Name" htmlFor="holiday-name" error={errors.name?.message}>
+        <Input
+          id="holiday-name"
+          placeholder="e.g. New Year's Eve (company day off)"
+          className={FIELD_BOX}
+          aria-invalid={errors.name ? true : undefined}
+          {...form.register("name")}
+        />
+      </FormField>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="text-caption text-text-secondary mb-2">Type</legend>
+        <div className="flex flex-wrap gap-2">
+          {HOLIDAY_KINDS.map((value) => (
+            <ChoiceChip
+              key={value}
+              selected={kind === value}
+              aria-pressed={kind === value}
+              onClick={() => form.setValue("kind", value)}
             >
-              <X className="size-4" strokeWidth={2.25} />
-            </AlertDialogCancel>
-          </header>
-          <AlertDialogDescription className="sr-only">
-            Add a public holiday or collective leave date.
-          </AlertDialogDescription>
+              {HOLIDAY_KIND_LABEL[value]}
+            </ChoiceChip>
+          ))}
+        </div>
+      </fieldset>
 
-          <div className="flex flex-col gap-2">
-            <Controller
-              control={form.control}
-              name="date"
-              render={({ field }) => (
-                <DateField
-                  label="Date"
-                  {...(field.value ? { value: field.value } : {})}
-                  onChange={field.onChange}
-                />
-              )}
+      {kind === "collective_leave" ? (
+        <Controller
+          control={form.control}
+          name="deductsAnnual"
+          render={({ field }) => (
+            <ToggleRow
+              icon={Wallet}
+              tone="violet"
+              title="Deduct annual leave"
+              description={`Immediately reduces the balance of all employees (${employeeCount} people, −1 day).`}
+              checked={field.value}
+              onCheckedChange={field.onChange}
             />
-            <FieldError message={errors.date?.message} />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="holiday-name" className="text-caption text-text-secondary">
-              Name
-            </label>
-            <Input
-              id="holiday-name"
-              placeholder="e.g. New Year's Eve (company day off)"
-              className="text-body"
-              aria-invalid={errors.name ? true : undefined}
-              {...form.register("name")}
-            />
-            <FieldError message={errors.name?.message} />
-          </div>
-
-          <fieldset className="flex flex-col gap-2">
-            <legend className="text-caption text-text-secondary mb-2">Type</legend>
-            <div className="flex flex-wrap gap-2">
-              {HOLIDAY_KINDS.map((value) => (
-                <Chip
-                  key={value}
-                  selected={kind === value}
-                  aria-pressed={kind === value}
-                  onClick={() => form.setValue("kind", value)}
-                >
-                  {HOLIDAY_KIND_LABEL[value]}
-                </Chip>
-              ))}
-            </div>
-          </fieldset>
-
-          {kind === "collective_leave" ? (
-            <Controller
-              control={form.control}
-              name="deductsAnnual"
-              render={({ field }) => (
-                <ToggleRow
-                  icon={Wallet}
-                  tone="violet"
-                  title="Deduct annual leave"
-                  description={`Immediately reduces the balance of all employees (${employeeCount} people, −1 day).`}
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              )}
-            />
-          ) : null}
-
-          <footer className="flex justify-end gap-2">
-            <AlertDialogCancel asChild>
-              <Button variant="outline">Cancel</Button>
-            </AlertDialogCancel>
-            <Button type="submit">Add date</Button>
-          </footer>
-        </form>
-      </AlertDialogContent>
-    </AlertDialog>
+          )}
+        />
+      ) : null}
+    </FormDialog>
   );
 }

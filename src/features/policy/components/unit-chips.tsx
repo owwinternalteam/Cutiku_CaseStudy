@@ -1,6 +1,6 @@
 import { DURATION_UNIT_LABEL } from "../constants";
 import type { DurationUnit } from "../types";
-import { Chip } from "./chip";
+import { ChoiceChip } from "@/components/shared/choice-chip";
 
 const UNITS = Object.keys(DURATION_UNIT_LABEL) as DurationUnit[];
 
@@ -18,14 +18,14 @@ export function UnitChips({ value, onChange, labelledBy }: UnitChipsProps) {
   return (
     <div role="group" aria-labelledby={labelledBy} className="flex flex-wrap gap-2">
       {UNITS.map((unit) => (
-        <Chip
+        <ChoiceChip
           key={unit}
           selected={value.includes(unit)}
           aria-pressed={value.includes(unit)}
           onClick={() => toggle(unit)}
         >
           {DURATION_UNIT_LABEL[unit]}
-        </Chip>
+        </ChoiceChip>
       ))}
     </div>
   );

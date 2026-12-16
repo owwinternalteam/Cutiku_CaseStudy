@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useFieldArray, type UseFormReturn } from "react-hook-form";
 import type { LeaveTypeFormValues } from "../schema";
-import { TONE_ORDER, ToneIconBox } from "./tone-icon-box";
+import { TONE_ORDER, ToneIconBox } from "@/components/shared/tone-icon-box";
 
 const EVENT_ICON: Partial<Record<string, LucideIcon>> = {
   "own-marriage": Heart,

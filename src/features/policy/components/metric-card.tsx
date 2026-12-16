@@ -1,10 +1,15 @@
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { GLASS_TILE, TONE_TINT, ToneIconBox, type PolicyTone } from "./tone-icon-box";
+import {
+  GLASS_TILE,
+  TONE_TINT,
+  ToneIconBox,
+  type IconTone,
+} from "@/components/shared/tone-icon-box";
 
 type MetricCardProps = {
   icon: LucideIcon;
-  tone: PolicyTone;
+  tone: IconTone;
   label: string;
   value: number;
   caption: string;

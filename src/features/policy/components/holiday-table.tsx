@@ -1,6 +1,6 @@
 import type { Holiday } from "../types";
 import { HOLIDAY_GRID, HolidayRow } from "./holiday-row";
-import { PolicyTable } from "./policy-table";
+import { DataTable } from "@/components/shared/data-table";
 
 const COLUMNS = ["Date", "Day", "Name", "Type", "Deduct annual leave"];
 
@@ -24,10 +24,11 @@ export function HolidayTable({
   onDelete,
 }: HolidayTableProps) {
   return (
-    <PolicyTable
+    <DataTable
       label="Holidays"
       grid={HOLIDAY_GRID}
       columns={COLUMNS}
+      actionsLabel="Actions"
       tableClassName="min-w-220"
       {...(holidays.length === 0 ? { emptyMessage } : {})}
     >
@@ -41,6 +42,6 @@ export function HolidayTable({
           onDelete={() => onDelete(holiday)}
         />
       ))}
-    </PolicyTable>
+    </DataTable>
   );
 }
