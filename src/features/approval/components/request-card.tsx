@@ -1,10 +1,9 @@
+import type { ReactNode } from "react";
 import { PersonAvatar } from "@/components/shared/person-avatar";
 import { Pill } from "@/components/shared/pill";
 import type { ApprovalRequest } from "../types";
 import { DetailTiles } from "./detail-tiles";
 import { ImpactBoxes } from "./impact-boxes";
-import { RequestDecision } from "./request-decision";
-import type { Decision } from "./use-approval-queue";
 
 const JOINED = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
 
@@ -14,11 +13,22 @@ const STATUS_LABEL = { approved: "Approved", completed: "Completed", rejected: "
 type RequestCardProps = {
   request: ApprovalRequest;
   teamCapacityPercent: number;
-  onDecide: (decision: Decision) => void;
+  /** Label status di kanan atas: "Pending", "Cancellation request", atau keputusan */
+  status: ReactNode;
+  /** Tombol keputusan (antrian) atau catatan siapa yang memutuskan (riwayat) */
+  footer: ReactNode;
+  /** false kalau keputusan tidak mengubah saldo (ditolak) */
+  balanceChanged?: boolean;
 };
 
 /** Kartu approval di kanan: siapa, apa, dampak ke saldo dan tim, alasan, dan keputusan. */
-export function RequestCard({ request, teamCapacityPercent, onDecide }: RequestCardProps) {
+export function RequestCard({
+  request,
+  teamCapacityPercent,
+  status,
+  footer,
+  balanceChanged = true,
+}: RequestCardProps) {
   const { employee } = request;
   return (
     <section
@@ -34,10 +44,14 @@ export function RequestCard({ request, teamCapacityPercent, onDecide }: RequestC
             in team
           </p>
         </div>
-        <Pill tone="late">{request.kind === "request" ? "Pending" : "Cancellation request"}</Pill>
+        {status}
       </header>
       <DetailTiles request={request} />
-      <ImpactBoxes request={request} teamCapacityPercent={teamCapacityPercent} />
+      <ImpactBoxes
+        request={request}
+        teamCapacityPercent={teamCapacityPercent}
+        balanceChanged={balanceChanged}
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1">
           <p className="text-caption text-text-secondary">Reason</p>
@@ -57,7 +71,7 @@ export function RequestCard({ request, teamCapacityPercent, onDecide }: RequestC
           </ul>
         </div>
       </div>
-      <RequestDecision request={request} onDecide={onDecide} />
+      {footer}
     </section>
   );
 }

@@ -5,12 +5,56 @@ import Link from "next/link";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { buttonVariants } from "@/components/ui/button";
-import { queueSummary, type QueueFilter } from "../approval-queue";
-import type { ApprovalQueue } from "../types";
-import { QueueFilters } from "./queue-filters";
-import { QueueList } from "./queue-list";
+import type { FilterDefinition } from "@/components/shared/filter-bar";
+import { Pill } from "@/components/shared/pill";
+import {
+  DEFAULT_QUEUE_FILTER,
+  matches,
+  queueSummary,
+  requestSummary,
+  type QueueFilter,
+} from "../approval-queue";
+import type { ApprovalQueue, ApprovalRequest } from "../types";
+import { QueueBadge } from "./queue-badge";
 import { RequestCard } from "./request-card";
+import { RequestDecision } from "./request-decision";
+import { RequestFilters } from "./request-filters";
+import { RequestList } from "./request-list";
 import { useApprovalQueue } from "./use-approval-queue";
+
+const SORT_FILTER: FilterDefinition = {
+  key: "sort",
+  label: "Sort",
+  options: [
+    { value: "nearest_start", label: "Sort: Nearest start date" },
+    { value: "longest_waiting", label: "Sort: Longest waiting first" },
+    { value: "newest", label: "Sort: Newest submitted" },
+  ],
+};
+
+/** Filter status antrian dengan jumlah per pilihan (Figma 09u) */
+function statusFilter(
+  requests: ApprovalRequest[],
+  ctx: { now: Date; overdueAfterDays: number },
+): FilterDefinition {
+  const days = ctx.overdueAfterDays;
+  const option = (value: QueueFilter["status"], label: string) => ({
+    value,
+    label,
+    count: requests.filter((r) => matches(r, { ...DEFAULT_QUEUE_FILTER, status: value }, ctx))
+      .length,
+  });
+  return {
+    key: "status",
+    label: "Status",
+    options: [
+      option("all", "Status: All"),
+      option("waiting", `Waiting ≤ ${days} days`),
+      option("overdue", `Waiting > ${days} days`),
+      option("cancellation", "Cancellation requests"),
+    ],
+  };
+}
 
 type ApprovalQueuePageProps = {
   data: ApprovalQueue;
@@ -46,28 +90,43 @@ export function ApprovalQueuePage({ data, teams, initialFilter }: ApprovalQueueP
         />
       ) : (
         <>
-          <QueueFilters
+          <RequestFilters
             requests={queue.requests}
             teams={teams}
             value={queue.filter}
             onChange={queue.setFilter}
             ctx={queue.ctx}
+            statusFilter={statusFilter(queue.requests, queue.ctx)}
+            sortFilter={SORT_FILTER}
           />
           {queue.selected ? (
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
               <div className="lg:w-80 lg:shrink-0">
-                <QueueList
+                <RequestList
                   requests={queue.visible}
                   selectedId={queue.selected.id}
                   onSelect={queue.select}
-                  ctx={queue.ctx}
+                  badge={(request) => <QueueBadge request={request} ctx={queue.ctx} />}
+                  summary={requestSummary}
                 />
               </div>
               <RequestCard
                 key={queue.selected.id}
                 request={queue.selected}
                 teamCapacityPercent={data.teamCapacityPercent}
-                onDecide={(decision) => queue.selected && queue.decide(queue.selected, decision)}
+                status={
+                  <Pill tone="late">
+                    {queue.selected.kind === "request" ? "Pending" : "Cancellation request"}
+                  </Pill>
+                }
+                footer={
+                  <RequestDecision
+                    request={queue.selected}
+                    onDecide={(decision) =>
+                      queue.selected && queue.decide(queue.selected, decision)
+                    }
+                  />
+                }
               />
             </div>
           ) : (

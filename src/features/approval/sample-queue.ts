@@ -3,13 +3,13 @@ import type { ApprovalRequest } from "./types";
 const DEC = (day: number, hour = 0, minute = 0) => new Date(2026, 11, day, hour, minute);
 const NOV = (day: number, hour = 0, minute = 0) => new Date(2026, 10, day, hour, minute);
 
-const RINA = {
+export const RINA = {
   name: "Rina Anggraini",
   team: "Marketing",
   joinDate: new Date(2022, 1, 1),
   teamSize: 8,
 };
-const RINA_CONTEXT = {
+export const RINA_CONTEXT = {
   reason: "Family event out of town.",
   availableBalance: 6,
   teammatesOff: ["Andi (16–18 Dec)", "Dewi (16–17 Dec)", "Fajar"],

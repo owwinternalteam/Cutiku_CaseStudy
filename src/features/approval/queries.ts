@@ -1,6 +1,7 @@
 import { getLeavePolicy } from "@/features/policy";
+import { SAMPLE_HISTORY } from "./sample-history";
 import { SAMPLE_QUEUE } from "./sample-queue";
-import type { ApprovalQueue, TodayOverview } from "./types";
+import type { ApprovalHistory, ApprovalQueue, TodayOverview } from "./types";
 
 /**
  * Data dashboard admin hari ini (A-01).
@@ -105,5 +106,18 @@ export async function getApprovalQueue(): Promise<ApprovalQueue> {
     overdueAfterDays: 3,
     teamCapacityPercent: globalSettings.teamCapacityPercent,
     requests: SAMPLE_QUEUE,
+  };
+}
+
+/**
+ * Riwayat keputusan approval (Figma 14–14d).
+ * Sementara pakai DATA CONTOH. Nanti diganti query Supabase, bentuk datanya tetap.
+ */
+export async function getApprovalHistory(): Promise<ApprovalHistory> {
+  const { globalSettings } = await getLeavePolicy();
+  return {
+    now: new Date(2026, 11, 3, 10, 0),
+    teamCapacityPercent: globalSettings.teamCapacityPercent,
+    decisions: SAMPLE_HISTORY,
   };
 }

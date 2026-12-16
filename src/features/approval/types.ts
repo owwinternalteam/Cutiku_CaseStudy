@@ -84,3 +84,25 @@ export type ApprovalQueue = {
   teamCapacityPercent: number;
   requests: ApprovalRequest[];
 };
+
+export type DecisionOutcome =
+  "approved" | "rejected" | "cancellation_approved" | "cancellation_rejected";
+
+/** Pengajuan yang sudah diputuskan, untuk riwayat approval (Figma 14) */
+export type DecidedRequest = ApprovalRequest & {
+  decision: {
+    outcome: DecisionOutcome;
+    by: string;
+    at: Date;
+    /** Catatan atau alasan yang dikirim ke karyawan */
+    note?: string;
+    /** Khusus pembatalan: kapan cuti aslinya disetujui */
+    originallyApprovedAt?: Date;
+  };
+};
+
+export type ApprovalHistory = {
+  now: Date;
+  teamCapacityPercent: number;
+  decisions: DecidedRequest[];
+};

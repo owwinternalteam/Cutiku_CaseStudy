@@ -12,39 +12,43 @@ import {
 import { ABSENCE_KIND_LABEL } from "../constants";
 import type { AbsenceKind, ApprovalRequest } from "../types";
 
-type FilterKey = Exclude<keyof QueueFilter, "sort" | "range">;
+/** Filter yang sama di antrian dan riwayat: jenis, tim, tanggal, dan urutan */
+export type BaseRequestFilter = Pick<QueueFilter, "type" | "team" | "date" | "range"> & {
+  sort: string;
+};
 
 const TYPE_ORDER: AbsenceKind[] = ["annual", "sick", "late", "wfh"];
 
-const SORT_FILTER: FilterDefinition = {
-  key: "sort",
-  label: "Sort",
-  options: [
-    { value: "nearest_start", label: "Sort: Nearest start date" },
-    { value: "longest_waiting", label: "Sort: Longest waiting first" },
-    { value: "newest", label: "Sort: Newest submitted" },
-  ],
-};
-
-type QueueFiltersProps = {
+type RequestFiltersProps<F extends BaseRequestFilter> = {
   requests: ApprovalRequest[];
   teams: string[];
-  value: QueueFilter;
-  onChange: (value: QueueFilter) => void;
+  value: F;
+  onChange: (value: F) => void;
   ctx: { now: Date; overdueAfterDays: number };
+  /** Filter ketiga: status antrian (09u) atau keputusan (14d). Nilainya dibaca dari `value[key]` */
+  statusFilter: FilterDefinition;
+  sortFilter: FilterDefinition;
 };
 
-/** Filter jenis, tim, status, tanggal (pilihan cepat + rentang bebas), dan urutan antrian (Figma 09f–09u). */
-export function QueueFilters({ requests, teams, value, onChange, ctx }: QueueFiltersProps) {
+/** Baris filter antrian dan riwayat approval (Figma 09f–09u, 14b, 14d). */
+export function RequestFilters<F extends BaseRequestFilter>({
+  requests,
+  teams,
+  value,
+  onChange,
+  ctx,
+  statusFilter,
+  sortFilter,
+}: RequestFiltersProps<F>) {
   /** Jumlah pengajuan untuk satu pilihan filter, tanpa filter lain */
-  const count = (key: FilterKey, option: string) =>
-    requests.filter((r) => matches(r, { ...DEFAULT_QUEUE_FILTER, [key]: option }, ctx)).length;
-  const option = (key: FilterKey, optionValue: string, label: string) => ({
+  const option = (key: "type" | "team" | "date", optionValue: string, label: string) => ({
     value: optionValue,
     label,
-    count: count(key, optionValue),
+    count: requests.filter((r) => matches(r, { ...DEFAULT_QUEUE_FILTER, [key]: optionValue }, ctx))
+      .length,
   });
-  const days = ctx.overdueAfterDays;
+  const statusValue = String((value as Record<string, unknown>)[statusFilter.key] ?? "all");
+  const update = (next: Record<string, string>) => onChange({ ...value, ...next });
 
   const filters: FilterDefinition[] = [
     {
@@ -61,26 +65,15 @@ export function QueueFilters({ requests, teams, value, onChange, ctx }: QueueFil
       label: "Team",
       options: [option("team", "all", "All teams"), ...teams.map((t) => option("team", t, t))],
     },
-    {
-      key: "status",
-      label: "Status",
-      options: [
-        option("status", "all", "Status: All"),
-        option("status", "waiting", `Waiting ≤ ${days} days`),
-        option("status", "overdue", `Waiting > ${days} days`),
-        option("status", "cancellation", "Cancellation requests"),
-      ],
-    },
+    statusFilter,
   ];
-
-  const update = (next: Record<string, string>) => onChange({ ...value, ...next } as QueueFilter);
 
   return (
     <div className="flex flex-col gap-2.5 lg:flex-row lg:flex-wrap">
       <FilterBar
-        label="Queue filters"
+        label="Filters"
         filters={filters}
-        value={{ type: value.type, team: value.team, status: value.status }}
+        value={{ type: value.type, team: value.team, [statusFilter.key]: statusValue }}
         onChange={update}
       />
       <RangeFilterChip
@@ -90,13 +83,13 @@ export function QueueFilters({ requests, teams, value, onChange, ctx }: QueueFil
           option("date", date, DATE_LABEL[date]),
         )}
         value={value.date}
-        onSelect={(date) => onChange({ ...value, date: date as QueueFilter["date"], range: null })}
+        onSelect={(date) => onChange({ ...value, date: date as F["date"], range: null })}
         range={value.range ?? { start: ctx.now, end: ctx.now }}
         onApplyRange={(range) => onChange({ ...value, date: "custom", range })}
       />
       <FilterBar
-        label="Sort queue"
-        filters={[SORT_FILTER]}
+        label="Sort"
+        filters={[sortFilter]}
         value={{ sort: value.sort }}
         onChange={update}
       />

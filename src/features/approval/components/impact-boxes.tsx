@@ -7,14 +7,16 @@ import type { ApprovalRequest } from "../types";
 
 const BOX = "border-border flex flex-1 flex-col gap-3 rounded-md border p-4";
 
-function BalanceBox({ request }: { request: ApprovalRequest }) {
-  if (!deductsAnnual(request.type)) {
+function BalanceBox({ request, changed }: { request: ApprovalRequest; changed: boolean }) {
+  if (!deductsAnnual(request.type) || !changed) {
     return (
       <div className={BOX}>
         <h3 className="text-body text-text-primary">Annual leave balance</h3>
         <p className="text-caption text-text-secondary">
-          This type doesn&apos;t change the annual balance ({formatDays(request.availableBalance)}{" "}
-          available).
+          {changed
+            ? "This type doesn't change the annual balance"
+            : "The request was rejected, so the annual balance didn't change"}{" "}
+          ({formatDays(request.availableBalance)} available).
         </p>
       </div>
     );
@@ -91,13 +93,22 @@ function TeammatesBox({ request, capacity }: { request: ApprovalRequest; capacit
   );
 }
 
-type ImpactBoxesProps = { request: ApprovalRequest; teamCapacityPercent: number };
+type ImpactBoxesProps = {
+  request: ApprovalRequest;
+  teamCapacityPercent: number;
+  /** false untuk keputusan yang ditolak di riwayat: saldo tidak berubah */
+  balanceChanged?: boolean;
+};
 
 /** Dampak keputusan: saldo sebelum/sesudah dan rekan tim yang off (Figma 09, 09d). */
-export function ImpactBoxes({ request, teamCapacityPercent }: ImpactBoxesProps) {
+export function ImpactBoxes({
+  request,
+  teamCapacityPercent,
+  balanceChanged = true,
+}: ImpactBoxesProps) {
   return (
     <div className="flex flex-col gap-2 lg:flex-row">
-      <BalanceBox request={request} />
+      <BalanceBox request={request} changed={balanceChanged} />
       <TeammatesBox request={request} capacity={teamCapacityPercent} />
     </div>
   );
