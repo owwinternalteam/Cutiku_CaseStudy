@@ -1,9 +1,10 @@
+import { io } from "next/cache";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shared/app-shell";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
 // Sementara: karyawan contoh dari Figma. Diganti user login begitu B-01 jalan.
-const SAMPLE_EMPLOYEE = { name: "Rina Anggraini", subtitle: "Marketing team" };
+export const SAMPLE_EMPLOYEE = { name: "Rina Anggraini", subtitle: "Marketing team" };
 
 type EmployeeShellProps = {
   breadcrumbs: { label: string; href?: string }[];
@@ -12,7 +13,9 @@ type EmployeeShellProps = {
 
 /** AppShell karyawan: user, badge notifikasi di menu, dan lonceng. Dipakai semua halaman karyawan. */
 export async function EmployeeShell({ breadcrumbs, children }: EmployeeShellProps) {
-  const notifications = await getNotifications();
+  // Jam dibaca per request (lonceng menampilkan "Today, 11:40"), bukan saat prerender
+  await io();
+  const notifications = await getNotifications("employee");
   const unread = notifications.filter((n) => !n.read).length;
   return (
     <AppShell
@@ -20,7 +23,9 @@ export async function EmployeeShell({ breadcrumbs, children }: EmployeeShellProp
       user={SAMPLE_EMPLOYEE}
       breadcrumbs={breadcrumbs}
       badges={{ "/notifikasi": unread }}
-      notifications={<NotificationBell notifications={notifications} now={new Date()} />}
+      notifications={
+        <NotificationBell role="employee" notifications={notifications} now={new Date()} />
+      }
     >
       {children}
     </AppShell>

@@ -12,6 +12,8 @@ import {
   formatShortDate,
   formatSigned,
   formatSignedDays,
+  formatWeekdayDate,
+  formatMonthYear,
 } from "./format";
 
 describe("format", () => {
@@ -78,5 +80,23 @@ describe("format", () => {
     expect(formatRelativeDateTime(new Date(2026, 11, 3, 11, 40), now)).toBe("Today, 11:40");
     expect(formatRelativeDateTime(new Date(2026, 11, 2, 11, 30), now)).toBe("Yesterday, 11:30");
     expect(formatRelativeDateTime(new Date(2026, 11, 1, 15, 20), now)).toBe("1 Dec 2026, 15:20");
+  });
+
+  it("menulis waktu baru-baru ini untuk notifikasi admin", () => {
+    const now = new Date(2026, 11, 3, 15, 0);
+    expect(formatRelativeDateTime(new Date(2026, 11, 3, 14, 59, 30), now)).toBe("Just now");
+    expect(formatRelativeDateTime(new Date(2026, 11, 3, 14, 59), now)).toBe("1 minute ago");
+    expect(formatRelativeDateTime(new Date(2026, 11, 3, 14, 15), now)).toBe("45 minutes ago");
+    expect(formatRelativeDateTime(new Date(2026, 11, 3, 14, 0), now)).toBe("1 hour ago");
+    expect(formatRelativeDateTime(new Date(2026, 11, 3, 12, 30), now)).toBe("2 hours ago");
+    expect(formatRelativeDateTime(new Date(2026, 11, 3, 12, 0), now)).toBe("Today, 12:00");
+  });
+
+  it("menulis bulan dan tahun untuk judul kalender", () => {
+    expect(formatMonthYear(date)).toBe("December 2026");
+  });
+
+  it("menulis tanggal dengan hari singkat", () => {
+    expect(formatWeekdayDate(new Date(2026, 11, 17))).toBe("Thu, 17 Dec 2026");
   });
 });

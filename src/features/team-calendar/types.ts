@@ -20,3 +20,32 @@ export type UpcomingHoliday = {
   name: string;
   date: Date;
 };
+
+/** Jenis yang tampil di kalender tim; "early" = pulang cepat (tampil oranye seperti telat). */
+export type TeamAbsenceType = "leave" | "wfh" | "late" | "early";
+
+export type TeamMember = {
+  id: string;
+  name: string;
+  /** Baris kecil di bawah nama: "You" untuk yang login, selain itu nama tim */
+  subtitle: string;
+};
+
+export type TeamAbsence = {
+  id: string;
+  memberId: string;
+  type: TeamAbsenceType;
+  start: Date;
+  end: Date;
+  /** Belum disetujui admin */
+  pending?: boolean;
+};
+
+export type TeamCalendarHoliday = { date: Date; name: string; note?: string };
+
+export type TeamCalendar = {
+  teamName: string;
+  members: TeamMember[];
+  absences: TeamAbsence[];
+  holidays: TeamCalendarHoliday[];
+};

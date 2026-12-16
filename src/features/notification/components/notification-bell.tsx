@@ -2,15 +2,21 @@
 
 import { Bell } from "lucide-react";
 import Link from "next/link";
+import type { AppRole } from "@/components/shared/app-shell";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { AppNotification } from "../types";
 import { MarkAllReadButton } from "./mark-all-read-button";
 import { NotificationItem } from "./notification-item";
 
-type NotificationBellProps = { notifications: AppNotification[]; now: Date };
+type NotificationBellProps = { role: AppRole; notifications: AppNotification[]; now: Date };
+
+const ALL_NOTIFICATIONS_HREF: Record<AppRole, string> = {
+  employee: "/notifikasi",
+  admin: "/admin/notifikasi",
+};
 
 /** Lonceng di baris atas: titik merah kalau ada yang belum dibaca, panel 5 terbaru (Figma 03e). */
-export function NotificationBell({ notifications, now }: NotificationBellProps) {
+export function NotificationBell({ role, notifications, now }: NotificationBellProps) {
   const unreadCount = notifications.filter((n) => !n.read).length;
   return (
     <Popover>
@@ -32,7 +38,7 @@ export function NotificationBell({ notifications, now }: NotificationBellProps) 
       >
         <div className="flex items-center justify-between px-3 py-2">
           <p className="text-body text-text-primary font-medium">Notifications</p>
-          <MarkAllReadButton disabled={unreadCount === 0} variant="link" />
+          <MarkAllReadButton role={role} disabled={unreadCount === 0} variant="link" />
         </div>
         {notifications.length === 0 ? (
           <p className="text-body text-text-secondary px-3 py-6 text-center">
@@ -48,7 +54,7 @@ export function NotificationBell({ notifications, now }: NotificationBellProps) 
           </ul>
         )}
         <Link
-          href="/notifikasi"
+          href={ALL_NOTIFICATIONS_HREF[role]}
           className="text-caption text-text-primary hover:bg-surface-muted rounded-sm py-2.5 text-center font-medium transition-colors"
         >
           View all notifications
