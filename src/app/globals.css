@@ -124,6 +124,39 @@
   --gradient-banner: linear-gradient(180deg, #2e2f37 0%, #121318 50%, #030305 100%);
   --gradient-raised: linear-gradient(180deg, #3b3b3b 0%, #292929 50%);
 
+  /* Dari halaman "11 · Leave policy" (belum jadi variabel Figma) */
+  --gradient-banner-soft: linear-gradient(90deg, #eef2ff 0%, #f5f0ff 100%);
+  /* Tile aturan umum: tint warna di atas --surface-glass, pola sama dengan kartu KPI.
+     Warnanya per kolom, ikon pakai --gradient-kind-* yang sama warnanya. */
+  --gradient-tile-violet: linear-gradient(
+    180deg,
+    rgb(166 115 245 / 0.1) 0%,
+    rgb(166 115 245 / 0) 18%,
+    rgb(166 115 245 / 0.07) 66%,
+    rgb(166 115 245 / 0.22) 100%
+  );
+  --gradient-tile-rose: linear-gradient(
+    180deg,
+    rgb(250 89 107 / 0.1) 0%,
+    rgb(250 89 107 / 0) 18%,
+    rgb(250 89 107 / 0.07) 66%,
+    rgb(250 89 107 / 0.22) 100%
+  );
+  --gradient-tile-orange: linear-gradient(
+    180deg,
+    rgb(250 143 56 / 0.1) 0%,
+    rgb(250 143 56 / 0) 18%,
+    rgb(250 143 56 / 0.07) 66%,
+    rgb(250 143 56 / 0.22) 100%
+  );
+  --gradient-tile-blue: linear-gradient(
+    180deg,
+    rgb(67 122 251 / 0.1) 0%,
+    rgb(67 122 251 / 0) 18%,
+    rgb(67 122 251 / 0.07) 66%,
+    rgb(67 122 251 / 0.22) 100%
+  );
+
   /* Grafik kehadiran */
   --chart-late: #fd9355;
   --chart-present: #40ad34;
