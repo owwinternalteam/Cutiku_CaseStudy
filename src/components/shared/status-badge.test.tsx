@@ -20,6 +20,18 @@ describe("StatusBadge", () => {
     expect(html).toContain(colorClass);
   });
 
+  it("badge bisa difokus untuk membuka tooltip penjelasan", () => {
+    const html = renderToStaticMarkup(<StatusBadge status="pending" />);
+    expect(html).toContain('tabindex="0"');
+    expect(html).toContain('data-slot="tooltip-trigger"');
+  });
+
+  it("showHint={false}: badge polos tanpa tooltip", () => {
+    const html = renderToStaticMarkup(<StatusBadge status="pending" showHint={false} />);
+    expect(html).not.toContain("tabindex");
+    expect(html).not.toContain("tooltip");
+  });
+
   it("className tambahan ikut terpasang", () => {
     const html = renderToStaticMarkup(<StatusBadge status="pending" className="ml-auto" />);
     expect(html).toContain("ml-auto");
