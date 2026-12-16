@@ -23,6 +23,21 @@ export function formatShortDate(date: Date): string {
     .replace(".", "");
 }
 
+/** "Thu 3 Dec 2026, 14:05" (tanpa koma setelah hari, sesuai Figma) */
+export function formatDateTime(date: Date): string {
+  return new Intl.DateTimeFormat(LOCALE, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  })
+    .format(date)
+    .replace(",", "");
+}
+
 /** 6 of 42 → "14%" */
 export function formatPercent(part: number, total: number): string {
   if (total <= 0) return "0%";

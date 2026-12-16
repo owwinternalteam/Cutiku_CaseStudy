@@ -9,9 +9,12 @@ import { GlobalRulesForm } from "./global-rules-form";
 import { RuleTile } from "./rule-tile";
 
 /** Bagian "Global rules": tile aturan umum dan drawer untuk mengubahnya. */
-export function GlobalRules({ settings: initialSettings }: { settings: GlobalSettings }) {
-  // Sementara disimpan di state lokal. Simpan ke database lewat server action di PR berikutnya.
-  const [settings, setSettings] = useState(initialSettings);
+type GlobalRulesProps = {
+  settings: GlobalSettings;
+  onChange: (settings: GlobalSettings) => void;
+};
+
+export function GlobalRules({ settings, onChange }: GlobalRulesProps) {
   const [editing, setEditing] = useState(false);
 
   return (
@@ -35,7 +38,7 @@ export function GlobalRules({ settings: initialSettings }: { settings: GlobalSet
             <GlobalRulesForm
               settings={settings}
               onSave={(next) => {
-                setSettings(next);
+                onChange(next);
                 setEditing(false);
               }}
             />

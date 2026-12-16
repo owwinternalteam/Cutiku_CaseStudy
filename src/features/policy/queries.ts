@@ -98,6 +98,9 @@ export async function getLeavePolicy(): Promise<LeavePolicy> {
         active: true,
       },
     ],
+    activatedAt: null,
+    employeeCount: 42,
+    holidaySummary: { year: 2026, dates: 25, deductingDates: 1 },
     globalSettings: {
       annualAllowanceDays: 12,
       waitingPeriodMonths: 3,

@@ -49,8 +49,15 @@ export type GlobalSettings = {
   teamCapacityPercent: number;
 };
 
+/** Ringkasan hari libur tahun berjalan untuk dialog aktivasi (datanya milik A-09) */
+export type HolidaySummary = { year: number; dates: number; deductingDates: number };
+
 export type LeavePolicy = {
   setupSteps: PolicySetupStep[];
   leaveTypes: LeaveType[];
   globalSettings: GlobalSettings;
+  /** null = kebijakan belum pernah diaktifkan (masih setup awal) */
+  activatedAt: Date | null;
+  employeeCount: number;
+  holidaySummary: HolidaySummary;
 };

@@ -23,12 +23,26 @@ type LeaveTypeRowProps = {
   leaveType: LeaveType;
   onActiveChange: (active: boolean) => void;
   onDetail: () => void;
+  /** Disorot sebentar setelah disimpan (frame Figma 11e) */
+  highlighted?: boolean;
 };
 
 /** Satu jenis cuti: nama, potong saldo tahunan, jatah, aktif, dan tombol detail. */
-export function LeaveTypeRow({ leaveType, onActiveChange, onDetail }: LeaveTypeRowProps) {
+export function LeaveTypeRow({
+  leaveType,
+  onActiveChange,
+  onDetail,
+  highlighted = false,
+}: LeaveTypeRowProps) {
   return (
-    <div role="row" className={cn(LEAVE_TYPE_GRID, "border-border border-b py-3.5")}>
+    <div
+      role="row"
+      className={cn(
+        LEAVE_TYPE_GRID,
+        "border-border border-b py-3.5 transition-colors duration-700",
+        highlighted && "bg-surface-info-soft",
+      )}
+    >
       <span role="rowheader" className="text-body text-text-primary">
         {leaveType.name}
       </span>

@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { formatCount, formatLongDate, formatPercent, formatShortDate } from "./format";
+import {
+  formatCount,
+  formatDateTime,
+  formatLongDate,
+  formatPercent,
+  formatShortDate,
+} from "./format";
 
 describe("format", () => {
   const date = new Date(2026, 11, 3);
 
   it("menulis tanggal panjang dalam bahasa Inggris tanpa koma", () => {
     expect(formatLongDate(date)).toBe("Thursday 3 December 2026");
+  });
+
+  it("menulis tanggal dan jam tanpa koma setelah nama hari", () => {
+    expect(formatDateTime(new Date(2026, 11, 3, 14, 5))).toBe("Thu 3 Dec 2026, 14:05");
   });
 
   it("menulis tanggal pendek tanpa titik", () => {
