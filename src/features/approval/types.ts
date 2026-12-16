@@ -41,3 +41,46 @@ export type TodayOverview = {
   nextInQueue: QueueItem[];
   attendanceWeek: AttendanceDay[];
 };
+
+/** Jenis pengajuan di antrian approval (A-02) */
+export type RequestType = AbsenceKind;
+
+type ApprovalHistoryEntry = {
+  label: string;
+  status: "approved" | "completed" | "rejected";
+};
+
+/** Satu pengajuan (atau permintaan batal) yang menunggu keputusan admin */
+export type ApprovalRequest = {
+  id: string;
+  /** request = pengajuan baru, cancellation = minta batal cuti yang sudah disetujui */
+  kind: "request" | "cancellation";
+  type: RequestType;
+  employee: {
+    name: string;
+    team: string;
+    joinDate: Date;
+    teamSize: number;
+    avatarSrc?: string;
+  };
+  start: Date;
+  end: Date;
+  /** Hari kerja yang dipotong, 0.5 untuk telat/pulang cepat */
+  days: number;
+  submittedAt: Date;
+  reason: string;
+  /** Saldo tahunan tersedia sekarang (hari yang ditahan sudah dikurangi) */
+  availableBalance: number;
+  /** Rekan satu tim yang off di tanggal yang sama, misalnya "Andi (16–18 Dec)" */
+  teammatesOff: string[];
+  history: ApprovalHistoryEntry[];
+};
+
+export type ApprovalQueue = {
+  /** "Sekarang" untuk menghitung lama menunggu */
+  now: Date;
+  overdueAfterDays: number;
+  /** Batas peringatan kapasitas tim dari kebijakan (A-07), dalam persen */
+  teamCapacityPercent: number;
+  requests: ApprovalRequest[];
+};

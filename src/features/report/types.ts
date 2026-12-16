@@ -21,7 +21,7 @@ export type ReportEmployee = {
   balanceLeft: number;
 };
 
-export type DateRange = { start: Date; end: Date };
+export type { DateRange } from "@/components/shared/range-filter-chip";
 
 export type ReportData = {
   employees: ReportEmployee[];

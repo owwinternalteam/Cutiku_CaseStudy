@@ -57,12 +57,16 @@ export function periodPresets(today: Date): PeriodPreset[] {
 
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 
-/** Teks chip periode: caption pilihan cepat kalau cocok, selain itu rentang tanggal */
-export function periodLabel(range: DateRange, presets: PeriodPreset[]): string {
-  const preset = presets.find(
+/** Pilihan cepat yang rentangnya sama persis, atau undefined (rentang bebas) */
+export function findPreset(range: DateRange, presets: PeriodPreset[]): PeriodPreset | undefined {
+  return presets.find(
     (item) => sameDay(item.range.start, range.start) && sameDay(item.range.end, range.end),
   );
-  return preset?.caption ?? formatDateRange(range.start, range.end);
+}
+
+/** Teks chip periode: caption pilihan cepat kalau cocok, selain itu rentang tanggal */
+export function periodLabel(range: DateRange, presets: PeriodPreset[]): string {
+  return findPreset(range, presets)?.caption ?? formatDateRange(range.start, range.end);
 }
 
 export type ReportFilter = {
