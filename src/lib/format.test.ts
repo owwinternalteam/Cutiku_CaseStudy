@@ -6,14 +6,15 @@ import {
   formatDateTime,
   formatDayMonth,
   formatDays,
+  formatFileSize,
   formatLongDate,
+  formatMonthYear,
   formatPercent,
   formatRelativeDateTime,
   formatShortDate,
   formatSigned,
   formatSignedDays,
   formatWeekdayDate,
-  formatMonthYear,
 } from "./format";
 
 describe("format", () => {
@@ -98,5 +99,12 @@ describe("format", () => {
 
   it("menulis tanggal dengan hari singkat", () => {
     expect(formatWeekdayDate(new Date(2026, 11, 17))).toBe("Thu, 17 Dec 2026");
+  });
+
+  it("menulis ukuran file dalam KB atau MB", () => {
+    expect(formatFileSize(8.2 * 1024 * 1024)).toBe("8.2 MB");
+    expect(formatFileSize(5 * 1024 * 1024)).toBe("5 MB");
+    expect(formatFileSize(2048)).toBe("2 KB");
+    expect(formatFileSize(100)).toBe("1 KB");
   });
 });

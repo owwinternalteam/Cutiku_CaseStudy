@@ -116,3 +116,9 @@ export function formatRelativeDateTime(date: Date, now: Date): string {
 export function formatMonthYear(date: Date): string {
   return new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric" }).format(date);
 }
+
+/** 8_598_323 → "8.2 MB", 2048 → "2 KB" (ukuran lampiran) */
+export function formatFileSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${Number((bytes / (1024 * 1024)).toFixed(1))} MB`;
+}
