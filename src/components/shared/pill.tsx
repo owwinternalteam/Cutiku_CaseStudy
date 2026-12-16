@@ -12,6 +12,9 @@ const pillVariants = cva(
         late: "bg-(image:--gradient-kind-late)",
         wfh: "bg-(image:--gradient-kind-wfh)",
         overdue: "bg-(image:--gradient-overdue)",
+        approved: "bg-(image:--gradient-status-approved) shadow-none",
+        completed: "bg-surface-tag text-text-tag shadow-none",
+        cancelled: "bg-surface-tag text-text-tag-muted shadow-none",
       },
     },
   },
@@ -25,7 +28,7 @@ type PillProps = {
   className?: string;
 };
 
-/** Label kecil berwarna: jenis pengajuan (cuti, sakit, telat, WFH) atau peringatan menunggu. */
+/** Label kecil berwarna: jenis pengajuan (cuti, sakit, telat, WFH), peringatan menunggu, atau status (lewat StatusBadge). */
 export function Pill({ tone, children, className }: PillProps) {
   return <span className={cn(pillVariants({ tone }), className)}>{children}</span>;
 }
