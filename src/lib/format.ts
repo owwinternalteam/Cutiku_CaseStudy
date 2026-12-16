@@ -70,8 +70,12 @@ export function formatDateTime(date: Date): string {
   return `${formatShortDate(date)}, ${time}`;
 }
 
+/** Angka bertanda dengan minus tipografis: -1 → "−1", 12 → "+12" */
+export function formatSigned(value: number): string {
+  return `${value < 0 ? "−" : "+"}${Math.abs(value)}`;
+}
+
 /** Perubahan saldo bertanda: -2 → "−2 days", 5 → "+5 days", 1 → "+1 day" */
 export function formatSignedDays(days: number): string {
-  const sign = days < 0 ? "−" : "+";
-  return `${sign}${formatDays(Math.abs(days))}`;
+  return `${formatSigned(days).charAt(0)}${formatDays(Math.abs(days))}`;
 }

@@ -9,6 +9,7 @@ import {
   formatLongDate,
   formatPercent,
   formatShortDate,
+  formatSigned,
   formatSignedDays,
 } from "./format";
 
@@ -64,5 +65,10 @@ describe("format", () => {
     expect(formatSignedDays(-2)).toBe("−2 days");
     expect(formatSignedDays(5)).toBe("+5 days");
     expect(formatSignedDays(1)).toBe("+1 day");
+  });
+
+  it("menulis angka bertanda", () => {
+    expect(formatSigned(12)).toBe("+12");
+    expect(formatSigned(-1)).toBe("−1");
   });
 });

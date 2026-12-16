@@ -1,2 +1,2 @@
 export { BalanceBoard } from "./components/balance-board";
-export { getBalanceSummary } from "./queries";
+export { getBalanceBreakdown, getBalanceSummary } from "./queries";

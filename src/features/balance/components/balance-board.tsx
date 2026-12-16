@@ -3,10 +3,17 @@ import { KpiCard } from "@/components/shared/kpi-card";
 import { RingCard } from "@/components/shared/ring-card";
 import { StatFooter } from "@/components/shared/stat-footer";
 import { formatCount, formatDate, formatDays } from "@/lib/format";
-import type { BalanceSummary } from "../types";
+import type { BalanceBreakdown, BalanceSummary } from "../types";
+import { BalanceBreakdownSheet } from "./balance-breakdown-sheet";
 
-/** Papan saldo di beranda karyawan: cuti tahunan, WFH, sakit, dan cuti lain (K-01). */
-export function BalanceBoard({ balance }: { balance: BalanceSummary }) {
+/** Papan saldo di beranda karyawan: cuti tahunan (+ drawer rincian K-02), WFH, sakit, dan cuti lain (K-01). */
+export function BalanceBoard({
+  balance,
+  breakdown,
+}: {
+  balance: BalanceSummary;
+  breakdown: BalanceBreakdown;
+}) {
   const { annual, wfh } = balance;
   return (
     <section
@@ -16,7 +23,7 @@ export function BalanceBoard({ balance }: { balance: BalanceSummary }) {
       <div className="sm:col-span-2 xl:col-span-1">
         <RingCard
           title="Annual leave remaining"
-          description="View breakdown ›"
+          description={<BalanceBreakdownSheet breakdown={breakdown} />}
           icon={DoorOpen}
           ratio={annual.entitlement > 0 ? annual.available / annual.entitlement : 0}
           ringValue={formatDays(annual.available)}

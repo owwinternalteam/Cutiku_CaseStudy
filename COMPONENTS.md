@@ -9,7 +9,7 @@ Ditambah lewat `pnpm dlx shadcn@latest add <nama>`. Styling sudah ikut token Fig
 Rencana awal: `button input label textarea select checkbox radio-group form dialog alert-dialog sheet popover calendar
 card badge table tabs tooltip sonner skeleton avatar dropdown-menu separator`.
 
-Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
+Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu), `sheet` (drawer kanan: Sheet, Trigger, Content, Title, Description).
 
 Aturan:
 

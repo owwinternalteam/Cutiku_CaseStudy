@@ -1,6 +1,6 @@
 import { AppShell } from "@/components/shared/app-shell";
 import { PageHeader } from "@/components/shared/page-header";
-import { BalanceBoard, getBalanceSummary } from "@/features/balance";
+import { BalanceBoard, getBalanceBreakdown, getBalanceSummary } from "@/features/balance";
 import {
   ActiveRequestsPanel,
   getActiveRequests,
@@ -20,8 +20,9 @@ const SAMPLE_TODAY = new Date(2026, 11, 3);
 
 /** Beranda karyawan (K-01). */
 export default async function HomePage() {
-  const [balance, requests, team, holidays] = await Promise.all([
+  const [balance, breakdown, requests, team, holidays] = await Promise.all([
     getBalanceSummary(),
+    getBalanceBreakdown(),
     getActiveRequests(),
     getTeamToday(),
     getUpcomingHolidays(),
@@ -33,7 +34,7 @@ export default async function HomePage() {
         description={formatLongDate(SAMPLE_TODAY)}
         actions={<RequestLeaveButton />}
       />
-      <BalanceBoard balance={balance} />
+      <BalanceBoard balance={balance} breakdown={breakdown} />
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
         <ActiveRequestsPanel requests={requests} />
         <div className="flex flex-col gap-4 lg:w-104">
