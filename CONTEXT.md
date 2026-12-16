@@ -13,19 +13,20 @@ AI: kalau nemu istilah baru, tambahkan di sini dulu sebelum dipakai.
 
 ## Pengajuan
 
-| Istilah                  | Label UI          | Nama di kode                      | Arti                                                                          |
-| ------------------------ | ----------------- | --------------------------------- | ----------------------------------------------------------------------------- |
-| Pengajuan                | Pengajuan         | `LeaveRequest` / `leave_requests` | Satu permohonan cuti, izin telat, izin pulang cepat, atau WFH                 |
-| Jenis pengajuan          | Jenis             | `RequestKind`                     | `leave` (cuti), `late` (izin telat), `early_leave` (izin pulang cepat), `wfh` |
-| Jenis cuti               | Jenis cuti        | `LeaveType` / `leave_types`       | Tahunan, sakit, melahirkan, menikah, khusus, tidak dibayar. Diatur admin      |
-| Cuti khusus              | Cuti khusus       | `special_leave`                   | Pakai kuota per peristiwa, bukan saldo tahunan                                |
-| Peristiwa                | Peristiwa         | `event`                           | Alasan cuti khusus (menikah, anak lahir, duka) dengan kuota hari sendiri      |
-| Satuan durasi            | —                 | `DurationUnit`                    | `full_day`, `half_day_morning`, `half_day_afternoon`                          |
-| Izin telat               | Izin telat        | `late`                            | Dicatat sebagai cuti setengah hari pagi, potong 0,5 hari                      |
-| Izin pulang cepat        | Izin pulang cepat | `early_leave`                     | Cuti setengah hari siang                                                      |
-| WFH                      | WFH               | `wfh`                             | Tidak memotong saldo cuti, dibatasi jatah WFH bulanan                         |
-| Lampiran                 | Lampiran          | `attachment`                      | JPG/PNG/PDF, maks 5 MB. Wajib untuk cuti sakit di atas batas hari             |
-| Peringatan kapasitas tim | —                 | `teamCapacityWarning`             | Muncul bila ≥30% tim off di tanggal sama. Tidak memblokir                     |
+| Istilah                  | Label UI          | Nama di kode                                | Arti                                                                                                                       |
+| ------------------------ | ----------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Pengajuan                | Pengajuan         | `LeaveRequest` / `leave_requests`           | Satu permohonan cuti, izin telat, izin pulang cepat, atau WFH                                                              |
+| Jenis pengajuan          | Jenis             | `RequestKind`                               | `leave` (cuti), `late` (izin telat), `early_leave` (izin pulang cepat), `wfh`                                              |
+| Jenis cuti               | Jenis cuti        | `LeaveType` / `leave_types`                 | Tahunan, sakit, melahirkan, menikah, khusus, tidak dibayar. Diatur admin                                                   |
+| Cuti khusus              | Cuti khusus       | `special_leave`                             | Pakai kuota per peristiwa, bukan saldo tahunan                                                                             |
+| Peristiwa                | Peristiwa         | `event`                                     | Alasan cuti khusus (menikah, anak lahir, duka) dengan kuota hari sendiri                                                   |
+| Satuan durasi            | —                 | `DurationUnit`                              | `full_day`, `half_day_morning`, `half_day_afternoon`                                                                       |
+| Izin telat               | Izin telat        | `late`                                      | Dicatat sebagai cuti setengah hari pagi, potong 0,5 hari                                                                   |
+| Izin pulang cepat        | Izin pulang cepat | `early_leave`                               | Cuti setengah hari siang                                                                                                   |
+| WFH                      | WFH               | `wfh`                                       | Tidak memotong saldo cuti, dibatasi jatah WFH bulanan                                                                      |
+| Lampiran                 | Lampiran          | `attachment`                                | JPG/PNG/PDF, maks 5 MB. Wajib untuk cuti sakit di atas batas hari                                                          |
+| Peringatan kapasitas tim | —                 | `teamCapacityWarning`                       | Muncul bila ≥30% tim off di tanggal sama. Tidak memblokir                                                                  |
+| Pengajuan aktif          | Active requests   | `LeaveRequestSummary` (`getActiveRequests`) | Pengajuan milik sendiri yang menunggu, disetujui dan belum lewat, sedang berjalan, atau menunggu pembatalan (beranda K-01) |
 
 ## Status pengajuan
 
@@ -62,13 +63,14 @@ Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di t
 
 ## Kalender
 
-| Istilah             | Label UI            | Nama di kode       | Arti                                                  |
-| ------------------- | ------------------- | ------------------ | ----------------------------------------------------- |
-| Hari kerja          | Hari kerja          | `workingDay`       | Bukan Sabtu/Minggu, libur nasional, atau cuti bersama |
-| Libur nasional      | Libur nasional      | `public_holiday`   | Diatur admin per tahun                                |
-| Cuti bersama        | Cuti bersama        | `collective_leave` | Bisa memotong saldo tahunan bila admin centang        |
-| Kalender tim        | Kalender tim        | `TeamCalendar`     | Untuk karyawan. Tanpa alasan atau jenis sakit         |
-| Kalender perusahaan | Kalender perusahaan | `CompanyCalendar`  | Untuk admin. Semua karyawan                           |
+| Istilah             | Label UI            | Nama di kode                    | Arti                                                                   |
+| ------------------- | ------------------- | ------------------------------- | ---------------------------------------------------------------------- |
+| Hari kerja          | Hari kerja          | `workingDay`                    | Bukan Sabtu/Minggu, libur nasional, atau cuti bersama                  |
+| Libur nasional      | Libur nasional      | `public_holiday`                | Diatur admin per tahun                                                 |
+| Cuti bersama        | Cuti bersama        | `collective_leave`              | Bisa memotong saldo tahunan bila admin centang                         |
+| Kalender tim        | Kalender tim        | `TeamCalendar`                  | Untuk karyawan. Tanpa alasan atau jenis sakit                          |
+| Kalender perusahaan | Kalender perusahaan | `CompanyCalendar`               | Untuk admin. Semua karyawan                                            |
+| Tim hari ini        | <Tim> team today    | `TeamToday` / `TeamAbsenceKind` | Rekan setim yang cuti/telat/WFH hari ini. Sakit tampil sebagai "Leave" |
 
 ## Admin
 

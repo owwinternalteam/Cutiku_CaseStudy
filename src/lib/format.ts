@@ -45,3 +45,21 @@ export function formatDate(date: Date): string {
 export function formatDays(days: number): string {
   return `${days} ${days === 1 ? "day" : "days"}`;
 }
+
+/** "30 Nov" (tanpa tahun) */
+export function formatDayMonth(date: Date): string {
+  return new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short" }).format(date);
+}
+
+/**
+ * Rentang tanggal ringkas sesuai Figma:
+ * "8 Dec 2026", "17–18 Dec 2026", "28 Nov – 2 Dec 2026", "30 Dec 2026 – 2 Jan 2027"
+ */
+export function formatDateRange(start: Date, end: Date): string {
+  const sameYear = start.getFullYear() === end.getFullYear();
+  const sameMonth = sameYear && start.getMonth() === end.getMonth();
+  if (sameMonth && start.getDate() === end.getDate()) return formatShortDate(start);
+  if (sameMonth) return `${start.getDate()}–${formatShortDate(end)}`;
+  if (sameYear) return `${formatDayMonth(start)} – ${formatShortDate(end)}`;
+  return `${formatShortDate(start)} – ${formatShortDate(end)}`;
+}

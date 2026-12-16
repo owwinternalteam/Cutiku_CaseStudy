@@ -3,7 +3,8 @@ import { PersonAvatar } from "./person-avatar";
 
 type PersonRowProps = {
   name: string;
-  subtitle: string;
+  /** Keterangan di bawah nama, misalnya tim. Boleh kosong (Figma 03 "team today") */
+  subtitle?: string;
   avatarSrc?: string;
   /** Teks kecil sebelum trailing, misalnya "sampai 4 Des 2026" */
   meta?: string;
@@ -19,7 +20,9 @@ export function PersonRow({ name, subtitle, avatarSrc, meta, trailing }: PersonR
       <div className="flex min-w-0 flex-1 items-center gap-3 py-3">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="text-body text-text-primary truncate font-medium">{name}</p>
-          <p className="text-caption text-text-secondary truncate">{subtitle}</p>
+          {subtitle ? (
+            <p className="text-caption text-text-secondary truncate">{subtitle}</p>
+          ) : null}
         </div>
         {meta ? (
           <span className="text-caption text-text-secondary hidden sm:inline">{meta}</span>
