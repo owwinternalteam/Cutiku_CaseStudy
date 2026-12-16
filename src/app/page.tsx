@@ -1,8 +1,11 @@
-import Link from "next/link";
 import { AppShell } from "@/components/shared/app-shell";
 import { PageHeader } from "@/components/shared/page-header";
 import { BalanceBoard, getBalanceSummary } from "@/features/balance";
-import { ActiveRequestsPanel, getActiveRequests } from "@/features/leave-request";
+import {
+  ActiveRequestsPanel,
+  getActiveRequests,
+  RequestLeaveButton,
+} from "@/features/leave-request";
 import {
   getTeamToday,
   getUpcomingHolidays,
@@ -28,14 +31,7 @@ export default async function HomePage() {
       <PageHeader
         title="Hi, Rina"
         description={formatLongDate(SAMPLE_TODAY)}
-        actions={
-          <Link
-            href="/pengajuan/baru"
-            className="rounded-control text-body text-text-inverse shadow-raised focus-visible:ring-ring flex h-11 items-center justify-center bg-(image:--gradient-raised) px-5 font-medium focus-visible:ring-2 focus-visible:outline-none"
-          >
-            Request leave or permit
-          </Link>
-        }
+        actions={<RequestLeaveButton />}
       />
       <BalanceBoard balance={balance} />
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">

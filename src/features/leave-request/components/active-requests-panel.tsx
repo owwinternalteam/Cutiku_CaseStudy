@@ -4,11 +4,13 @@ import { Panel } from "@/components/shared/panel";
 import { PanelLink } from "@/components/shared/panel-link";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { formatDateRange, formatDayMonth, formatDays } from "@/lib/format";
+import { REQUEST_TYPE_LABEL } from "../constants";
 import type { LeaveRequestSummary } from "../types";
 
 function requestDates(request: LeaveRequestSummary) {
   const range = formatDateRange(request.startDate, request.endDate);
-  return request.submittedAt
+  // Figma 03: tanggal kirim hanya tampil untuk yang masih menunggu
+  return request.status === "pending"
     ? `${range} · submitted ${formatDayMonth(request.submittedAt)}`
     : range;
 }
@@ -36,7 +38,7 @@ export function ActiveRequestsPanel({ requests }: { requests: LeaveRequestSummar
               >
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <p className="text-body-lg text-text-primary truncate font-medium">
-                    {request.typeLabel} · {formatDays(request.days)}
+                    {REQUEST_TYPE_LABEL[request.type]} · {formatDays(request.days)}
                   </p>
                   <p className="text-caption text-text-secondary truncate">
                     {requestDates(request)}
