@@ -10,6 +10,7 @@ Rencana awal: `button input label textarea select checkbox radio-group form dial
 card badge table tabs tooltip sonner skeleton avatar dropdown-menu separator`.
 
 Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
+`button` (varian `primary`, `outline`, `soft`; ukuran `md`, `sm`) dan `switch` (toggle 36x20 dari Figma).
 
 Aturan:
 
