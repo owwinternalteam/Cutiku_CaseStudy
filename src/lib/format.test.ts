@@ -3,11 +3,13 @@ import {
   formatCount,
   formatDate,
   formatDateRange,
+  formatDateTime,
   formatDayMonth,
   formatDays,
   formatLongDate,
   formatPercent,
   formatShortDate,
+  formatSignedDays,
 } from "./format";
 
 describe("format", () => {
@@ -52,5 +54,15 @@ describe("format", () => {
     [new Date(2026, 11, 30), new Date(2027, 0, 2), "30 Dec 2026 – 2 Jan 2027"],
   ])("menulis rentang %s – %s jadi %s", (start, end, expected) => {
     expect(formatDateRange(start, end)).toBe(expected);
+  });
+
+  it("menulis tanggal dan jam 24", () => {
+    expect(formatDateTime(new Date(2026, 10, 30, 16, 20))).toBe("30 Nov 2026, 16:20");
+  });
+
+  it("menulis perubahan saldo bertanda", () => {
+    expect(formatSignedDays(-2)).toBe("−2 days");
+    expect(formatSignedDays(5)).toBe("+5 days");
+    expect(formatSignedDays(1)).toBe("+1 day");
   });
 });

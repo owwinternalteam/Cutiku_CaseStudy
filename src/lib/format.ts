@@ -63,3 +63,15 @@ export function formatDateRange(start: Date, end: Date): string {
   if (sameYear) return `${formatDayMonth(start)} – ${formatShortDate(end)}`;
   return `${formatShortDate(start)} – ${formatShortDate(end)}`;
 }
+
+/** "30 Nov 2026, 16:20" (jam 24) */
+export function formatDateTime(date: Date): string {
+  const time = new Intl.DateTimeFormat(LOCALE, { hour: "2-digit", minute: "2-digit" }).format(date);
+  return `${formatShortDate(date)}, ${time}`;
+}
+
+/** Perubahan saldo bertanda: -2 → "−2 days", 5 → "+5 days", 1 → "+1 day" */
+export function formatSignedDays(days: number): string {
+  const sign = days < 0 ? "−" : "+";
+  return `${sign}${formatDays(Math.abs(days))}`;
+}

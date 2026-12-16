@@ -1,5 +1,6 @@
 import { ACTIVE_STATUSES } from "./constants";
-import type { LeaveRequestSummary, RequestType } from "./types";
+import { buildSampleDetail } from "./sample-detail";
+import type { LeaveRequestDetail, LeaveRequestSummary, RequestType } from "./types";
 import type { RequestStatus } from "@/domain/request-status";
 
 // DATA CONTOH dari Figma 05 (Rina, 14 pengajuan di 2026 + 2 di 2025).
@@ -55,4 +56,10 @@ export async function getActiveRequests(): Promise<LeaveRequestSummary[]> {
   return history
     .filter((r) => ACTIVE_STATUSES.includes(r.status))
     .sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
+}
+
+/** Detail satu pengajuan milik karyawan yang login. `null` kalau tidak ada (atau milik orang lain). */
+export async function getRequestDetail(id: string): Promise<LeaveRequestDetail | null> {
+  const summary = (await getRequestHistory()).find((r) => r.id === id);
+  return summary ? buildSampleDetail(summary) : null;
 }
