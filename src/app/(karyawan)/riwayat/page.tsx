@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import { PageHeader } from "@/components/shared/page-header";
 import {
   getRequestHistory,
@@ -9,6 +10,7 @@ import { EmployeeShell } from "@/app/(karyawan)/employee-shell";
 
 /** Riwayat pengajuan karyawan (K-06). Filter dibaca dari URL. */
 export default async function RequestHistoryPage({ searchParams }: PageProps<"/riwayat">) {
+  await io();
   const currentYear = new Date().getFullYear();
   const [requests, filters] = await Promise.all([
     getRequestHistory(),

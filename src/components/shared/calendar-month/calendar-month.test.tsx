@@ -52,4 +52,17 @@ describe("CalendarMonth", () => {
     expect(html).toContain("border-dashed");
     expect(html).not.toContain("out<");
   });
+
+  it("hari berentri jadi tombol kalau ada isi popover, hari kosong tidak", () => {
+    const html = renderToStaticMarkup(
+      <CalendarMonth
+        month={DEC(1)}
+        today={DEC(3)}
+        events={[leave("1", 9, "Dewi")]}
+        renderDayDetail={() => "Detail"}
+      />,
+    );
+    expect(html.match(/<button/g)).toHaveLength(1);
+    expect(html).toContain('aria-haspopup="dialog"');
+  });
 });

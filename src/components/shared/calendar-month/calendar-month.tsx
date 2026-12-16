@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { addDays, getMonthGrid, toDateKey } from "@/lib/calendar";
 import { formatMonthYear } from "@/lib/format";
 import type { CalendarEvent, CalendarHoliday } from "./calendar-chips";
@@ -16,6 +17,8 @@ type CalendarMonthProps = {
   maxVisible?: number;
   /** Mulai jumlah ini, sel menampilkan "N out" */
   busyThreshold?: number;
+  /** Isi popover untuk hari yang punya entri; sel hari itu jadi bisa diklik */
+  renderDayDetail?: (date: Date) => ReactNode;
 };
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -38,6 +41,7 @@ export function CalendarMonth({
   note,
   maxVisible = 3,
   busyThreshold = 3,
+  renderDayDetail,
 }: CalendarMonthProps) {
   const first = new Date(month.getFullYear(), month.getMonth(), 1);
   const gridStart = addDays(first, -((first.getDay() + 6) % 7));
@@ -63,16 +67,18 @@ export function CalendarMonth({
               week.map((cell, d) => {
                 const date = cell ?? addDays(gridStart, w * 7 + d);
                 const key = toDateKey(date);
+                const dayEvents = cell ? (eventsByDay.get(key) ?? []) : [];
                 return (
                   <DayCell
                     key={key}
                     date={date}
                     muted={cell === null || d >= 5}
                     isToday={key === todayKey}
-                    events={cell ? (eventsByDay.get(key) ?? []) : []}
+                    events={dayEvents}
                     holidays={cell ? (holidaysByDay.get(key) ?? []) : []}
                     maxVisible={maxVisible}
                     busyThreshold={busyThreshold}
+                    detail={dayEvents.length > 0 ? renderDayDetail?.(date) : undefined}
                   />
                 );
               }),

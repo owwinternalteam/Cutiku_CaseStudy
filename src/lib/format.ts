@@ -23,6 +23,12 @@ export function formatShortDate(date: Date): string {
     .replace(".", "");
 }
 
+/** "Thu, 17 Dec 2026" (popover kalender tim) */
+export function formatWeekdayDate(date: Date): string {
+  const weekday = new Intl.DateTimeFormat(LOCALE, { weekday: "short" }).format(date);
+  return `${weekday}, ${formatShortDate(date)}`;
+}
+
 /** 6 of 42 → "14%" */
 export function formatPercent(part: number, total: number): string {
   if (total <= 0) return "0%";

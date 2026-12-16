@@ -81,7 +81,7 @@ const EMPLOYEE_NAV: NavSection[] = [
       { label: "Home", icon: LayoutGrid, href: "/" },
       { label: "Request leave", icon: ClipboardList, soon: true },
       { label: "History", icon: History, href: "/riwayat" },
-      { label: "Team calendar", icon: CalendarDays, soon: true },
+      { label: "Team calendar", icon: CalendarDays, href: "/kalender" },
       { label: "Notifications", icon: Bell, href: "/notifikasi" },
     ],
   },

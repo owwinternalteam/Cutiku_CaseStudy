@@ -31,15 +31,8 @@ const CHIP = "text-caption block w-full truncate rounded-md px-2 py-1";
 
 /** Satu entri karyawan di sel hari. */
 export function EventChip({ event }: { event: CalendarEvent }) {
-  if (event.pending) {
-    return (
-      <span className={cn(CHIP, "border-text-secondary text-text-secondary border border-dashed")}>
-        {event.label}
-      </span>
-    );
-  }
   return (
-    <Pill tone={KIND_TONE[event.kind]} className={CHIP}>
+    <Pill tone={event.pending ? "pending" : KIND_TONE[event.kind]} className={CHIP}>
       {event.label}
     </Pill>
   );

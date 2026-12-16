@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { formatLongDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { EventChip, HolidayChip, type CalendarEvent, type CalendarHoliday } from "./calendar-chips";
@@ -11,6 +13,8 @@ type DayCellProps = {
   holidays: CalendarHoliday[];
   maxVisible: number;
   busyThreshold: number;
+  /** Isi popover saat sel diklik (misalnya daftar yang off). Tanpa ini sel tidak bisa diklik. */
+  detail?: ReactNode;
 };
 
 /** Satu kotak hari: tanggal, jumlah yang off, libur, dan entri karyawan. */
@@ -22,18 +26,18 @@ export function DayCell({
   holidays,
   maxVisible,
   busyThreshold,
+  detail,
 }: DayCellProps) {
   const visible = events.slice(0, Math.max(0, maxVisible - holidays.length));
   const hidden = events.length - visible.length;
 
-  return (
-    <li
-      className={cn(
-        "rounded-control flex h-37 min-w-0 flex-col gap-1 overflow-hidden p-2.5",
-        muted ? "bg-surface-control/50" : "bg-surface-control",
-      )}
-    >
-      <div className="flex items-center justify-between">
+  const cellClass = cn(
+    "rounded-control flex h-37 w-full min-w-0 flex-col gap-1 overflow-hidden p-2.5 text-left",
+    muted ? "bg-surface-control/50" : "bg-surface-control",
+  );
+  const content = (
+    <>
+      <span className="flex items-center justify-between">
         <span className="sr-only">{formatLongDate(date)}</span>
         <span
           aria-hidden
@@ -49,19 +53,38 @@ export function DayCell({
         {events.length >= busyThreshold ? (
           <span className="text-caption text-text-secondary">{events.length} out</span>
         ) : null}
-      </div>
+      </span>
       {holidays.map((holiday) => (
-        <div key={holiday.name} className="flex flex-col gap-1">
+        <span key={holiday.name} className="flex flex-col gap-1">
           <HolidayChip name={holiday.name} />
           {holiday.note ? (
             <span className="text-caption text-text-secondary">{holiday.note}</span>
           ) : null}
-        </div>
+        </span>
       ))}
       {visible.map((event) => (
         <EventChip key={event.id} event={event} />
       ))}
       {hidden > 0 ? <span className="text-caption text-text-secondary">+{hidden} more</span> : null}
+    </>
+  );
+
+  if (!detail) return <li className={cellClass}>{content}</li>;
+  return (
+    <li className="min-w-0">
+      <Popover>
+        <PopoverTrigger
+          className={cn(
+            cellClass,
+            "hover:bg-surface-muted focus-visible:ring-ring cursor-pointer transition-colors focus-visible:ring-2 focus-visible:outline-none",
+          )}
+        >
+          {content}
+        </PopoverTrigger>
+        <PopoverContent align="center" className="shadow-bar w-72">
+          {detail}
+        </PopoverContent>
+      </Popover>
     </li>
   );
 }

@@ -12,6 +12,7 @@ import {
   formatShortDate,
   formatSigned,
   formatSignedDays,
+  formatWeekdayDate,
   formatMonthYear,
 } from "./format";
 
@@ -83,5 +84,9 @@ describe("format", () => {
 
   it("menulis bulan dan tahun untuk judul kalender", () => {
     expect(formatMonthYear(date)).toBe("December 2026");
+  });
+
+  it("menulis tanggal dengan hari singkat", () => {
+    expect(formatWeekdayDate(new Date(2026, 11, 17))).toBe("Thu, 17 Dec 2026");
   });
 });
