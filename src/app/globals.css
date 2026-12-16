@@ -338,6 +338,9 @@
   --text-heading: 1.125rem; /* judul EmptyState admin (Figma 18/22) */
   --text-heading--line-height: 1.375rem;
   --text-heading--letter-spacing: -0.03em;
+  --text-dialog-title: 1.25rem; /* judul dialog (Figma 20/24) */
+  --text-dialog-title--line-height: 1.5rem;
+  --text-dialog-title--letter-spacing: -0.03em;
   --text-body-lg: 1rem;
   --text-body-lg--line-height: 1.25rem;
   --text-body-lg--letter-spacing: -0.02em;
@@ -354,6 +357,7 @@
   --shadow-pill: inset 0 2px 4px #ffffff59;
   --shadow-bar: 0 4px 10px #00000014;
   --shadow-drawer: -12px 0 36px #00000029; /* drawer kanan (Figma 03d) */
+  --shadow-dialog: 0 16px 40px #00000024; /* dialog konfirmasi (Figma 09c) */
 
   /* Spacing Figma space/1..12 = 4..48px sama dengan skala bawaan Tailwind (0.25rem), jadi tidak diubah */
 
