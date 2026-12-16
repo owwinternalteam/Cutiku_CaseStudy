@@ -9,7 +9,7 @@ Ditambah lewat `pnpm dlx shadcn@latest add <nama>`. Styling sudah ikut token Fig
 Rencana awal: `button input label textarea select checkbox radio-group form dialog alert-dialog sheet popover calendar
 card badge table tabs tooltip sonner skeleton avatar dropdown-menu separator`.
 
-Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
+Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu), `sonner` (`Toaster`, sudah dipasang di root layout).
 
 Aturan:
 
@@ -41,6 +41,6 @@ Aturan:
 | `SegmentedTabs`      | Tab filter, tab aktif gelap (client)                                         | `tabs`, `value`, `onChange`, `label`                                          | ada    |
 | `PanelMenu`          | Tombol titik tiga + dropdown aksi (tautan) di pojok panel (client)           | `items: { label, href, icon }[]`, `label?`                                    | ada    |
 
-Toast pakai `sonner` lewat helper `toast` dari `@/lib/toast` biar copy konsisten.
+Toast pakai `sonner` lewat helper `toast` dari `@/lib/toast` biar copy konsisten: `toast.success(message)`, `toast.error(message?)` (tanpa pesan = "Something went wrong. Please try again."). Jangan import `sonner` langsung di fitur.
 
 Ubah kolom **Status** jadi `ada` begitu komponennya di-merge.
