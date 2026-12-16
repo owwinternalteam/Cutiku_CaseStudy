@@ -11,6 +11,13 @@ AI: kalau nemu istilah baru, tambahkan di sini dulu sebelum dipakai.
 | Admin HR | Admin / HR | `admin`      | Satu-satunya pemberi keputusan. Approval satu tingkat            |
 | Tim      | Tim        | `team`       | Kelompok karyawan untuk kalender tim dan peringatan kapasitas    |
 
+## Akses
+
+| Istilah           | Label UI | Nama di kode      | Arti                                                                                         |
+| ----------------- | -------- | ----------------- | -------------------------------------------------------------------------------------------- |
+| Masuk             | Sign in  | `signInAction`    | Masuk dengan email kerja + password dari HR. Belum punya akun atau lupa password: hubungi HR |
+| Halaman awal role | —        | `getRoleHomePath` | Setelah masuk: admin ke `/admin`, karyawan ke `/`                                            |
+
 ## Pengajuan
 
 | Istilah                  | Label UI          | Nama di kode                      | Arti                                                                          |
