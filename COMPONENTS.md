@@ -12,6 +12,7 @@ card badge table tabs tooltip sonner skeleton avatar dropdown-menu separator`.
 Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu), `sheet` (drawer kanan: Sheet, Trigger, Content, Title, Description), `popover`,
 `button` (varian `primary`, `outline`, `soft`; ukuran `md`, `sm`) dan `switch` (toggle 36x20 dari Figma).
 Sudah ada: `alert-dialog` (Root, Trigger, Content, Title, Description, Cancel), `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
+Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item), `popover` (Root, Trigger, Content); tambah bagian lain dari shadcn kalau perlu.
 
 Aturan:
 
