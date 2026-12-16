@@ -4,7 +4,7 @@ import { AppShell } from "@/components/shared/app-shell";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
 // Sementara: admin contoh dari Figma. Diganti user login begitu B-01 tersambung Supabase.
-const SAMPLE_ADMIN = {
+export const SAMPLE_ADMIN = {
   name: "Anggraini Putri",
   subtitle: "HR team",
   avatarSrc: "/sample/avatars/anggraini-putri.png",
