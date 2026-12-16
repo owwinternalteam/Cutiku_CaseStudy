@@ -3,17 +3,30 @@
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import type { LeaveTypeFormValues } from "../schema";
 import type { LeaveType } from "../types";
+import { LeaveTypeDrawer } from "./leave-type-drawer";
 import { LEAVE_TYPE_GRID, LeaveTypeRow } from "./leave-type-row";
 
 const COLUMNS = ["Leave type", "Deducts annual leave", "Allowance / quota", "Active"];
 
-/** Kartu tabel jenis cuti dengan toggle aktif per jenis. */
+/** Hasil drawer digabung ke jenis cuti. Kuota peristiwa hanya untuk jenis yang memang punya. */
+function applyForm(leaveType: LeaveType, values: LeaveTypeFormValues): LeaveType {
+  const { events, ...rest } = values;
+  return leaveType.events === undefined
+    ? { ...leaveType, ...rest }
+    : { ...leaveType, ...rest, events };
+}
+
+/** Kartu tabel jenis cuti dengan toggle aktif dan drawer detail per jenis. */
 export function LeaveTypeTable({ leaveTypes }: { leaveTypes: LeaveType[] }) {
   // Sementara disimpan di state lokal. Simpan ke database lewat server action di PR berikutnya.
-  const [activeById, setActiveById] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(leaveTypes.map((type) => [type.id, type.active])),
-  );
+  const [types, setTypes] = useState(leaveTypes);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const editing = types.find((type) => type.id === editingId) ?? null;
+
+  const update = (id: string, change: (type: LeaveType) => LeaveType) =>
+    setTypes((current) => current.map((type) => (type.id === id ? change(type) : type)));
 
   return (
     <section aria-label="Leave types" className="rounded-board bg-card overflow-x-auto p-3">
@@ -28,19 +41,17 @@ export function LeaveTypeTable({ leaveTypes }: { leaveTypes: LeaveType[] }) {
             Actions
           </span>
         </div>
-        {leaveTypes.length === 0 ? (
+        {types.length === 0 ? (
           <p className="text-body text-text-secondary px-4 py-8 text-center">
             No leave types yet. Add one or reset to the template.
           </p>
         ) : (
-          leaveTypes.map((leaveType) => (
+          types.map((leaveType) => (
             <LeaveTypeRow
               key={leaveType.id}
               leaveType={leaveType}
-              active={activeById[leaveType.id] ?? leaveType.active}
-              onActiveChange={(active) =>
-                setActiveById((current) => ({ ...current, [leaveType.id]: active }))
-              }
+              onActiveChange={(active) => update(leaveType.id, (type) => ({ ...type, active }))}
+              onDetail={() => setEditingId(leaveType.id)}
             />
           ))
         )}
@@ -52,6 +63,14 @@ export function LeaveTypeTable({ leaveTypes }: { leaveTypes: LeaveType[] }) {
         <Plus className="size-3.5" aria-hidden />
         Add leave type
       </button>
+      <LeaveTypeDrawer
+        leaveType={editing}
+        onClose={() => setEditingId(null)}
+        onSave={(values) => {
+          if (editing) update(editing.id, (type) => applyForm(type, values));
+          setEditingId(null);
+        }}
+      />
     </section>
   );
 }

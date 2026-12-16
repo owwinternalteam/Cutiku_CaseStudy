@@ -13,14 +13,20 @@ function deductionLabel(leaveType: LeaveType): string {
   return `Yes · ${leaveType.deductionDays} day`;
 }
 
+/** Jenis dengan kuota per peristiwa menampilkan jumlah peristiwanya */
+function allowanceLabel(leaveType: LeaveType): string {
+  if (leaveType.events === undefined) return leaveType.allowance;
+  return `Quota per event · ${leaveType.events.length} events`;
+}
+
 type LeaveTypeRowProps = {
   leaveType: LeaveType;
-  active: boolean;
   onActiveChange: (active: boolean) => void;
+  onDetail: () => void;
 };
 
 /** Satu jenis cuti: nama, potong saldo tahunan, jatah, aktif, dan tombol detail. */
-export function LeaveTypeRow({ leaveType, active, onActiveChange }: LeaveTypeRowProps) {
+export function LeaveTypeRow({ leaveType, onActiveChange, onDetail }: LeaveTypeRowProps) {
   return (
     <div role="row" className={cn(LEAVE_TYPE_GRID, "border-border border-b py-3.5")}>
       <span role="rowheader" className="text-body text-text-primary">
@@ -36,11 +42,11 @@ export function LeaveTypeRow({ leaveType, active, onActiveChange }: LeaveTypeRow
         {deductionLabel(leaveType)}
       </span>
       <span role="cell" className="text-caption text-text-secondary">
-        {leaveType.allowance}
+        {allowanceLabel(leaveType)}
       </span>
       <span role="cell" className="flex">
         <Switch
-          checked={active}
+          checked={leaveType.active}
           onCheckedChange={onActiveChange}
           aria-label={`${leaveType.name} active`}
         />
@@ -48,6 +54,8 @@ export function LeaveTypeRow({ leaveType, active, onActiveChange }: LeaveTypeRow
       <span role="cell" className="flex justify-end">
         <button
           type="button"
+          onClick={onDetail}
+          aria-label={`${leaveType.name} detail`}
           className="text-caption text-text-primary focus-visible:ring-ring flex items-center gap-0.5 rounded-xs hover:underline focus-visible:ring-2 focus-visible:outline-none"
         >
           Detail

@@ -11,30 +11,17 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { GlobalRule, GlobalRuleKey } from "../types";
+import { ToneIconBox, type PolicyTone } from "./tone-icon-box";
 
-type RuleTone = "violet" | "rose" | "orange" | "blue";
-
-// Warna per kolom sesuai Figma: tint tile + gradient ikon dari warna yang sama.
-const TONE_STYLE: Record<RuleTone, { tile: string; icon: string }> = {
-  violet: {
-    tile: "[--tile-tint:var(--gradient-tile-violet)]",
-    icon: "bg-(image:--gradient-kind-annual)",
-  },
-  rose: {
-    tile: "[--tile-tint:var(--gradient-tile-rose)]",
-    icon: "bg-(image:--gradient-kind-sick)",
-  },
-  orange: {
-    tile: "[--tile-tint:var(--gradient-tile-orange)]",
-    icon: "bg-(image:--gradient-kind-late)",
-  },
-  blue: {
-    tile: "[--tile-tint:var(--gradient-tile-blue)]",
-    icon: "bg-(image:--gradient-kind-wfh)",
-  },
+// Tint tile per warna kolom, sesuai Figma. Ikon pakai gradient dengan warna yang sama.
+const TILE_TINT: Record<PolicyTone, string> = {
+  violet: "[--tile-tint:var(--gradient-tile-violet)]",
+  rose: "[--tile-tint:var(--gradient-tile-rose)]",
+  orange: "[--tile-tint:var(--gradient-tile-orange)]",
+  blue: "[--tile-tint:var(--gradient-tile-blue)]",
 };
 
-const RULE_STYLE: Record<GlobalRuleKey, { icon: LucideIcon; tone: RuleTone }> = {
+const RULE_STYLE: Record<GlobalRuleKey, { icon: LucideIcon; tone: PolicyTone }> = {
   "annual-allowance": { icon: CalendarPlus, tone: "violet" },
   "unused-balance": { icon: CalendarX2, tone: "rose" },
   "new-employees": { icon: UserPlus, tone: "orange" },
@@ -47,25 +34,16 @@ const RULE_STYLE: Record<GlobalRuleKey, { icon: LucideIcon; tone: RuleTone }> = 
 
 /** Satu tile aturan umum: ikon, nama aturan, dan nilainya. */
 export function RuleTile({ rule }: { rule: GlobalRule }) {
-  const { icon: Icon, tone } = RULE_STYLE[rule.key];
-  const style = TONE_STYLE[tone];
+  const { icon, tone } = RULE_STYLE[rule.key];
   return (
     <article
       className={cn(
         "border-surface-glass flex flex-col gap-4 rounded-md border p-3 [background:var(--tile-tint),var(--surface-glass)]",
-        style.tile,
+        TILE_TINT[tone],
       )}
     >
       <div className="flex items-center gap-2">
-        <span
-          aria-hidden
-          className={cn(
-            "rounded-control text-icon-inverse flex size-9 shrink-0 items-center justify-center",
-            style.icon,
-          )}
-        >
-          <Icon className="size-4" strokeWidth={2.25} />
-        </span>
+        <ToneIconBox icon={icon} tone={tone} />
         <h3 className="text-caption text-text-secondary">{rule.label}</h3>
       </div>
       <p className="text-body text-text-primary">{rule.value}</p>

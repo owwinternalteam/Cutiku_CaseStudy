@@ -3,6 +3,11 @@ export type SetupStepStatus = "done" | "current" | "upcoming";
 
 export type PolicySetupStep = { label: string; status: SetupStepStatus };
 
+export type DurationUnit = "full_day" | "half_day_morning" | "half_day_afternoon";
+
+/** Peristiwa cuti khusus dengan kuota hari sendiri (menikah, duka, dst) */
+export type LeaveEvent = { id: string; name: string; days: number };
+
 /** Satu baris di tabel jenis cuti (A-07) */
 export type LeaveType = {
   id: string;
@@ -10,9 +15,14 @@ export type LeaveType = {
   deductsAnnual: boolean;
   /** Hari yang dipotong per pengajuan, diisi kalau bukan hitungan hari kerja (izin telat 0,5) */
   deductionDays?: number;
-  /** Teks jatah/kuota, misalnya "12 days / year, granted 1 Jan" */
+  /** Teks jatah/kuota, misalnya "12 days / year, granted 1 Jan". Diabaikan kalau ada `events` */
   allowance: string;
   active: boolean;
+  /** Satuan durasi yang boleh dipilih karyawan di form */
+  units: DurationUnit[];
+  attachmentRequired: boolean;
+  /** Diisi untuk jenis yang pakai kuota per peristiwa (cuti khusus) */
+  events?: LeaveEvent[];
 };
 
 export type GlobalRuleKey =

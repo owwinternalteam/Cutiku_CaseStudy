@@ -48,6 +48,7 @@
   --surface-divider: #0000001a; /* 000000 10% */
   --surface-inverse: #040f05;
   --surface-overlay: #00000066; /* 000000 40% */
+  --surface-scrim: #00000052; /* 000000 32%, latar di belakang drawer */
 
   /* surface: biru (info) */
   --surface-info: #86caff;
@@ -343,6 +344,8 @@
   --shadow-glass: inset 0 0 34px #ffffffd9, inset 0 0 7px #ffffff80;
   --shadow-pill: inset 0 2px 4px #ffffff59;
   --shadow-bar: 0 4px 10px #00000014;
+  --shadow-drawer: -8px 0 32px #00000024;
+  --shadow-knob: 0 1px 2px #00000026;
 
   /* Spacing Figma space/1..12 = 4..48px sama dengan skala bawaan Tailwind (0.25rem), jadi tidak diubah */
 
@@ -362,6 +365,7 @@
   --color-surface-divider: var(--surface-divider);
   --color-surface-inverse: var(--surface-inverse);
   --color-surface-overlay: var(--surface-overlay);
+  --color-surface-scrim: var(--surface-scrim);
   --color-surface-info: var(--surface-info);
   --color-surface-info-soft: var(--surface-info-soft);
   --color-surface-info-subtle: var(--surface-info-subtle);
