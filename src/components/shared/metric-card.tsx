@@ -1,16 +1,17 @@
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { GLASS_TILE, TONE_TINT, ToneIconBox, type PolicyTone } from "./tone-icon-box";
+import { GLASS_TILE, TONE_TINT, ToneIconBox, type IconTone } from "./tone-icon-box";
 
 type MetricCardProps = {
   icon: LucideIcon;
-  tone: PolicyTone;
+  tone: IconTone;
   label: string;
-  value: number;
+  /** Angka besar, boleh dengan satuan: 42, "312 days" */
+  value: number | string;
   caption: string;
 };
 
-/** Kartu angka ringkasan di preview saldo: ikon, label, angka besar, keterangan. */
+/** Kartu angka ringkasan (preview saldo, rekap): ikon, label, angka besar, keterangan. */
 export function MetricCard({ icon, tone, label, value, caption }: MetricCardProps) {
   return (
     <article className={cn(GLASS_TILE, "flex flex-col gap-4", TONE_TINT[tone])}>

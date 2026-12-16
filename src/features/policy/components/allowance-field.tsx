@@ -1,6 +1,6 @@
 import { Input } from "@/components/ui/input";
 import type { AllowanceValue } from "../schema";
-import { Chip } from "./chip";
+import { ChoiceChip } from "@/components/shared/choice-chip";
 
 const OPTIONS: { kind: AllowanceValue["kind"]; label: string }[] = [
   { kind: "none", label: "No limit" },
@@ -32,7 +32,7 @@ export function AllowanceField({ value, onChange, error }: AllowanceFieldProps) 
         className="flex flex-wrap gap-2"
       >
         {OPTIONS.map((option) => (
-          <Chip
+          <ChoiceChip
             key={option.kind}
             role="radio"
             selected={value.kind === option.kind}
@@ -40,7 +40,7 @@ export function AllowanceField({ value, onChange, error }: AllowanceFieldProps) 
             onClick={() => onChange(defaultFor(option.kind))}
           >
             {option.label}
-          </Chip>
+          </ChoiceChip>
         ))}
       </div>
       {value.kind === "days_per_year" ? (

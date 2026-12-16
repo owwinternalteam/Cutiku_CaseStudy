@@ -1,12 +1,12 @@
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type PolicyTone = "violet" | "rose" | "orange" | "blue";
+export type IconTone = "violet" | "rose" | "orange" | "blue";
 
 /** Urutan warna di Figma: ikon di satu daftar berganti warna dengan urutan ini. */
-export const TONE_ORDER: PolicyTone[] = ["violet", "rose", "orange", "blue"];
+export const TONE_ORDER: IconTone[] = ["violet", "rose", "orange", "blue"];
 
-const TONE_GRADIENT: Record<PolicyTone, string> = {
+const TONE_GRADIENT: Record<IconTone, string> = {
   violet: "bg-(image:--gradient-kind-annual)",
   rose: "bg-(image:--gradient-kind-sick)",
   orange: "bg-(image:--gradient-kind-late)",
@@ -14,7 +14,7 @@ const TONE_GRADIENT: Record<PolicyTone, string> = {
 };
 
 /** Tint kartu kaca per warna (tile aturan, kartu metrik). Dipakai bersama --surface-glass */
-export const TONE_TINT: Record<PolicyTone, string> = {
+export const TONE_TINT: Record<IconTone, string> = {
   violet: "[--tile-tint:var(--gradient-tile-violet)]",
   rose: "[--tile-tint:var(--gradient-tile-rose)]",
   orange: "[--tile-tint:var(--gradient-tile-orange)]",
@@ -27,12 +27,12 @@ export const GLASS_TILE =
 
 type ToneIconBoxProps = {
   icon: LucideIcon;
-  tone: PolicyTone;
+  tone: IconTone;
   /** sm = 36px radius 16 (tile aturan), md = 40px radius 12 (baris di drawer) */
   size?: "sm" | "md";
 };
 
-/** Kotak ikon bergradien di tile aturan dan baris drawer kebijakan. */
+/** Kotak ikon bergradien di tile aturan, kartu metrik, dan baris drawer. */
 export function ToneIconBox({ icon: Icon, tone, size = "sm" }: ToneIconBoxProps) {
   return (
     <span

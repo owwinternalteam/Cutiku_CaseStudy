@@ -1,10 +1,10 @@
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-type ChipProps = Omit<ComponentProps<"button">, "type"> & { selected: boolean };
+type ChoiceChipProps = Omit<ComponentProps<"button">, "type"> & { selected: boolean };
 
-/** Pilihan berbentuk pil di drawer: gelap kalau dipilih, putih bergaris kalau tidak. */
-export function Chip({ selected, className, ...props }: ChipProps) {
+/** Pilihan berbentuk pil di form/drawer: gelap kalau dipilih, putih bergaris kalau tidak. */
+export function ChoiceChip({ selected, className, ...props }: ChoiceChipProps) {
   return (
     <button
       type="button"

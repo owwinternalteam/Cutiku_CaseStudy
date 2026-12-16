@@ -12,6 +12,8 @@ type DateFieldProps = CalendarMarks & {
   value?: Date;
   onChange: (date: Date) => void;
   placeholder?: string;
+  /** Gaya kotak tambahan, misalnya kotak putih bergaris di dialog admin */
+  className?: string;
 };
 
 /** Satu kolom tanggal (label + kotak abu) yang membuka kalender di popover. */
@@ -20,6 +22,7 @@ export function DateField({
   value,
   onChange,
   placeholder = "Select date",
+  className,
   ...marks
 }: DateFieldProps) {
   const [open, setOpen] = useState(false);
@@ -39,7 +42,10 @@ export function DateField({
         <PopoverTrigger
           aria-labelledby={labelId}
           aria-describedby={`${labelId}-value`}
-          className="bg-surface-control rounded-control focus-visible:ring-ring flex h-12 w-full items-center gap-2 px-4 text-left outline-none focus-visible:ring-2"
+          className={cn(
+            "bg-surface-control rounded-control focus-visible:ring-ring flex h-12 w-full items-center gap-2 px-4 text-left outline-none focus-visible:ring-2",
+            className,
+          )}
         >
           <span
             id={`${labelId}-value`}

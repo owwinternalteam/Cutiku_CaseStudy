@@ -52,3 +52,13 @@ export const globalSettingsSchema = z.object({
   overdueReminderWorkdays: wholeNumber(1, 30),
   teamCapacityPercent: wholeNumber(1, 100),
 });
+
+/** Isian dialog tambah tanggal libur (12b) */
+export const holidayFormSchema = z.object({
+  date: z.date({ error: "Choose a date." }),
+  name: z.string().trim().min(1, "Enter a name for this date.").max(80, "Maximum 80 characters."),
+  kind: z.enum(["public_holiday", "collective_leave"]),
+  deductsAnnual: z.boolean(),
+});
+
+export type HolidayFormValues = z.infer<typeof holidayFormSchema>;

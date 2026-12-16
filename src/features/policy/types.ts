@@ -49,7 +49,31 @@ export type GlobalSettings = {
   teamCapacityPercent: number;
 };
 
-/** Ringkasan hari libur tahun berjalan untuk dialog aktivasi (datanya milik A-09) */
+/** Jenis tanggal di halaman hari libur (A-09) */
+export type HolidayKind = "public_holiday" | "collective_leave";
+
+/** Satu tanggal libur nasional atau cuti bersama */
+export type Holiday = {
+  id: string;
+  date: Date;
+  name: string;
+  kind: HolidayKind;
+  /** Hanya cuti bersama: memotong saldo tahunan semua karyawan 1 hari */
+  deductsAnnual: boolean;
+};
+
+/** Data halaman hari libur & cuti bersama (A-09) */
+export type HolidayCalendar = {
+  /** Tahun yang dibuka pertama kali */
+  year: number;
+  /** Semua tanggal, lintas tahun. Halaman memfilter per tahun */
+  holidays: Holiday[];
+  /** Dasar hukum per tahun, misalnya "SKB 3 Menteri 2026" */
+  sources: Record<number, string>;
+  employeeCount: number;
+};
+
+/** Ringkasan hari libur tahun berjalan untuk dialog aktivasi (dihitung dari data A-09) */
 export type HolidaySummary = { year: number; dates: number; deductingDates: number };
 
 export type LeavePolicy = {

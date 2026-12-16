@@ -1,2 +1,5 @@
+export { initialQueueFilter } from "./approval-queue";
+export { ApprovalHistoryPage } from "./components/approval-history-page";
+export { ApprovalQueuePage } from "./components/approval-queue-page";
 export { TodayOverview } from "./components/today-overview";
-export { getTodayOverview } from "./queries";
+export { getApprovalHistory, getApprovalQueue, getTodayOverview } from "./queries";

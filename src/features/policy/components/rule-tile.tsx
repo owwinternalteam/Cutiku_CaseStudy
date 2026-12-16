@@ -11,9 +11,14 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { GlobalRule, GlobalRuleKey } from "../types";
-import { GLASS_TILE, TONE_TINT, ToneIconBox, type PolicyTone } from "./tone-icon-box";
+import {
+  GLASS_TILE,
+  TONE_TINT,
+  ToneIconBox,
+  type IconTone,
+} from "@/components/shared/tone-icon-box";
 
-const RULE_STYLE: Record<GlobalRuleKey, { icon: LucideIcon; tone: PolicyTone }> = {
+const RULE_STYLE: Record<GlobalRuleKey, { icon: LucideIcon; tone: IconTone }> = {
   "annual-allowance": { icon: CalendarPlus, tone: "violet" },
   "unused-balance": { icon: CalendarX2, tone: "rose" },
   "new-employees": { icon: UserPlus, tone: "orange" },
