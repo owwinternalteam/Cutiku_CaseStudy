@@ -14,6 +14,7 @@ Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dar
 Sudah ada: `alert-dialog` (Root, Trigger, Content, Title, Description, Cancel), `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
 Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item), `popover` (Root, Trigger, Content); tambah bagian lain dari shadcn kalau perlu.
 Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu), `sonner` (`Toaster`, sudah dipasang di root layout).
+Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu), `input` (kolom abu-abu Figma 01, merah saat `aria-invalid`).
 
 Aturan:
 
