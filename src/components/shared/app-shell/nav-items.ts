@@ -82,7 +82,7 @@ const EMPLOYEE_NAV: NavSection[] = [
       { label: "Request leave", icon: ClipboardList, soon: true },
       { label: "History", icon: History, href: "/riwayat" },
       { label: "Team calendar", icon: CalendarDays, soon: true },
-      { label: "Notifications", icon: Bell, soon: true },
+      { label: "Notifications", icon: Bell, href: "/notifikasi" },
     ],
   },
 ];

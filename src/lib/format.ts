@@ -79,3 +79,15 @@ export function formatSigned(value: number): string {
 export function formatSignedDays(days: number): string {
   return `${formatSigned(days).charAt(0)}${formatDays(Math.abs(days))}`;
 }
+
+/** "Today, 11:40", "Yesterday, 11:30", selain itu "1 Dec 2026, 15:20" (notifikasi) */
+export function formatRelativeDateTime(date: Date, now: Date): string {
+  const dayDiff = Math.round(
+    (new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() -
+      new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()) /
+      86_400_000,
+  );
+  if (dayDiff !== 0 && dayDiff !== 1) return formatDateTime(date);
+  const time = formatDateTime(date).split(", ")[1] ?? "";
+  return `${dayDiff === 0 ? "Today" : "Yesterday"}, ${time}`;
+}

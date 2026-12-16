@@ -89,6 +89,13 @@ Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di t
 | Jenis ketidakhadiran  | —                   | `AbsenceKind`   | `annual`, `sick`, `late`, `wfh`. Untuk label di dashboard      |
 | Ringkasan hari ini    | Ringkasan           | `TodayOverview` | Isi dashboard admin hari ini (A-01)                            |
 
+## Notifikasi
+
+| Istilah          | Label UI      | Nama di kode                        | Arti                                                                                                                  |
+| ---------------- | ------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Notifikasi       | Notifications | `AppNotification` / `notifications` | Kabar in-app untuk karyawan: pengajuan terkirim/diputuskan, pembatalan, koreksi saldo (B-03)                          |
+| Jenis notifikasi | —             | `NotificationKind`                  | Menentukan ikon: `request_submitted`, `request_approved`, `request_rejected`, `cancellation_sent`, `balance_adjusted` |
+
 ## Nilai default (dari "Pertanyaan terbuka" PRD, bisa berubah)
 
 | Aturan                      | Default                                   | Konstanta                                  |

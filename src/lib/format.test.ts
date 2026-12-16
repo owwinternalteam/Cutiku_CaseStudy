@@ -8,6 +8,7 @@ import {
   formatDays,
   formatLongDate,
   formatPercent,
+  formatRelativeDateTime,
   formatShortDate,
   formatSigned,
   formatSignedDays,
@@ -70,5 +71,12 @@ describe("format", () => {
   it("menulis angka bertanda", () => {
     expect(formatSigned(12)).toBe("+12");
     expect(formatSigned(-1)).toBe("−1");
+  });
+
+  it("menulis waktu relatif untuk notifikasi", () => {
+    const now = new Date(2026, 11, 3, 15, 0);
+    expect(formatRelativeDateTime(new Date(2026, 11, 3, 11, 40), now)).toBe("Today, 11:40");
+    expect(formatRelativeDateTime(new Date(2026, 11, 2, 11, 30), now)).toBe("Yesterday, 11:30");
+    expect(formatRelativeDateTime(new Date(2026, 11, 1, 15, 20), now)).toBe("1 Dec 2026, 15:20");
   });
 });

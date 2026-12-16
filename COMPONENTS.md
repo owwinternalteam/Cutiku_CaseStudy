@@ -9,7 +9,7 @@ Ditambah lewat `pnpm dlx shadcn@latest add <nama>`. Styling sudah ikut token Fig
 Rencana awal: `button input label textarea select checkbox radio-group form dialog alert-dialog sheet popover calendar
 card badge table tabs tooltip sonner skeleton avatar dropdown-menu separator`.
 
-Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu), `sheet` (drawer kanan: Sheet, Trigger, Content, Title, Description).
+Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu), `sheet` (drawer kanan: Sheet, Trigger, Content, Title, Description), `popover`.
 
 Aturan:
 
@@ -31,7 +31,7 @@ Aturan:
 | `CalendarMonth`      | Kalender bulanan dengan event per hari (tim & perusahaan)                                                                                          | `events`, `filters`                                                                                      | belum   |
 | `PageHeader`         | Judul halaman + deskripsi (teks atau baris badge) + aksi, tautan kembali opsional                                                                  | `title`, `description?: ReactNode`, `actions?`, `back?: { label, href }`                                 | ada     |
 | `FilterBar`          | Chip filter (status/jenis/periode/tim) dengan dropdown pilihan tunggal + "Reset filter" saat ada filter aktif (client)                             | `filters: { key, label, options: { value, label, count? }[] }[]`, `value`, `onChange`                    | ada     |
-| `AppShell`           | Layout + navigasi per role + badge antrian                                                                                                         | `role`, `user`, `breadcrumbs`, `badges?`                                                                 | ada     |
+| `AppShell`           | Layout + navigasi per role + badge antrian                                                                                                         | `role`, `user`, `breadcrumbs`, `badges?`, `notifications?` (lonceng dari `features/notification`)        | ada     |
 | `Panel`              | Papan putih berjudul (ikon + judul + aksi) untuk satu bagian halaman                                                                               | `title`, `icon`, `actions?`                                                                              | ada     |
 | `RingCard`           | Kartu ungu besar dengan cincin progres: "Out of office" (A-01), "Annual leave remaining" (K-01)                                                    | `title`, `description`, `icon`, `ratio`, `ringValue`, `ringCaption`, `footer`                            | ada     |
 | `KpiCard`            | Kartu ringkasan kecil bergradien: judul, ilustrasi, angka, tombol panah (A-01, K-01)                                                               | `title`, `description`, `icon`, `value`, `href`, `tone: 'danger' \| 'success' \| 'info'`, `illustration` | ada     |
