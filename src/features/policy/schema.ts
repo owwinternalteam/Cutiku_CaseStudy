@@ -34,3 +34,21 @@ export const leaveTypeFormSchema = z
 
 export type LeaveTypeFormValues = z.infer<typeof leaveTypeFormSchema>;
 export type AllowanceValue = LeaveTypeFormValues["allowance"];
+
+const wholeNumber = (min: number, max: number) =>
+  z
+    .number({ error: "Enter a number." })
+    .int("Use a whole number.")
+    .min(min, `Minimum ${min}.`)
+    .max(max, `Maximum ${max}.`);
+
+/** Isian drawer aturan umum (11g) */
+export const globalSettingsSchema = z.object({
+  annualAllowanceDays: wholeNumber(1, 365),
+  waitingPeriodMonths: wholeNumber(0, 12),
+  prorateNewEmployees: z.boolean(),
+  allowWfhDuringWaiting: z.boolean(),
+  pastDatesSickDays: wholeNumber(0, 30),
+  overdueReminderWorkdays: wholeNumber(1, 30),
+  teamCapacityPercent: wholeNumber(1, 100),
+});

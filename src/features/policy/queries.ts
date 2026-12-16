@@ -98,23 +98,14 @@ export async function getLeavePolicy(): Promise<LeavePolicy> {
         active: true,
       },
     ],
-    globalRules: [
-      { key: "annual-allowance", label: "Annual allowance", value: "12 days on 1 January" },
-      {
-        key: "unused-balance",
-        label: "Unused balance",
-        value: "Expires 31 Dec · no carry-forward",
-      },
-      { key: "new-employees", label: "New employees", value: "Prorated 1 day per full month" },
-      { key: "waiting-period", label: "Waiting period", value: "3 months · WFH still allowed" },
-      { key: "past-dates", label: "Past dates", value: "Sick leave only · max 3 days back" },
-      { key: "overdue-reminder", label: "Overdue reminder", value: "After 2 workdays" },
-      {
-        key: "team-capacity",
-        label: "Team capacity warning",
-        value: "When ≥ 30% of a team is off",
-      },
-      { key: "half-day-units", label: "Half-day units", value: "½ day morning · ½ day afternoon" },
-    ],
+    globalSettings: {
+      annualAllowanceDays: 12,
+      waitingPeriodMonths: 3,
+      prorateNewEmployees: true,
+      allowWfhDuringWaiting: true,
+      pastDatesSickDays: 3,
+      overdueReminderWorkdays: 2,
+      teamCapacityPercent: 30,
+    },
   };
 }

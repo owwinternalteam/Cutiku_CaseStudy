@@ -38,8 +38,19 @@ export type GlobalRuleKey =
 /** Aturan yang berlaku untuk semua jenis cuti */
 export type GlobalRule = { key: GlobalRuleKey; label: string; value: string };
 
+/** Angka dan saklar aturan umum yang bisa diubah admin (drawer 11g) */
+export type GlobalSettings = {
+  annualAllowanceDays: number;
+  waitingPeriodMonths: number;
+  prorateNewEmployees: boolean;
+  allowWfhDuringWaiting: boolean;
+  pastDatesSickDays: number;
+  overdueReminderWorkdays: number;
+  teamCapacityPercent: number;
+};
+
 export type LeavePolicy = {
   setupSteps: PolicySetupStep[];
   leaveTypes: LeaveType[];
-  globalRules: GlobalRule[];
+  globalSettings: GlobalSettings;
 };

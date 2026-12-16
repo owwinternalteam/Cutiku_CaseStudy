@@ -23,7 +23,7 @@ export function LeavePolicyPage({ data }: { data: LeavePolicy }) {
       />
       <TemplateBanner />
       <LeaveTypeTable leaveTypes={data.leaveTypes} />
-      <GlobalRules rules={data.globalRules} />
+      <GlobalRules settings={data.globalSettings} />
     </>
   );
 }

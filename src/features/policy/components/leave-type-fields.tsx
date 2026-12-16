@@ -48,7 +48,7 @@ export function LeaveTypeFields({ form, isNew }: LeaveTypeFieldsProps) {
   const attachmentTone = TONE_ORDER[(1 + eventCount) % TONE_ORDER.length] ?? "rose";
 
   return (
-    <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-6">
+    <>
       <div className="flex flex-col gap-2">
         <label htmlFor="leave-type-name" className="text-caption text-text-primary">
           Name
@@ -127,6 +127,6 @@ export function LeaveTypeFields({ form, isNew }: LeaveTypeFieldsProps) {
           {QUOTA_NOTE}
         </p>
       ) : null}
-    </div>
+    </>
   );
 }
