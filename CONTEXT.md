@@ -90,20 +90,20 @@ Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di t
 
 ## Admin
 
-| Istilah                | Label UI              | Nama di kode      | Arti                                                                           |
-| ---------------------- | --------------------- | ----------------- | ------------------------------------------------------------------------------ |
-| Antrian persetujuan    | Antrian persetujuan   | `approvalQueue`   | Pengajuan Menunggu, urut tanggal mulai terdekat                                |
-| Keputusan              | Setujui / Tolak       | `Decision`        | Setujui catatan opsional, tolak alasan wajib                                   |
-| Menunggu terlalu lama  | —                     | `isOverdue`       | Menunggu lebih dari N hari kerja (default 2)                                   |
-| Kebijakan              | Kebijakan             | `Policy`          | Aturan per jenis cuti. Ada preview sebelum aktif                               |
-| Log aktivitas          | Log aktivitas         | `activity_logs`   | Koreksi saldo, keputusan, perubahan jatah WFH + pelaku + waktu                 |
-| Rekap                  | Rekap cuti            | `Report`          | Per karyawan, jenis, periode. Ekspor CSV                                       |
-| Tidak di kantor        | Tidak di kantor       | `Absentee`        | Karyawan yang cuti, izin telat, atau WFH hari ini (A-01)                       |
-| Jenis ketidakhadiran   | —                     | `AbsenceKind`     | `annual`, `sick`, `late`, `wfh`. Untuk label di dashboard                      |
-| Ringkasan hari ini     | Ringkasan             | `TodayOverview`   | Isi dashboard admin hari ini (A-01)                                            |
-| Aturan umum            | Global rules          | `GlobalRule`      | Aturan yang berlaku untuk semua jenis cuti (A-07)                              |
-| Pengaturan aturan umum | Global rules (drawer) | `GlobalSettings`  | Angka dan saklar aturan umum yang diubah admin: jatah, masa tunggu, dst (A-07) |
-| Langkah setup awal     | Initial setup         | `PolicySetupStep` | Stepper setup kebijakan: template sampai preview (A-07)                        |
+| Istilah                | Label UI              | Nama di kode                                   | Arti                                                                                                                             |
+| ---------------------- | --------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Antrian persetujuan    | Antrian persetujuan   | `approvalQueue`                                | Pengajuan Menunggu, urut tanggal mulai terdekat                                                                                  |
+| Keputusan              | Setujui / Tolak       | `Decision`                                     | Setujui catatan opsional, tolak alasan wajib                                                                                     |
+| Menunggu terlalu lama  | —                     | `isOverdue`                                    | Menunggu lebih dari N hari kerja (default 2)                                                                                     |
+| Kebijakan              | Kebijakan             | `Policy`                                       | Aturan per jenis cuti. Ada preview sebelum aktif                                                                                 |
+| Log aktivitas          | Log aktivitas         | `activity_logs`                                | Koreksi saldo, keputusan, perubahan jatah WFH + pelaku + waktu                                                                   |
+| Rekap                  | Leave report          | `ReportData` / `LeaveRecord` (`getReportData`) | Per karyawan atau per jenis, dalam periode, jenis, dan tim yang dipilih. Ekspor CSV (A-14). Telat/pulang cepat ikut kolom Annual |
+| Tidak di kantor        | Tidak di kantor       | `Absentee`                                     | Karyawan yang cuti, izin telat, atau WFH hari ini (A-01)                                                                         |
+| Jenis ketidakhadiran   | —                     | `AbsenceKind`                                  | `annual`, `sick`, `late`, `wfh`. Untuk label di dashboard                                                                        |
+| Ringkasan hari ini     | Ringkasan             | `TodayOverview`                                | Isi dashboard admin hari ini (A-01)                                                                                              |
+| Aturan umum            | Global rules          | `GlobalRule`                                   | Aturan yang berlaku untuk semua jenis cuti (A-07)                                                                                |
+| Pengaturan aturan umum | Global rules (drawer) | `GlobalSettings`                               | Angka dan saklar aturan umum yang diubah admin: jatah, masa tunggu, dst (A-07)                                                   |
+| Langkah setup awal     | Initial setup         | `PolicySetupStep`                              | Stepper setup kebijakan: template sampai preview (A-07)                                                                          |
 
 ## Notifikasi
 

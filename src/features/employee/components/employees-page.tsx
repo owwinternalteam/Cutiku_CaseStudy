@@ -4,7 +4,15 @@ import { useState } from "react";
 import { DataTable } from "@/components/shared/data-table";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
-import { employeeStatus, filterEmployees, leaveLeftNote, type EmployeeFilter } from "../employees";
+import { downloadCsv, toCsv } from "@/lib/csv";
+import { toast } from "@/lib/toast";
+import {
+  employeesCsv,
+  employeeStatus,
+  filterEmployees,
+  leaveLeftNote,
+  type EmployeeFilter,
+} from "../employees";
 import type { Employee, EmployeeDirectory, EmployeeStatus } from "../types";
 import { AddEmployeeDialog } from "./add-employee-dialog";
 import { EmployeeDrawer } from "./employee-drawer";
@@ -40,7 +48,21 @@ export function EmployeesPage({ data, today }: EmployeesPageProps) {
       <PageHeader
         title="Employees"
         description={`${employees.length - inactive} active · ${inactive} inactive. A login account is created as soon as you add an employee.`}
-        actions={<Button onClick={() => setAddOpen(true)}>+ Add employee</Button>}
+        actions={
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                const [headers, rows] = employeesCsv(visible, statusOf);
+                downloadCsv("employees.csv", toCsv(headers, rows));
+                toast.success("CSV file is downloading.");
+              }}
+            >
+              Export CSV
+            </Button>
+            <Button onClick={() => setAddOpen(true)}>+ Add employee</Button>
+          </div>
+        }
       />
       <EmployeeFilters
         value={filter}

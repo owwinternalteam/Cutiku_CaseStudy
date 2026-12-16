@@ -3,13 +3,13 @@
 import { CircleMinus, Hourglass, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { MetricCard } from "@/components/shared/metric-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import type { BalancePreview } from "../types";
 import { ActivatePolicyDialog } from "./activate-policy-dialog";
 import { AttentionBanner } from "./attention-banner";
 import { BalancePreviewTable } from "./balance-preview-table";
-import { MetricCard } from "./metric-card";
 import { SetupStepper } from "./setup-stepper";
 
 /** Halaman preview saldo sebelum aktivasi (frame Figma 11c, langkah 6 setup awal). */

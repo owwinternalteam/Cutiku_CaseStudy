@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   employeeStatus,
+  employeesCsv,
   filterEmployees,
   findByEmail,
   joinSummary,
@@ -58,5 +59,20 @@ describe("data karyawan", () => {
       "Putri Ayu",
     ]);
     expect(names({ query: "", team: "all", status: "waiting" })).toEqual(["Fajar Nugraha"]);
+  });
+
+  it("menyiapkan baris CSV, karyawan nonaktif tanpa saldo", () => {
+    const [headers, rows] = employeesCsv([byId("ra"), byId("bs")], statusOf);
+    expect(headers[0]).toBe("Name");
+    expect(rows[0]).toEqual([
+      "Rina Anggraini",
+      "rina@company.com",
+      "Marketing",
+      "1 Feb 2022",
+      6,
+      "4 / month",
+      "Active",
+    ]);
+    expect(rows[1]?.slice(4)).toEqual(["", "", "Inactive"]);
   });
 });

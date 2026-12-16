@@ -93,3 +93,25 @@ export function filterEmployees(
       (filter.status === "all" || statusOf(e) === filter.status),
   );
 }
+
+/** Isi CSV daftar karyawan (tombol "Export CSV" di Figma 13) */
+export function employeesCsv(
+  employees: Employee[],
+  statusOf: (employee: Employee) => EmployeeStatus,
+): [string[], (string | number)[][]] {
+  return [
+    ["Name", "Email", "Team", "Join date", "Leave left", "WFH allowance", "Status"],
+    employees.map((e) => {
+      const inactive = statusOf(e) === "inactive";
+      return [
+        e.name,
+        e.email,
+        e.team,
+        formatShortDate(e.joinDate),
+        inactive ? "" : e.balance.available,
+        inactive ? "" : wfhLabel(e.wfh),
+        STATUS_LABEL[statusOf(e)],
+      ];
+    }),
+  ];
+}
