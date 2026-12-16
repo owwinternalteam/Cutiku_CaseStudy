@@ -12,6 +12,7 @@ const pillVariants = cva(
         late: "bg-(image:--gradient-kind-late)",
         wfh: "bg-(image:--gradient-kind-wfh)",
         overdue: "bg-(image:--gradient-overdue)",
+        active: "bg-(image:--gradient-status-active)",
       },
     },
   },

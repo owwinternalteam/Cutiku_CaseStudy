@@ -90,6 +90,11 @@
   --gradient-kind-late: linear-gradient(135deg, #ffbf8a, #fd9355);
   --gradient-kind-wfh: linear-gradient(135deg, #a6c1ff, #437afb);
   --gradient-overdue: linear-gradient(135deg, #ff9298, #f8616a);
+  --gradient-status-active: linear-gradient(
+    135deg,
+    #4ad980,
+    #29bd63
+  ); /* tag "Active" di preview saldo */
 
   /* Kartu ringkasan */
   --gradient-out-of-office: radial-gradient(

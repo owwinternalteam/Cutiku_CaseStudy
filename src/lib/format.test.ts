@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   formatCount,
   formatDateTime,
+  formatDays,
   formatLongDate,
   formatPercent,
   formatShortDate,
+  formatSigned,
 } from "./format";
 
 describe("format", () => {
@@ -16,6 +18,14 @@ describe("format", () => {
 
   it("menulis tanggal dan jam tanpa koma setelah nama hari", () => {
     expect(formatDateTime(new Date(2026, 11, 3, 14, 5))).toBe("Thu 3 Dec 2026, 14:05");
+  });
+
+  it("menulis jumlah hari dengan bentuk tunggal dan tanda minus", () => {
+    expect(formatDays(1)).toBe("1 day");
+    expect(formatDays(3.5)).toBe("3.5 days");
+    expect(formatDays(-1)).toBe("−1 day");
+    expect(formatSigned(-1)).toBe("−1");
+    expect(formatSigned(0.5)).toBe("0.5");
   });
 
   it("menulis tanggal pendek tanpa titik", () => {

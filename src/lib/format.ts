@@ -38,6 +38,17 @@ export function formatDateTime(date: Date): string {
     .replace(",", "");
 }
 
+/** 1 → "1 day", 3.5 → "3.5 days", -1 → "−1 day" (pakai tanda minus, bukan strip) */
+export function formatDays(value: number): string {
+  const unit = Math.abs(value) === 1 ? "day" : "days";
+  return `${formatSigned(value)} ${unit}`;
+}
+
+/** -1 → "−1", 0.5 → "0.5" (tanda minus tipografis sesuai Figma) */
+export function formatSigned(value: number): string {
+  return value < 0 ? `−${Math.abs(value)}` : String(value);
+}
+
 /** 6 of 42 → "14%" */
 export function formatPercent(part: number, total: number): string {
   if (total <= 0) return "0%";

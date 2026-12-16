@@ -1,12 +1,6 @@
 import { AppShell } from "@/components/shared/app-shell";
 import { getLeavePolicy, LeavePolicyPage } from "@/features/policy";
-
-// Sementara: user contoh sampai login (B-01) jalan, sama seperti dashboard admin.
-const SAMPLE_ADMIN = {
-  name: "Anggraini Putri",
-  subtitle: "HR team",
-  avatarSrc: "/sample/avatars/anggraini-putri.png",
-};
+import { SAMPLE_ADMIN } from "./sample-admin";
 
 export default async function LeavePolicyRoute() {
   const data = await getLeavePolicy();

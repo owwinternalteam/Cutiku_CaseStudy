@@ -10,7 +10,7 @@ Rencana awal: `button input label textarea select checkbox radio-group form dial
 card badge table tabs tooltip sonner skeleton avatar dropdown-menu separator`.
 
 Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
-`button` (varian `primary`, `outline`, `soft`; ukuran `md`, `sm`), `switch` (toggle 36x20 dari Figma), `sheet` (drawer kanan 520px: Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose), `input` (field teks 44px), dan `alert-dialog` (dialog konfirmasi 460px: AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction).
+`button` (varian `primary`, `outline`, `soft`, `danger`; ukuran `md`, `sm`), `switch` (toggle 36x20 dari Figma), `sheet` (drawer kanan 520px: Sheet, SheetContent, SheetTitle, SheetDescription, SheetClose), `input` (field teks 44px), dan `alert-dialog` (dialog konfirmasi 460px: AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction).
 
 Aturan:
 
@@ -34,9 +34,9 @@ Aturan:
 | `FilterBar`          | Filter jenis/status/tim/periode                                              | `filters`, `onChange`                                                         | belum  |
 | `AppShell`           | Layout + navigasi per role + badge antrian                                   | `role`, `user`, `breadcrumbs`, `badges?`                                      | ada    |
 | `Panel`              | Papan putih berjudul (ikon + judul + aksi) untuk satu bagian halaman         | `title`, `icon`, `actions?`                                                   | ada    |
-| `Pill`               | Label kecil bergradien: jenis pengajuan atau peringatan menunggu             | `tone: 'annual' \| 'sick' \| 'late' \| 'wfh' \| 'overdue'`                    | ada    |
+| `Pill`               | Label kecil bergradien: jenis pengajuan, peringatan menunggu, status aktif   | `tone: 'annual' \| 'sick' \| 'late' \| 'wfh' \| 'overdue' \| 'active'`        | ada    |
 | `PersonRow`          | Baris karyawan: avatar, nama, keterangan, label di kanan                     | `name`, `subtitle`, `avatarSrc?`, `meta?`, `trailing?`                        | ada    |
-| `PersonAvatar`       | Foto karyawan, inisial kalau tanpa foto                                      | `name`, `src?`, `size?`                                                       | ada    |
+| `PersonAvatar`       | Foto karyawan, inisial kalau tanpa foto. `getInitials(name)` ikut diekspor   | `name`, `src?`, `size?`                                                       | ada    |
 | `IconTile`           | Kotak ikon dekoratif di samping judul                                        | `icon`, `size?: 'sm' \| 'md'`                                                 | ada    |
 | `SquareButton`       | Tombol ikon persegi (menu titik tiga, panah gelap)                           | `icon`, `label`, `tone?: 'soft' \| 'dark'`                                    | ada    |
 | `SegmentedTabs`      | Tab filter, tab aktif gelap (client)                                         | `tabs`, `value`, `onChange`, `label`                                          | ada    |

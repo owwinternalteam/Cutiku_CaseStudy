@@ -13,6 +13,18 @@ const TONE_GRADIENT: Record<PolicyTone, string> = {
   blue: "bg-(image:--gradient-kind-wfh)",
 };
 
+/** Tint kartu kaca per warna (tile aturan, kartu metrik). Dipakai bersama --surface-glass */
+export const TONE_TINT: Record<PolicyTone, string> = {
+  violet: "[--tile-tint:var(--gradient-tile-violet)]",
+  rose: "[--tile-tint:var(--gradient-tile-rose)]",
+  orange: "[--tile-tint:var(--gradient-tile-orange)]",
+  blue: "[--tile-tint:var(--gradient-tile-blue)]",
+};
+
+/** Kartu kaca bertint: pasangkan dengan salah satu TONE_TINT */
+export const GLASS_TILE =
+  "border-surface-glass rounded-md border p-3 [background:var(--tile-tint),var(--surface-glass)]";
+
 type ToneIconBoxProps = {
   icon: LucideIcon;
   tone: PolicyTone;

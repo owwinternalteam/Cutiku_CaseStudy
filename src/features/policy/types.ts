@@ -55,9 +55,46 @@ export type HolidaySummary = { year: number; dates: number; deductingDates: numb
 export type LeavePolicy = {
   setupSteps: PolicySetupStep[];
   leaveTypes: LeaveType[];
+  /** Jenis cuti dari template aturan umum Indonesia, dipakai tombol "Reset to template" */
+  templateLeaveTypes: LeaveType[];
   globalSettings: GlobalSettings;
   /** null = kebijakan belum pernah diaktifkan (masih setup awal) */
   activatedAt: Date | null;
   employeeCount: number;
+  holidaySummary: HolidaySummary;
+};
+
+export type PreviewStatus = "active" | "prorated" | "waiting";
+
+/** Satu baris contoh saldo di preview (frame Figma 11c) */
+export type BalancePreviewRow = {
+  id: string;
+  name: string;
+  team: string;
+  joinDate: Date;
+  status: PreviewStatus;
+  /** Keterangan di bawah status, misalnya "Eligible 5 Jan 2027" */
+  statusNote?: string;
+  allowanceDays: number;
+  /** Negatif kalau cuti bersama memotong saldo */
+  collectiveDays: number;
+  usedDays: number;
+  /** Hari ditahan, sudah dikurangkan dari tersedia */
+  pendingDays: number;
+  availableDays: number;
+};
+
+/** Isi halaman preview saldo sebelum kebijakan diaktifkan */
+export type BalancePreview = {
+  setupSteps: PolicySetupStep[];
+  employeeCount: number;
+  proratedCount: number;
+  waitingCount: number;
+  waitingPeriodMonths: number;
+  negativeCount: number;
+  /** Kasus yang perlu dicek admin. null kalau tidak ada */
+  attention: { employeeName: string; message: string } | null;
+  rows: BalancePreviewRow[];
+  activeTypeCount: number;
   holidaySummary: HolidaySummary;
 };
