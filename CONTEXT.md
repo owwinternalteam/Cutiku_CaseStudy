@@ -73,16 +73,17 @@ Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di t
 
 ## Kalender
 
-| Istilah             | Label UI                   | Nama di kode                      | Arti                                                                                                      |
-| ------------------- | -------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Hari kerja          | Hari kerja                 | `workingDay`                      | Bukan Sabtu/Minggu, libur nasional, atau cuti bersama                                                     |
-| Libur nasional      | Libur nasional             | `public_holiday`                  | Diatur admin per tahun                                                                                    |
-| Cuti bersama        | Cuti bersama               | `collective_leave`                | Bisa memotong saldo tahunan bila admin centang                                                            |
-| Kalender tim        | Kalender tim               | `TeamCalendar`                    | Untuk karyawan. Tanpa alasan atau jenis sakit                                                             |
-| Kalender perusahaan | Kalender perusahaan        | `CompanyCalendar`                 | Untuk admin. Semua karyawan                                                                               |
-| Tim hari ini        | <Tim> team today           | `TeamToday` / `TeamAbsenceKind`   | Rekan setim yang cuti/telat/WFH hari ini. Sakit tampil sebagai "Leave"                                    |
-| Ketidakhadiran tim  | Leave / WFH / Late / Early | `TeamAbsence` / `TeamAbsenceType` | Satu jadwal cuti/WFH/telat/pulang cepat anggota tim di kalender tim. Akhir pekan dan libur tidak digambar |
-| Tampilan kalender   | Grid / List                | `CalendarView`                    | Grid = kalender bulanan; List = baris per anggota dengan batang L/W/P (P = izin telat atau pulang cepat)  |
+| Istilah             | Label UI                    | Nama di kode                                  | Arti                                                                                                         |
+| ------------------- | --------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Hari kerja          | Hari kerja                  | `workingDay`                                  | Bukan Sabtu/Minggu, libur nasional, atau cuti bersama                                                        |
+| Libur nasional      | Libur nasional              | `public_holiday`                              | Diatur admin per tahun                                                                                       |
+| Cuti bersama        | Cuti bersama                | `collective_leave`                            | Bisa memotong saldo tahunan bila admin centang                                                               |
+| Tanggal libur       | Holidays & collective leave | `Holiday` / `HolidayKind` / `HolidayCalendar` | Satu tanggal libur nasional atau cuti bersama, diatur di `/admin/hari-libur` (A-09). Satu tanggal satu entri |
+| Kalender tim        | Kalender tim                | `TeamCalendar`                                | Untuk karyawan. Tanpa alasan atau jenis sakit                                                                |
+| Kalender perusahaan | Kalender perusahaan         | `CompanyCalendar`                             | Untuk admin. Semua karyawan                                                                                  |
+| Tim hari ini        | <Tim> team today            | `TeamToday` / `TeamAbsenceKind`               | Rekan setim yang cuti/telat/WFH hari ini. Sakit tampil sebagai "Leave"                                       |
+| Ketidakhadiran tim  | Leave / WFH / Late / Early  | `TeamAbsence` / `TeamAbsenceType`             | Satu jadwal cuti/WFH/telat/pulang cepat anggota tim di kalender tim. Akhir pekan dan libur tidak digambar    |
+| Tampilan kalender   | Grid / List                 | `CalendarView`                                | Grid = kalender bulanan; List = baris per anggota dengan batang L/W/P (P = izin telat atau pulang cepat)     |
 
 ## Admin
 

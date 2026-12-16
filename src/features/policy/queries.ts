@@ -1,4 +1,12 @@
-import type { BalancePreview, LeavePolicy, LeaveType, PolicySetupStep } from "./types";
+import { summarizeHolidays } from "./holidays";
+import { SAMPLE_HOLIDAYS } from "./sample-holidays";
+import type {
+  BalancePreview,
+  HolidayCalendar,
+  LeavePolicy,
+  LeaveType,
+  PolicySetupStep,
+} from "./types";
 
 const SETUP_STEP_LABELS = [
   "Template",
@@ -17,7 +25,8 @@ function setupSteps(current: number): PolicySetupStep[] {
   });
 }
 
-const HOLIDAY_SUMMARY = { year: 2026, dates: 25, deductingDates: 1 };
+const EMPLOYEE_COUNT = 42;
+const HOLIDAY_SUMMARY = summarizeHolidays(SAMPLE_HOLIDAYS, 2026);
 
 /** Template jenis cuti berdasarkan aturan umum di Indonesia (DATA CONTOH dari Figma) */
 const TEMPLATE_LEAVE_TYPES: LeaveType[] = [
@@ -115,7 +124,7 @@ export async function getLeavePolicy(): Promise<LeavePolicy> {
     leaveTypes: TEMPLATE_LEAVE_TYPES,
     templateLeaveTypes: TEMPLATE_LEAVE_TYPES,
     activatedAt: null,
-    employeeCount: 42,
+    employeeCount: EMPLOYEE_COUNT,
     holidaySummary: HOLIDAY_SUMMARY,
     globalSettings: {
       annualAllowanceDays: 12,
@@ -137,7 +146,7 @@ export async function getBalancePreview(): Promise<BalancePreview> {
   const active = { status: "active" as const, allowanceDays: 12, collectiveDays: -1 };
   return {
     setupSteps: setupSteps(5),
-    employeeCount: 42,
+    employeeCount: EMPLOYEE_COUNT,
     proratedCount: 2,
     waitingCount: 1,
     waitingPeriodMonths: 3,
@@ -217,5 +226,18 @@ export async function getBalancePreview(): Promise<BalancePreview> {
     ],
     activeTypeCount: TEMPLATE_LEAVE_TYPES.filter((type) => type.active).length,
     holidaySummary: HOLIDAY_SUMMARY,
+  };
+}
+
+/**
+ * Data halaman hari libur & cuti bersama (A-09).
+ * Sementara pakai DATA CONTOH dari Figma 12. Nanti diganti query Supabase, bentuk datanya tetap.
+ */
+export async function getHolidayCalendar(): Promise<HolidayCalendar> {
+  return {
+    year: 2026,
+    holidays: SAMPLE_HOLIDAYS,
+    sources: { 2026: "SKB 3 Menteri 2026" },
+    employeeCount: EMPLOYEE_COUNT,
   };
 }

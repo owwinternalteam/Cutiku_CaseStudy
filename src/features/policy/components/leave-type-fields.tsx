@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import type { LeaveTypeFormValues } from "../schema";
 import { AllowanceField } from "./allowance-field";
 import { EventQuotaList } from "./event-quota-list";
+import { FieldError } from "./field-error";
 import { ToggleRow } from "./toggle-row";
 import { TONE_ORDER } from "./tone-icon-box";
 import { UnitChips } from "./unit-chips";
@@ -23,14 +24,6 @@ function attachmentDescription(required: boolean, isNew: boolean): string {
   return required
     ? "On: employees must attach proof. JPG, PNG or PDF, max 5 MB."
     : "Off: employees may attach proof, but it is optional. JPG, PNG or PDF, max 5 MB.";
-}
-
-function FieldError({ message }: { message: string | undefined }) {
-  return message ? (
-    <p role="alert" className="text-caption text-surface-danger">
-      {message}
-    </p>
-  ) : null;
 }
 
 type LeaveTypeFieldsProps = {
