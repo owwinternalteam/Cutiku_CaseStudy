@@ -12,6 +12,7 @@ import {
   formatShortDate,
   formatSigned,
   formatSignedDays,
+  formatMonthYear,
 } from "./format";
 
 describe("format", () => {
@@ -78,5 +79,9 @@ describe("format", () => {
     expect(formatRelativeDateTime(new Date(2026, 11, 3, 11, 40), now)).toBe("Today, 11:40");
     expect(formatRelativeDateTime(new Date(2026, 11, 2, 11, 30), now)).toBe("Yesterday, 11:30");
     expect(formatRelativeDateTime(new Date(2026, 11, 1, 15, 20), now)).toBe("1 Dec 2026, 15:20");
+  });
+
+  it("menulis bulan dan tahun untuk judul kalender", () => {
+    expect(formatMonthYear(date)).toBe("December 2026");
   });
 });

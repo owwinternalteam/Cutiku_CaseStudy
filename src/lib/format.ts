@@ -91,3 +91,8 @@ export function formatRelativeDateTime(date: Date, now: Date): string {
   const time = formatDateTime(date).split(", ")[1] ?? "";
   return `${dayDiff === 0 ? "Today" : "Yesterday"}, ${time}`;
 }
+
+/** "December 2026" (judul kalender) */
+export function formatMonthYear(date: Date): string {
+  return new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric" }).format(date);
+}
