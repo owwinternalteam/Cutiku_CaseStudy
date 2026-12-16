@@ -13,6 +13,7 @@ Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dar
 `button` (varian `primary`, `outline`, `soft`; ukuran `md`, `sm`) dan `switch` (toggle 36x20 dari Figma).
 Sudah ada: `alert-dialog` (Root, Trigger, Content, Title, Description, Cancel), `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu).
 Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item), `popover` (Root, Trigger, Content); tambah bagian lain dari shadcn kalau perlu.
+Sudah ada: `dropdown-menu` (Root, Trigger, Content, Item; tambah bagian lain dari shadcn kalau perlu), `sonner` (`Toaster`, sudah dipasang di root layout).
 
 Aturan:
 
@@ -50,6 +51,6 @@ Aturan:
 | `PanelLink`          | Tombol kecil "History ›" / "Calendar ›" di kanan judul panel                                                                                                                              | `label`, `href`                                                                                                                                                                             | ada     |
 | `InfoNotice`         | Kotak keterangan krem (Figma "Alert / Info"): status pembatalan, batasan aksi                                                                                                             | `title?`, `children`                                                                                                                                                                        | ada     |
 
-Toast pakai `sonner` lewat helper `toast` dari `@/lib/toast` biar copy konsisten.
+Toast pakai `sonner` lewat helper `toast` dari `@/lib/toast` biar copy konsisten: `toast.success(message)`, `toast.error(message?)` (tanpa pesan = "Something went wrong. Please try again."). Jangan import `sonner` langsung di fitur.
 
 Ubah kolom **Status** jadi `ada` begitu komponennya di-merge.
