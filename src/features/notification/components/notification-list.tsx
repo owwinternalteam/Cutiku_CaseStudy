@@ -8,25 +8,21 @@ import { NotificationItem } from "./notification-item";
 
 type Filter = "all" | "unread";
 
-/** Daftar notifikasi dengan tab All / Unread (Figma 02, 02b). */
-export function NotificationList({
-  notifications,
-  now,
-}: {
+type NotificationListProps = {
   notifications: AppNotification[];
   now: Date;
-}) {
+  /** Teks state kosong; karyawan dan admin menerima jenis notifikasi berbeda */
+  emptyDescription: string;
+};
+
+/** Daftar notifikasi dengan tab All / Unread (Figma 02, 02b, 08n). */
+export function NotificationList({ notifications, now, emptyDescription }: NotificationListProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const unread = notifications.filter((n) => !n.read);
   const visible = filter === "all" ? notifications : unread;
 
   if (notifications.length === 0) {
-    return (
-      <EmptyState
-        title="No notifications yet"
-        description="Updates on your requests will appear here."
-      />
-    );
+    return <EmptyState title="No notifications yet" description={emptyDescription} />;
   }
 
   return (
