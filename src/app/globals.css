@@ -320,6 +320,7 @@
   --shadow-glass: inset 0 0 34px #ffffffd9, inset 0 0 7px #ffffff80;
   --shadow-pill: inset 0 2px 4px #ffffff59;
   --shadow-bar: 0 4px 10px #00000014;
+  --shadow-drawer: -12px 0 36px #00000029; /* drawer kanan (Figma 03d) */
 
   /* Spacing Figma space/1..12 = 4..48px sama dengan skala bawaan Tailwind (0.25rem), jadi tidak diubah */
 

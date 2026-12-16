@@ -47,32 +47,35 @@ Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di t
 
 ## Saldo
 
-| Istilah         | Label UI             | Nama di kode          | Arti                                                                                 |
-| --------------- | -------------------- | --------------------- | ------------------------------------------------------------------------------------ |
-| Saldo           | Saldo                | `Balance`             | Hari cuti tahunan yang bisa dipakai                                                  |
-| Jatah           | Jatah                | `entitlement`         | 12 hari tiap 1 Januari, atau prorata untuk karyawan baru                             |
-| Prorata         | —                    | `proratedEntitlement` | 1 hari per bulan penuh setelah bulan masuk                                           |
-| Tersedia        | Tersedia / Sisa      | `available`           | Jatah − terpakai − ditahan ± koreksi                                                 |
-| Terpakai        | Terpakai             | `used`                | Dari pengajuan disetujui dan cuti bersama yang memotong                              |
-| Ditahan         | Menunggu persetujuan | `held`                | Dari pengajuan berstatus Menunggu                                                    |
-| Koreksi saldo   | Koreksi saldo        | `BalanceAdjustment`   | Input manual admin, alasan wajib, tercatat di log                                    |
-| Saldo awal      | Saldo awal           | `openingBalance`      | Untuk migrasi dari sistem lama                                                       |
-| Ringkasan saldo | —                    | `BalanceSummary`      | Isi kartu saldo di beranda karyawan: tahunan, WFH bulan ini, sakit, cuti lain (K-01) |
-| Hangus          | Hangus               | `expired`             | Sisa saldo hilang 31 Desember, tanpa carry-forward                                   |
-| Mutasi saldo    | Rincian saldo        | `balance_ledger`      | Setiap perubahan saldo dicatat sebagai baris (ADR 0002)                              |
-| Jatah WFH       | Jatah WFH            | `wfhQuota`            | Per bulan: angka, `0`, atau `null` = tanpa batas                                     |
-| Masa tunggu     | Masa tunggu          | `probation`           | 3 bulan pertama. Cuti dan izin telat belum bisa, WFH boleh                           |
+| Istilah                | Label UI                       | Nama di kode                                                | Arti                                                                                                         |
+| ---------------------- | ------------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Saldo                  | Saldo                          | `Balance`                                                   | Hari cuti tahunan yang bisa dipakai                                                                          |
+| Jatah                  | Jatah                          | `entitlement`                                               | 12 hari tiap 1 Januari, atau prorata untuk karyawan baru                                                     |
+| Prorata                | —                              | `proratedEntitlement`                                       | 1 hari per bulan penuh setelah bulan masuk                                                                   |
+| Tersedia               | Tersedia / Sisa                | `available`                                                 | Jatah − terpakai − ditahan ± koreksi                                                                         |
+| Terpakai               | Terpakai                       | `used`                                                      | Dari pengajuan disetujui dan cuti bersama yang memotong                                                      |
+| Ditahan                | Menunggu persetujuan           | `held`                                                      | Dari pengajuan berstatus Menunggu                                                                            |
+| Koreksi saldo          | Koreksi saldo                  | `BalanceAdjustment`                                         | Input manual admin, alasan wajib, tercatat di log                                                            |
+| Saldo awal             | Saldo awal                     | `openingBalance`                                            | Untuk migrasi dari sistem lama                                                                               |
+| Ringkasan saldo        | —                              | `BalanceSummary`                                            | Isi kartu saldo di beranda karyawan: tahunan, WFH bulan ini, sakit, cuti lain (K-01)                         |
+| Rincian saldo (drawer) | Annual leave balance breakdown | `BalanceBreakdown` / `BalanceEntry` (`getBalanceBreakdown`) | Asal saldo tahunan: jatah, cuti bersama, terpakai, koreksi HR, ditahan, hangus (K-02). Dari `balance_ledger` |
+| Hangus                 | Hangus                         | `expired`                                                   | Sisa saldo hilang 31 Desember, tanpa carry-forward                                                           |
+| Mutasi saldo           | Rincian saldo                  | `balance_ledger`                                            | Setiap perubahan saldo dicatat sebagai baris (ADR 0002)                                                      |
+| Jatah WFH              | Jatah WFH                      | `wfhQuota`                                                  | Per bulan: angka, `0`, atau `null` = tanpa batas                                                             |
+| Masa tunggu            | Masa tunggu                    | `probation`                                                 | 3 bulan pertama. Cuti dan izin telat belum bisa, WFH boleh                                                   |
 
 ## Kalender
 
-| Istilah             | Label UI            | Nama di kode                    | Arti                                                                   |
-| ------------------- | ------------------- | ------------------------------- | ---------------------------------------------------------------------- |
-| Hari kerja          | Hari kerja          | `workingDay`                    | Bukan Sabtu/Minggu, libur nasional, atau cuti bersama                  |
-| Libur nasional      | Libur nasional      | `public_holiday`                | Diatur admin per tahun                                                 |
-| Cuti bersama        | Cuti bersama        | `collective_leave`              | Bisa memotong saldo tahunan bila admin centang                         |
-| Kalender tim        | Kalender tim        | `TeamCalendar`                  | Untuk karyawan. Tanpa alasan atau jenis sakit                          |
-| Kalender perusahaan | Kalender perusahaan | `CompanyCalendar`               | Untuk admin. Semua karyawan                                            |
-| Tim hari ini        | <Tim> team today    | `TeamToday` / `TeamAbsenceKind` | Rekan setim yang cuti/telat/WFH hari ini. Sakit tampil sebagai "Leave" |
+| Istilah             | Label UI                   | Nama di kode                      | Arti                                                                                                      |
+| ------------------- | -------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Hari kerja          | Hari kerja                 | `workingDay`                      | Bukan Sabtu/Minggu, libur nasional, atau cuti bersama                                                     |
+| Libur nasional      | Libur nasional             | `public_holiday`                  | Diatur admin per tahun                                                                                    |
+| Cuti bersama        | Cuti bersama               | `collective_leave`                | Bisa memotong saldo tahunan bila admin centang                                                            |
+| Kalender tim        | Kalender tim               | `TeamCalendar`                    | Untuk karyawan. Tanpa alasan atau jenis sakit                                                             |
+| Kalender perusahaan | Kalender perusahaan        | `CompanyCalendar`                 | Untuk admin. Semua karyawan                                                                               |
+| Tim hari ini        | <Tim> team today           | `TeamToday` / `TeamAbsenceKind`   | Rekan setim yang cuti/telat/WFH hari ini. Sakit tampil sebagai "Leave"                                    |
+| Ketidakhadiran tim  | Leave / WFH / Late / Early | `TeamAbsence` / `TeamAbsenceType` | Satu jadwal cuti/WFH/telat/pulang cepat anggota tim di kalender tim. Akhir pekan dan libur tidak digambar |
+| Tampilan kalender   | Grid / List                | `CalendarView`                    | Grid = kalender bulanan; List = baris per anggota dengan batang L/W/P (P = izin telat atau pulang cepat)  |
 
 ## Admin
 
@@ -87,6 +90,13 @@ Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di t
 | Tidak di kantor       | Tidak di kantor     | `Absentee`      | Karyawan yang cuti, izin telat, atau WFH hari ini (A-01)       |
 | Jenis ketidakhadiran  | —                   | `AbsenceKind`   | `annual`, `sick`, `late`, `wfh`. Untuk label di dashboard      |
 | Ringkasan hari ini    | Ringkasan           | `TodayOverview` | Isi dashboard admin hari ini (A-01)                            |
+
+## Notifikasi
+
+| Istilah          | Label UI      | Nama di kode                        | Arti                                                                                                                                                                                                            |
+| ---------------- | ------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Notifikasi       | Notifications | `AppNotification` / `notifications` | Kabar in-app (B-03). Karyawan: pengajuan terkirim/diputuskan, pembatalan, koreksi saldo. Admin: pengajuan baru, permintaan batal, pengingat antrian                                                             |
+| Jenis notifikasi | —             | `NotificationKind`                  | Menentukan ikon: `request_submitted`, `request_approved`, `request_rejected`, `cancellation_sent`, `balance_adjusted`; admin: `late_requested`, `sick_requested`, `cancellation_requested`, `approval_reminder` |
 
 ## Nilai default (dari "Pertanyaan terbuka" PRD, bisa berubah)
 
