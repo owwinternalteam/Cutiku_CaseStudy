@@ -15,7 +15,7 @@ type EmployeeShellProps = {
 export async function EmployeeShell({ breadcrumbs, children }: EmployeeShellProps) {
   // Jam dibaca per request (lonceng menampilkan "Today, 11:40"), bukan saat prerender
   await io();
-  const notifications = await getNotifications();
+  const notifications = await getNotifications("employee");
   const unread = notifications.filter((n) => !n.read).length;
   return (
     <AppShell
@@ -23,7 +23,9 @@ export async function EmployeeShell({ breadcrumbs, children }: EmployeeShellProp
       user={SAMPLE_EMPLOYEE}
       breadcrumbs={breadcrumbs}
       badges={{ "/notifikasi": unread }}
-      notifications={<NotificationBell notifications={notifications} now={new Date()} />}
+      notifications={
+        <NotificationBell role="employee" notifications={notifications} now={new Date()} />
+      }
     >
       {children}
     </AppShell>

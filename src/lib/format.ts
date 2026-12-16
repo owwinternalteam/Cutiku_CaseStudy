@@ -86,8 +86,22 @@ export function formatSignedDays(days: number): string {
   return `${formatSigned(days).charAt(0)}${formatDays(Math.abs(days))}`;
 }
 
-/** "Today, 11:40", "Yesterday, 11:30", selain itu "1 Dec 2026, 15:20" (notifikasi) */
+/** Selisih kurang dari 3 jam: "Just now", "5 minutes ago", "1 hour ago". Selain itu `null`. */
+function formatRecent(minutes: number): string | null {
+  if (minutes < 0 || minutes >= 180) return null;
+  if (minutes < 1) return "Just now";
+  if (minutes < 60) return `${minutes} ${minutes === 1 ? "minute" : "minutes"} ago`;
+  const hours = Math.floor(minutes / 60);
+  return `${hours} ${hours === 1 ? "hour" : "hours"} ago`;
+}
+
+/**
+ * Waktu notifikasi: "Just now", "5 minutes ago", "1 hour ago" (kurang dari 3 jam, Figma 08n),
+ * lalu "Today, 11:40", "Yesterday, 11:30", selain itu "1 Dec 2026, 15:20" (Figma 02)
+ */
 export function formatRelativeDateTime(date: Date, now: Date): string {
+  const recent = formatRecent(Math.floor((now.getTime() - date.getTime()) / 60_000));
+  if (recent) return recent;
   const dayDiff = Math.round(
     (new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() -
       new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()) /

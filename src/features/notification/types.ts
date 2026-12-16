@@ -4,7 +4,12 @@ export type NotificationKind =
   | "request_approved"
   | "request_rejected"
   | "cancellation_sent"
-  | "balance_adjusted";
+  | "balance_adjusted"
+  // Untuk admin (Figma 08n)
+  | "late_requested"
+  | "sick_requested"
+  | "cancellation_requested"
+  | "approval_reminder";
 
 export type AppNotification = {
   id: string;

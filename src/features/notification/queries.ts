@@ -1,15 +1,20 @@
+import type { AppRole } from "@/components/shared/app-shell";
 import type { AppNotification } from "./types";
 
-// DATA CONTOH dari Figma 02 (Rina). Status "sudah dibaca" disimpan di memori server
-// supaya tombol "Mark all as read" bisa dicoba; diganti tabel `notifications` + RLS nanti.
-const readIds = new Set(["n-4", "n-5"]);
+// DATA CONTOH dari Figma 02 (Rina) dan 08n (admin HR). Status "sudah dibaca" disimpan di memori
+// server supaya tombol "Mark all as read" bisa dicoba; diganti tabel `notifications` + RLS nanti.
+const readIds = new Set(["n-4", "n-5", "a-4", "a-5"]);
+
+function minutesAgo(minutes: number) {
+  return new Date(Date.now() - minutes * 60_000);
+}
 
 function at(daysAgo: number, hours: number, minutes: number) {
   const now = new Date();
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo, hours, minutes);
 }
 
-function sample(): Omit<AppNotification, "read">[] {
+function employeeSample(): Omit<AppNotification, "read">[] {
   return [
     {
       id: "n-1",
@@ -50,12 +55,56 @@ function sample(): Omit<AppNotification, "read">[] {
   ];
 }
 
-/** Notifikasi karyawan yang login, terbaru dulu. */
-export async function getNotifications(): Promise<AppNotification[]> {
-  return sample().map((n) => ({ ...n, read: readIds.has(n.id) }));
+function adminSample(): Omit<AppNotification, "read">[] {
+  return [
+    {
+      id: "a-1",
+      kind: "late_requested",
+      message: "Hendra Gunawan requested late arrival on 4 Dec 2026 (0.5 day).",
+      createdAt: minutesAgo(60),
+      href: "/admin/antrian",
+    },
+    {
+      id: "a-2",
+      kind: "cancellation_requested",
+      message: "Rina Anggraini requested to cancel approved leave 23–24 Dec 2026.",
+      createdAt: minutesAgo(120),
+      href: "/admin/antrian",
+    },
+    {
+      id: "a-3",
+      kind: "approval_reminder",
+      message: "2 requests have been waiting more than 2 workdays.",
+      createdAt: minutesAgo(300),
+      href: "/admin/antrian",
+    },
+    {
+      id: "a-4",
+      kind: "request_submitted",
+      message: "Rina Anggraini requested annual leave 17–18 Dec 2026 (2 days).",
+      createdAt: new Date(2026, 10, 30, 16, 20),
+    },
+    {
+      id: "a-5",
+      kind: "sick_requested",
+      message:
+        "Sari Dewanti requested sick leave 30 Nov – 2 Dec 2026 (3 days). Doctor's note attached.",
+      createdAt: new Date(2026, 10, 29, 7, 45),
+    },
+  ];
+}
+
+const SAMPLE: Record<AppRole, () => Omit<AppNotification, "read">[]> = {
+  employee: employeeSample,
+  admin: adminSample,
+};
+
+/** Notifikasi user yang login (karyawan atau admin), terbaru dulu. */
+export async function getNotifications(role: AppRole): Promise<AppNotification[]> {
+  return SAMPLE[role]().map((n) => ({ ...n, read: readIds.has(n.id) }));
 }
 
 /** Tandai semua sudah dibaca (contoh). Dipanggil dari server action. */
-export async function markAllNotificationsRead(): Promise<void> {
-  for (const n of sample()) readIds.add(n.id);
+export async function markAllNotificationsRead(role: AppRole): Promise<void> {
+  for (const n of SAMPLE[role]()) readIds.add(n.id);
 }
