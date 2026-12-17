@@ -1,71 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { formatDateTime } from "@/lib/format";
 import { toast } from "@/lib/toast";
-import type { LeavePolicy } from "../types";
-import { ActivatePolicyDialog } from "./activate-policy-dialog";
 import { GlobalRules } from "./global-rules";
 import { LeaveTypeTable } from "./leave-type-table";
-import { SetupStepper } from "./setup-stepper";
+import { usePolicyDraft } from "./policy-draft";
+import { PolicyStatusPill } from "./policy-status";
 import { TemplateBanner } from "./template-banner";
 
-const DRAFT_DESCRIPTION =
-  "Rules per type decide balance deductions and form validation for employees.";
-
 /**
- * Isi halaman jenis cuti & kebijakan (A-07, frame Figma 11, 11d, 11e, 11h, 11i):
- * jenis cuti, aturan umum, reset ke template, dan aktivasi.
- * Sementara semua perubahan disimpan di state lokal. Simpan ke database lewat server action nanti.
+ * Isi halaman jenis cuti & kebijakan (A-07, frame Figma 11, 11e, 11h, 11i): status aktif, jenis cuti,
+ * aturan umum, dan reset ke template. Aktivasi lewat halaman preview dulu ("Review & activate").
  */
-export function LeavePolicyPage({ data }: { data: LeavePolicy }) {
-  const [leaveTypes, setLeaveTypes] = useState(data.leaveTypes);
-  const [settings, setSettings] = useState(data.globalSettings);
-  const [activatedAt, setActivatedAt] = useState(data.activatedAt);
-  const [hasChanges, setHasChanges] = useState(false);
-  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+export function LeavePolicyPage() {
+  const draft = usePolicyDraft();
+  const { status, activatedAt, policy } = draft;
 
-  const upToDate = activatedAt !== null && !hasChanges;
-  const markChanged = () => setHasChanges(true);
+  let summary = "You have changes that aren't active yet.";
+  if (status === "inactive") summary = "Employees can't request leave under this policy yet.";
+  else if (status === "active" && activatedAt) {
+    summary = `Active since ${formatDateTime(activatedAt)} · applies to ${policy.employeeCount} employees.`;
+  }
 
   return (
     <>
-      {activatedAt === null ? <SetupStepper steps={data.setupSteps} /> : null}
       <PageHeader
         title="Leave types & policy"
         description={
-          activatedAt === null
-            ? DRAFT_DESCRIPTION
-            : `Active since ${formatDateTime(activatedAt)} · applies to ${data.employeeCount} employees.`
+          <>
+            <PolicyStatusPill status={status} />
+            <span>{summary}</span>
+          </>
         }
         actions={
-          <div className="flex gap-2">
-            <Link
-              href="/admin/kebijakan/preview"
-              className={buttonVariants({ variant: "outline" })}
-            >
-              View preview
+          status === "active" ? null : (
+            <Link href="/admin/kebijakan/preview" className={buttonVariants()}>
+              {status === "inactive" ? "Review & activate" : "Review & activate changes"}
             </Link>
-            {upToDate ? (
-              <Button disabled>No changes</Button>
-            ) : (
-              <ActivatePolicyDialog
-                trigger={<Button>Activate policy</Button>}
-                employeeCount={data.employeeCount}
-                activeTypeCount={leaveTypes.filter((type) => type.active).length}
-                holidays={data.holidaySummary}
-                onConfirm={() => {
-                  setActivatedAt(new Date());
-                  setHasChanges(false);
-                  setHighlightedId(null);
-                }}
-              />
-            )}
-          </div>
+          )
         }
       />
       <TemplateBanner
@@ -81,30 +57,18 @@ export function LeavePolicyPage({ data }: { data: LeavePolicy }) {
             confirmLabel="Reset to template"
             tone="danger"
             onConfirm={() => {
-              setLeaveTypes(data.templateLeaveTypes);
-              setHighlightedId(null);
-              markChanged();
+              draft.resetToTemplate();
               toast.success("Leave types reset to the template.");
             }}
           />
         }
       />
       <LeaveTypeTable
-        leaveTypes={leaveTypes}
-        highlightedId={highlightedId}
-        onChange={(next, savedId) => {
-          setLeaveTypes(next);
-          setHighlightedId(savedId ?? null);
-          markChanged();
-        }}
+        leaveTypes={draft.leaveTypes}
+        highlightedId={draft.highlightedId}
+        onChange={draft.updateLeaveTypes}
       />
-      <GlobalRules
-        settings={settings}
-        onChange={(next) => {
-          setSettings(next);
-          markChanged();
-        }}
-      />
+      <GlobalRules settings={draft.settings} onChange={draft.updateSettings} />
     </>
   );
 }

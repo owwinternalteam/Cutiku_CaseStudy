@@ -10,30 +10,39 @@ import type { BalancePreview } from "../types";
 import { ActivatePolicyDialog } from "./activate-policy-dialog";
 import { AttentionBanner } from "./attention-banner";
 import { BalancePreviewTable } from "./balance-preview-table";
-import { SetupStepper } from "./setup-stepper";
+import { usePolicyDraft } from "./policy-draft";
 
-/** Halaman preview saldo sebelum aktivasi (frame Figma 11c, langkah 6 setup awal). */
+/**
+ * Halaman preview saldo (frame Figma 11c): langkah wajib sebelum kebijakan diaktifkan,
+ * dibuka dari tombol "Review & activate" di halaman Leave policy.
+ */
 export function BalancePreviewPage({ data }: { data: BalancePreview }) {
   const router = useRouter();
+  const draft = usePolicyDraft();
 
   return (
     <>
-      <SetupStepper steps={data.setupSteps} />
       <PageHeader
         title="Balance preview"
         description={`This change affects ${data.employeeCount} employees. Check balances before activating.`}
         actions={
           <div className="flex gap-2">
             <Link href="/admin/kebijakan" className={buttonVariants({ variant: "outline" })}>
-              ‹ Back to fix
+              ‹ Back to edit
             </Link>
-            <ActivatePolicyDialog
-              trigger={<Button>Activate policy</Button>}
-              employeeCount={data.employeeCount}
-              activeTypeCount={data.activeTypeCount}
-              holidays={data.holidaySummary}
-              onConfirm={() => router.push("/admin/kebijakan")}
-            />
+            {/* Sudah aktif tanpa perubahan (dibuka lewat URL): tidak ada yang perlu diaktifkan */}
+            {draft.status === "active" ? null : (
+              <ActivatePolicyDialog
+                trigger={<Button>Activate policy</Button>}
+                employeeCount={data.employeeCount}
+                activeTypeCount={draft.activeTypeCount}
+                holidays={data.holidaySummary}
+                onConfirm={() => {
+                  draft.activate();
+                  router.push("/admin/kebijakan");
+                }}
+              />
+            )}
           </div>
         }
       />

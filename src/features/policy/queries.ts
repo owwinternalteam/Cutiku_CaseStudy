@@ -1,29 +1,6 @@
 import { summarizeHolidays } from "./holidays";
 import { SAMPLE_HOLIDAYS } from "./sample-holidays";
-import type {
-  BalancePreview,
-  HolidayCalendar,
-  LeavePolicy,
-  LeaveType,
-  PolicySetupStep,
-} from "./types";
-
-const SETUP_STEP_LABELS = [
-  "Template",
-  "Rules per type",
-  "Holidays & collective leave",
-  "Employees & opening balance",
-  "WFH allowance",
-  "Preview",
-];
-
-/** Stepper setup awal dengan langkah ke-`current` (mulai 0) yang sedang dikerjakan */
-function setupSteps(current: number): PolicySetupStep[] {
-  return SETUP_STEP_LABELS.map((label, index) => {
-    if (index < current) return { label, status: "done" };
-    return { label, status: index === current ? "current" : "upcoming" };
-  });
-}
+import type { BalancePreview, HolidayCalendar, LeavePolicy, LeaveType } from "./types";
 
 const EMPLOYEE_COUNT = 42;
 const HOLIDAY_SUMMARY = summarizeHolidays(SAMPLE_HOLIDAYS, 2026);
@@ -120,7 +97,6 @@ const TEMPLATE_LEAVE_TYPES: LeaveType[] = [
  */
 export async function getLeavePolicy(): Promise<LeavePolicy> {
   return {
-    setupSteps: setupSteps(1),
     leaveTypes: TEMPLATE_LEAVE_TYPES,
     templateLeaveTypes: TEMPLATE_LEAVE_TYPES,
     activatedAt: null,
@@ -145,7 +121,6 @@ export async function getLeavePolicy(): Promise<LeavePolicy> {
 export async function getBalancePreview(): Promise<BalancePreview> {
   const active = { status: "active" as const, allowanceDays: 12, collectiveDays: -1 };
   return {
-    setupSteps: setupSteps(5),
     employeeCount: EMPLOYEE_COUNT,
     proratedCount: 2,
     waitingCount: 1,
@@ -224,7 +199,6 @@ export async function getBalancePreview(): Promise<BalancePreview> {
         availableDays: 1,
       },
     ],
-    activeTypeCount: TEMPLATE_LEAVE_TYPES.filter((type) => type.active).length,
     holidaySummary: HOLIDAY_SUMMARY,
   };
 }
