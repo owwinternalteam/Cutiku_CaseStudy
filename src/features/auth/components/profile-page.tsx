@@ -1,10 +1,10 @@
 import { UserRound, Wrench } from "lucide-react";
-import Link from "next/link";
 import { PageHeader } from "@/components/shared/page-header";
 import { Panel } from "@/components/shared/panel";
 import { PersonAvatar } from "@/components/shared/person-avatar";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatShortDate } from "@/lib/format";
+import { signOutAction } from "../actions";
 import type { AccountProfile } from "../queries";
 import { LanguagePreference } from "./language-preference";
 
@@ -50,10 +50,12 @@ export function ProfilePage({ profile }: { profile: AccountProfile }) {
               ))}
             </dl>
           </Panel>
-          {/* Belum ada sesi (Supabase Auth belum tersambung), jadi keluar = kembali ke halaman masuk */}
-          <Link href="/login" className={buttonVariants({ variant: "danger" })}>
-            Sign out
-          </Link>
+          {/* Keluar dari sesi contoh (B-01): hapus cookie lalu kembali ke halaman masuk */}
+          <form action={signOutAction}>
+            <Button type="submit" variant="danger" className="w-full">
+              Sign out
+            </Button>
+          </form>
         </div>
         <Panel title="Preferences" icon={Wrench} className="gap-5">
           <LanguagePreference />
