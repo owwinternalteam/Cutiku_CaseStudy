@@ -17,7 +17,7 @@ const TABS = [
 type CalendarControlsProps = {
   view: CompanyCalendarView;
   onViewChange: (view: CompanyCalendarView) => void;
-  /** Teks periode: "December 2026" atau "30 Nov – 6 Dec 2026" */
+  /** Teks periode: "Dec 2026" atau "30 Nov – 6 Dec 2026" */
   periodLabel: string;
   month: Date;
   today: Date;
@@ -48,6 +48,7 @@ export function CalendarControls(props: CalendarControlsProps) {
           month={props.month}
           today={props.today}
           onChange={props.onJump}
+          className={unit === "week" ? "w-56" : "w-28"}
         />
         <SquareButton icon={ChevronRight} label={`Next ${unit}`} onClick={() => props.onStep(1)} />
       </div>

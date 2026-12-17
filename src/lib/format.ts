@@ -112,9 +112,9 @@ export function formatRelativeDateTime(date: Date, now: Date): string {
   return `${dayDiff === 0 ? "Today" : "Yesterday"}, ${time}`;
 }
 
-/** "December 2026" (judul kalender) */
+/** "Dec 2026": nama bulan singkat 3 huruf, dipakai judul semua kalender */
 export function formatMonthYear(date: Date): string {
-  return new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric" }).format(date);
+  return new Intl.DateTimeFormat(LOCALE, { month: "short", year: "numeric" }).format(date);
 }
 
 /** 8_598_323 → "8.2 MB", 2048 → "2 KB" (ukuran lampiran) */

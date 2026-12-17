@@ -11,18 +11,16 @@ type EmployeeShellProps = {
   children: ReactNode;
 };
 
-/** AppShell karyawan: user, badge notifikasi di menu, dan lonceng. Dipakai semua halaman karyawan. */
+/** AppShell karyawan: user dan lonceng notifikasi. Dipakai semua halaman karyawan. */
 export async function EmployeeShell({ breadcrumbs, children }: EmployeeShellProps) {
   // Jam dibaca per request (lonceng menampilkan "Today, 11:40"), bukan saat prerender
   await io();
   const notifications = await getNotifications("employee");
-  const unread = notifications.filter((n) => !n.read).length;
   return (
     <AppShell
       role="employee"
       user={SAMPLE_EMPLOYEE}
       breadcrumbs={breadcrumbs}
-      badges={{ "/notifikasi": unread }}
       notifications={
         <NotificationBell role="employee" notifications={notifications} now={new Date()} />
       }

@@ -25,7 +25,7 @@ function render(events: CalendarEvent[]) {
 describe("CalendarMonth", () => {
   it("menampilkan bulan, legenda, libur, dan keterangan", () => {
     const html = render([]);
-    expect(html).toContain('aria-label="December 2026"');
+    expect(html).toContain('aria-label="Dec 2026"');
     expect(html).toContain("Late arrival / early leave");
     expect(html).toContain("Christmas collective leave");
     expect(html).toContain("Deducts 1 day annual leave");

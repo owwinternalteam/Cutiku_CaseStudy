@@ -94,7 +94,7 @@ describe("format", () => {
   });
 
   it("menulis bulan dan tahun untuk judul kalender", () => {
-    expect(formatMonthYear(date)).toBe("December 2026");
+    expect(formatMonthYear(date)).toBe("Dec 2026");
   });
 
   it("menulis tanggal dengan hari singkat", () => {
