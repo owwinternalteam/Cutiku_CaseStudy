@@ -42,6 +42,9 @@ export type LeaveRequestDetail = LeaveRequestSummary & {
   balanceImpact: BalanceImpactRow[];
 };
 
+/** Permintaan pembatalan yang dikirim karyawan untuk cuti yang sudah disetujui (K-08). */
+export type CancellationRequest = { requestedAt: Date; reason: string };
+
 /** Pengajuan baru dari form (K-03) dengan isian yang perlu dilihat admin di kartu approval */
 export type SubmittedRequest = LeaveRequestSummary & {
   reason: string;
