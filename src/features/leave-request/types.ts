@@ -52,3 +52,6 @@ export type SubmittedRequest = LeaveRequestSummary & {
   typeDetail: string | null;
   attachmentName: string | null;
 };
+
+/** Permintaan pembatalan yang menunggu keputusan HR, untuk antrian admin (A-02) */
+export type PendingCancellation = LeaveRequestSummary & { cancellation: CancellationRequest };

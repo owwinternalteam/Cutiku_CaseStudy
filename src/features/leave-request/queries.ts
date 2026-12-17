@@ -5,6 +5,7 @@ import type {
   CancellationRequest,
   LeaveRequestDetail,
   LeaveRequestSummary,
+  PendingCancellation,
   RequestType,
   SubmittedRequest,
 } from "./types";
@@ -59,6 +60,20 @@ export function saveSubmittedRequest(request: Omit<SubmittedRequest, "id" | "sta
   const id = `req-new-${SUBMITTED.length + 1}`;
   SUBMITTED.unshift({ ...request, id, status: "pending" });
   return id;
+}
+
+/**
+ * Permintaan pembatalan dari karyawan (K-08) yang menunggu keputusan HR, untuk antrian admin.
+ * Sementara dari memori server; nanti query `leave_requests` berstatus cancellation_pending.
+ */
+export async function getPendingCancellations(): Promise<PendingCancellation[]> {
+  const history = await getRequestHistory();
+  return history.flatMap((request) => {
+    const cancellation = CANCELLATION_REQUESTS.get(request.id);
+    return request.status === "cancellation_pending" && cancellation
+      ? [{ ...request, cancellation }]
+      : [];
+  });
 }
 
 /**
