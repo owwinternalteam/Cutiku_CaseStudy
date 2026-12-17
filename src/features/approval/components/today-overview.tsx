@@ -35,7 +35,7 @@ export function TodayOverview({ data }: { data: TodayOverviewData }) {
           action={{ label: "Open calendar", href: "/admin/kalender" }}
         />
       ) : (
-        <div className="flex flex-col gap-2 lg:flex-row lg:items-start">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-stretch">
           <AbsenteeList absentees={data.absentees} />
           <div className="flex flex-col gap-2 lg:flex-1">
             <NextInQueuePanel items={data.nextInQueue} />

@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronDown, LogOut } from "lucide-react";
+import { ChevronDown, LogOut, UserRound } from "lucide-react";
+import Link from "next/link";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,15 +12,27 @@ import { cn } from "@/lib/utils";
 import { PersonAvatar } from "../person-avatar";
 import { NAV_LABEL } from "./nav-styles";
 
-export type ShellUser = { name: string; subtitle: string; avatarSrc?: string };
+export type ShellUser = {
+  name: string;
+  subtitle: string;
+  avatarSrc?: string;
+  /** Halaman profil. Tanpa ini kartu hanya tampilan (belum ada halaman profil untuk role itu) */
+  href?: string;
+};
 
 type UserCardProps = {
   user: ShellUser;
-  /** Server action keluar (dari `features/auth`). Kalau ada, kartu membuka menu "Log out" */
+  /** Server action keluar (dari `features/auth`). Kalau ada, kartu membuka menu akun */
   signOutAction?: () => Promise<void>;
+  /** Menutup menu di HP setelah kartu atau menu profil diklik */
+  onNavigate?: () => void;
 };
 
-function CardContent({ user }: { user: ShellUser }) {
+const CARD =
+  "ease-smooth collapsed:px-2.5 flex w-full items-center gap-4 overflow-hidden rounded-md px-5 py-4 transition-[padding] duration-300";
+const FOCUS = "focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none";
+
+function CardContent({ user, chevron }: { user: ShellUser; chevron: boolean }) {
   return (
     <>
       <PersonAvatar
@@ -31,39 +44,53 @@ function CardContent({ user }: { user: ShellUser }) {
         <p className="text-body text-text-primary truncate">{user.name}</p>
         <p className="text-caption text-text-secondary truncate">{user.subtitle}</p>
       </div>
-      <ChevronDown
-        className={cn("text-icon-primary size-4 shrink-0", NAV_LABEL)}
-        strokeWidth={2.25}
-        aria-hidden
-      />
+      {chevron ? (
+        <ChevronDown
+          className={cn("text-icon-primary size-4 shrink-0", NAV_LABEL)}
+          strokeWidth={2.25}
+          aria-hidden
+        />
+      ) : null}
     </>
   );
 }
 
-const CARD =
-  "ease-smooth collapsed:px-2.5 flex w-full items-center gap-4 overflow-hidden rounded-md px-5 py-4 transition-[padding] duration-300";
-
-/** Kartu pengguna yang sedang login di bawah menu samping, dengan menu keluar. */
-export function UserCard({ user, signOutAction }: UserCardProps) {
+/**
+ * Kartu pengguna yang sedang login di bawah menu samping. Dengan `signOutAction`, membuka
+ * menu akun (profil kalau ada `href`, lalu Log out). Tanpa itu, `href` langsung ke profil.
+ */
+export function UserCard({ user, signOutAction, onNavigate }: UserCardProps) {
   if (!signOutAction) {
+    if (!user.href) {
+      return (
+        <div className={CARD}>
+          <CardContent user={user} chevron={false} />
+        </div>
+      );
+    }
     return (
-      <div className={CARD}>
-        <CardContent user={user} />
-      </div>
+      <Link href={user.href} onClick={onNavigate} title="My profile" className={cn(CARD, FOCUS)}>
+        <CardContent user={user} chevron={false} />
+      </Link>
     );
   }
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`Account menu for ${user.name}`}
-        className={cn(
-          CARD,
-          "hover:bg-surface-muted focus-visible:ring-ring transition-[padding,background-color] focus-visible:ring-2 focus-visible:outline-none",
-        )}
+        className={cn(CARD, FOCUS, "hover:bg-surface-muted transition-[padding,background-color]")}
       >
-        <CardContent user={user} />
+        <CardContent user={user} chevron />
       </DropdownMenuTrigger>
       <DropdownMenuContent side="top" align="start">
+        {user.href ? (
+          <DropdownMenuItem asChild>
+            <Link href={user.href} onClick={onNavigate}>
+              <UserRound aria-hidden />
+              My profile
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuItem onSelect={() => void signOutAction()}>
           <LogOut aria-hidden />
           Log out

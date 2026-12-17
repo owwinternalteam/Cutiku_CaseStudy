@@ -56,6 +56,8 @@ export function NavGroup({ item, pathname, badges, onNavigate, collapsed }: NavG
   const Icon = item.icon;
   const groupActive = item.children.some((link) => link.href === pathname);
   const [open, setOpen] = useState(groupActive);
+  // overflow-hidden hanya selama animasi buka-tutup, supaya shadow menu aktif tidak terpotong
+  const [animating, setAnimating] = useState(false);
   const expanded = open && !collapsed;
   const listId = useId();
 
@@ -92,7 +94,10 @@ export function NavGroup({ item, pathname, badges, onNavigate, collapsed }: NavG
       ) : (
         <button
           type="button"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            setAnimating(true);
+            setOpen((value) => !value);
+          }}
           aria-expanded={expanded}
           {...(expanded ? { "aria-controls": listId } : {})}
           className={headerClass}
@@ -109,7 +114,9 @@ export function NavGroup({ item, pathname, badges, onNavigate, collapsed }: NavG
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={SMOOTH}
-            className="flex flex-col gap-1 overflow-hidden pt-1"
+            onAnimationStart={() => setAnimating(true)}
+            onAnimationComplete={() => setAnimating(false)}
+            className={cn("flex flex-col gap-1 pt-1", animating && "overflow-hidden")}
           >
             {item.children.map((link) => (
               <SubLink

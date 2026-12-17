@@ -9,6 +9,7 @@ export const SAMPLE_ADMIN = {
   name: "Anggraini Putri",
   subtitle: "HR team",
   avatarSrc: "/sample/avatars/anggraini-putri.png",
+  href: "/admin/profil",
 };
 
 type AdminShellProps = {

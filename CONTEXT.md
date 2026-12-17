@@ -13,12 +13,13 @@ AI: kalau nemu istilah baru, tambahkan di sini dulu sebelum dipakai.
 
 ## Akses
 
-| Istilah           | Label UI | Nama di kode        | Arti                                                                                         |
-| ----------------- | -------- | ------------------- | -------------------------------------------------------------------------------------------- |
-| Masuk             | Sign in  | `signInAction`      | Masuk dengan email kerja + password dari HR. Belum punya akun atau lupa password: hubungi HR |
-| Halaman awal role | —        | `getRoleHomePath`   | Setelah masuk: admin ke `/admin`, karyawan ke `/`                                            |
-| Keluar            | Log out  | `signOutAction`     | Hapus sesi lalu kembali ke `/login`                                                          |
-| Penjaga halaman   | —        | `getAccessRedirect` | Belum masuk ke `/login`; karyawan tidak bisa membuka `/admin`, admin diarahkan ke `/admin`   |
+| Istilah           | Label UI   | Nama di kode                         | Arti                                                                                                                                                                         |
+| ----------------- | ---------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Masuk             | Sign in    | `signInAction`                       | Masuk dengan email kerja + password dari HR. Belum punya akun atau lupa password: hubungi HR                                                                                 |
+| Halaman awal role | —          | `getRoleHomePath`                    | Setelah masuk: admin ke `/admin`, karyawan ke `/`                                                                                                                            |
+| Profil saya       | My profile | `AccountProfile` (`getAdminProfile`) | Data akun yang login (nama, email kerja, ID, tim, tanggal gabung, peran), pilihan bahasa, dan tombol keluar. Dibuka dari kartu user di menu samping (admin: `/admin/profil`) |
+| Keluar            | Log out    | `signOutAction`                      | Hapus sesi lalu kembali ke `/login`                                                                                                                                          |
+| Penjaga halaman   | —          | `getAccessRedirect`                  | Belum masuk ke `/login`; karyawan tidak bisa membuka `/admin`, admin diarahkan ke `/admin`                                                                                   |
 
 ## Pengajuan
 

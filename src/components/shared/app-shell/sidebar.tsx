@@ -114,7 +114,7 @@ export function Sidebar({ role, badges, user, homeHref, signOutAction }: Sidebar
             onNavigate={close}
           />
         </div>
-        <UserCard user={user} {...(signOutAction ? { signOutAction } : {})} />
+        <UserCard user={user} onNavigate={close} {...(signOutAction ? { signOutAction } : {})} />
       </motion.aside>
     </MotionConfig>
   );
