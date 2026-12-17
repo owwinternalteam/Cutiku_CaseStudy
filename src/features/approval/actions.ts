@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getSessionRole } from "@/features/auth";
 import { recordAdminDecision } from "@/features/leave-request";
 import { DEFAULT_ERROR_MESSAGE } from "@/lib/toast";
 import { getApprovalQueue } from "./queries";
@@ -8,6 +9,7 @@ import { decisionSchema } from "./schema";
 
 type DecisionResult = { ok: boolean; message?: string };
 
+const ADMIN_ONLY = "Only HR admins can approve or reject requests.";
 const ALREADY_DECIDED = "This request has already been decided. Refresh to see the latest queue.";
 
 /**
@@ -16,6 +18,8 @@ const ALREADY_DECIDED = "This request has already been decided. Refresh to see t
  * karyawan cukup hilang dari antrian di browser.
  */
 export async function decideRequestAction(input: unknown): Promise<DecisionResult> {
+  // Cek role di server: karyawan yang memanggil action ini langsung tetap ditolak
+  if ((await getSessionRole()) !== "admin") return { ok: false, message: ADMIN_ONLY };
   const parsed = decisionSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, message: parsed.error.issues[0]?.message ?? DEFAULT_ERROR_MESSAGE };

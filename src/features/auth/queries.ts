@@ -1,3 +1,15 @@
+import { cookies } from "next/headers";
+import type { AppRole } from "@/components/shared/app-shell";
+import { parseSessionRole, SESSION_COOKIE } from "./session";
+
+/**
+ * Role pengguna yang sedang login, dibaca dari cookie sesi di server. `null` kalau belum masuk.
+ * Dipakai server action untuk cek role, karena menyembunyikan tombol saja tidak cukup.
+ */
+export async function getSessionRole(): Promise<AppRole | null> {
+  return parseSessionRole((await cookies()).get(SESSION_COOKIE)?.value);
+}
+
 /** Akun yang sedang login, untuk halaman My profile (Figma 08p). */
 export type AccountProfile = {
   name: string;
