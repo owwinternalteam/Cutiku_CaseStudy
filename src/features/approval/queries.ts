@@ -1,7 +1,14 @@
+import {
+  getPendingCancellations,
+  getPendingSubmissions,
+  getRequestHistory,
+} from "@/features/leave-request";
 import { getLeavePolicy } from "@/features/policy";
+import { getTeamCalendar } from "@/features/team-calendar";
 import { SAMPLE_HISTORY } from "./sample-history";
-import { SAMPLE_QUEUE } from "./sample-queue";
-import type { ApprovalHistory, ApprovalQueue, TodayOverview } from "./types";
+import { RINA, RINA_CONTEXT, SAMPLE_QUEUE } from "./sample-queue";
+import { toApprovalRequest, toCancellationApproval } from "./submitted-queue";
+import type { ApprovalHistory, ApprovalQueue, ApprovalRequest, TodayOverview } from "./types";
 
 /**
  * Data dashboard admin hari ini (A-01).
@@ -95,17 +102,53 @@ export async function getTodayOverview(): Promise<TodayOverview> {
   };
 }
 
+// Sementara semua pengajuan dari aplikasi milik karyawan contoh (Rina)
+const SUBMITTER = {
+  memberId: "rina",
+  employee: RINA,
+  availableBalance: RINA_CONTEXT.availableBalance,
+  history: RINA_CONTEXT.history,
+};
+
+/** Pengajuan baru (K-03) dan permintaan pembatalan (K-08) yang dikirim dari aplikasi karyawan */
+async function getEmployeeQueue(linkedIds: Set<string>): Promise<ApprovalRequest[]> {
+  const [submitted, cancellations] = await Promise.all([
+    getPendingSubmissions(),
+    getPendingCancellations(),
+  ]);
+  return Promise.all([
+    ...submitted.map(async (r) =>
+      toApprovalRequest(r, SUBMITTER, await getTeamCalendar(r.startDate)),
+    ),
+    ...cancellations
+      // Yang sudah ada di data contoh antrian tidak ditampilkan dua kali
+      .filter((r) => !linkedIds.has(r.id))
+      .map(async (r) => toCancellationApproval(r, SUBMITTER, await getTeamCalendar(r.startDate))),
+  ]);
+}
+
 /**
  * Antrian approval (A-02 s/d A-05).
- * Sementara pakai DATA CONTOH dari Figma 09. Nanti diganti query Supabase, bentuk datanya tetap.
+ * Sementara pakai DATA CONTOH dari Figma 09 ditambah pengajuan dan permintaan pembatalan
+ * dari aplikasi karyawan. Nanti diganti query Supabase, bentuk datanya tetap.
  */
 export async function getApprovalQueue(): Promise<ApprovalQueue> {
-  const { globalSettings } = await getLeavePolicy();
+  const [{ globalSettings }, employeeRequests] = await Promise.all([
+    getLeavePolicy(),
+    getRequestHistory(),
+  ]);
+  // Data contoh yang tersambung ke pengajuan karyawan hilang dari antrian setelah diputuskan
+  const statusOf = new Map(employeeRequests.map((r) => [r.id, r.status]));
+  const waiting = SAMPLE_QUEUE.filter((request) => {
+    const status = request.employeeRequestId && statusOf.get(request.employeeRequestId);
+    return !status || status === "pending" || status === "cancellation_pending";
+  });
+  const linkedIds = new Set(SAMPLE_QUEUE.flatMap((r) => r.employeeRequestId ?? []));
   return {
     now: new Date(2026, 11, 3, 10, 0),
     overdueAfterDays: 3,
     teamCapacityPercent: globalSettings.teamCapacityPercent,
-    requests: SAMPLE_QUEUE,
+    requests: [...(await getEmployeeQueue(linkedIds)), ...waiting],
   };
 }
 

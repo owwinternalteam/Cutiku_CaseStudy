@@ -54,7 +54,7 @@ const balanceLabel = (n: number) => (n < 0 ? formatSignedDays(n) : formatDays(n)
 const workdaysLabel = (n: number) => `${n} ${n === 1 ? "workday" : "workdays"}`;
 
 /** Jumlah hari kerja yang diajukan, setengah hari dihitung 0,5. `null` kalau tanggal belum lengkap */
-function requestedWorkdays(draft: RequestDraft, holidays: Date[]): number | null {
+export function requestedWorkdays(draft: RequestDraft, holidays: Date[]): number | null {
   if (!draft.startDate) return null;
   if (isLateType(draft.type)) return 1;
   if (!draft.endDate || isBeforeDay(draft.endDate, draft.startDate)) return null;
