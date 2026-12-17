@@ -51,7 +51,8 @@ export type RequestType = LeaveRequestType;
 
 type ApprovalHistoryEntry = {
   label: string;
-  status: "approved" | "completed" | "rejected";
+  /** pending = pengajuan lain yang masih menunggu keputusan */
+  status: "pending" | "approved" | "completed" | "rejected";
 };
 
 /** Satu pengajuan (atau permintaan batal) yang menunggu keputusan admin */
