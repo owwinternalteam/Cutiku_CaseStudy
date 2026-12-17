@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import type { FilterDefinition } from "@/components/shared/filter-bar";
 import { PageHeader } from "@/components/shared/page-header";
 import { Pill, type PillTone } from "@/components/shared/pill";
-import { buttonVariants } from "@/components/ui/button";
 import {
   decisionLine,
   decisionSummary,
@@ -17,6 +15,7 @@ import {
   type HistoryFilter,
 } from "../approval-history";
 import type { ApprovalHistory, DecidedRequest, DecisionOutcome } from "../types";
+import { ApprovalTabs } from "./approval-tabs";
 import { RequestCard } from "./request-card";
 import { RequestFilters } from "./request-filters";
 import { RequestList } from "./request-list";
@@ -31,9 +30,11 @@ const OUTCOME_TONE: Record<DecisionOutcome, PillTone> = {
 const SORT_FILTER: FilterDefinition = {
   key: "sort",
   label: "Sort",
+  description: "Orders decisions in the list.",
+  highlightActive: false,
   options: [
-    { value: "newest", label: "Sort: Newest decision" },
-    { value: "oldest", label: "Sort: Oldest decision" },
+    { value: "newest", label: "Newest decision", chipLabel: "Sort: Newest decision" },
+    { value: "oldest", label: "Oldest decision" },
   ],
 };
 
@@ -46,8 +47,9 @@ function decisionFilter(records: DecidedRequest[]): FilterDefinition {
   return {
     key: "decision",
     label: "Decision",
+    description: "Filters by decision outcome.",
     options: [
-      option("all", "Decision: All"),
+      { ...option("all", "All decisions"), chipLabel: "Decision: All" },
       ...(Object.keys(OUTCOME_LABEL) as DecisionOutcome[]).map((outcome) =>
         option(outcome, OUTCOME_LABEL[outcome]),
       ),
@@ -73,11 +75,7 @@ export function ApprovalHistoryPage({ data, teams }: ApprovalHistoryPageProps) {
       <PageHeader
         title="Approval history"
         description={historySummary(data.decisions, visible.length, filter)}
-        actions={
-          <Link href="/admin/antrian" className={buttonVariants({ variant: "outline" })}>
-            Approval queue
-          </Link>
-        }
+        actions={<ApprovalTabs current="history" />}
       />
       <RequestFilters
         requests={data.decisions}
