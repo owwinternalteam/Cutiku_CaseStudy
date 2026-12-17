@@ -15,6 +15,9 @@ type DayCellProps = {
   busyThreshold: number;
   /** Isi popover saat sel diklik (misalnya daftar yang off). Tanpa ini sel tidak bisa diklik. */
   detail?: ReactNode;
+  /** Gaya dan sisi popover, kalau isinya punya ukuran sendiri */
+  detailClassName?: string | undefined;
+  detailSide?: "bottom" | "right" | undefined;
 };
 
 /** Satu kotak hari: tanggal, jumlah yang off, libur, dan entri karyawan. */
@@ -27,6 +30,8 @@ export function DayCell({
   maxVisible,
   busyThreshold,
   detail,
+  detailClassName,
+  detailSide = "bottom",
 }: DayCellProps) {
   const visible = events.slice(0, Math.max(0, maxVisible - holidays.length));
   const hidden = events.length - visible.length;
@@ -81,7 +86,11 @@ export function DayCell({
         >
           {content}
         </PopoverTrigger>
-        <PopoverContent align="center" className="shadow-bar w-72">
+        <PopoverContent
+          align="center"
+          side={detailSide}
+          className={cn("shadow-bar w-72", detailClassName)}
+        >
           {detail}
         </PopoverContent>
       </Popover>

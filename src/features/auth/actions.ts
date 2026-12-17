@@ -1,10 +1,12 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getRoleHomePath } from "./role-home";
 import { findSampleAccountRole } from "./sample-accounts";
 import { CREDENTIAL_ERROR_MESSAGE, type SignInState, signInSchema } from "./schema";
+import { LOGIN_PATH, REMEMBER_MAX_AGE_SECONDS, SESSION_COOKIE } from "./session";
 
 /** Masuk dengan email kerja dan password (B-01), lalu arahkan sesuai role (B-02). */
 export async function signInAction(
@@ -29,5 +31,18 @@ export async function signInAction(
   if (!role) {
     return { email: parsed.data.email, fieldErrors: {}, formError: CREDENTIAL_ERROR_MESSAGE };
   }
+  (await cookies()).set(SESSION_COOKIE, role, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    ...(parsed.data.remember ? { maxAge: REMEMBER_MAX_AGE_SECONDS } : {}),
+  });
   redirect(getRoleHomePath(role));
+}
+
+/** Keluar: hapus sesi lalu kembali ke halaman login. */
+export async function signOutAction(): Promise<void> {
+  (await cookies()).delete(SESSION_COOKIE);
+  redirect(LOGIN_PATH);
 }

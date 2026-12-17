@@ -70,6 +70,15 @@ export function formatDateRange(start: Date, end: Date): string {
   return `${formatShortDate(start)} – ${formatShortDate(end)}`;
 }
 
+/** Rentang tanpa tahun (baris orang di popover kalender, Figma 10b): "8 Dec", "16–18 Dec", "28 Nov – 2 Dec" */
+export function formatDayRange(start: Date, end: Date): string {
+  const sameMonth =
+    start.getFullYear() === end.getFullYear() && start.getMonth() === end.getMonth();
+  if (sameMonth && start.getDate() === end.getDate()) return formatDayMonth(start);
+  if (sameMonth) return `${start.getDate()}–${formatDayMonth(end)}`;
+  return `${formatDayMonth(start)} – ${formatDayMonth(end)}`;
+}
+
 /** "30 Nov 2026, 16:20" (jam 24) */
 export function formatDateTime(date: Date): string {
   const time = new Intl.DateTimeFormat(LOCALE, { hour: "2-digit", minute: "2-digit" }).format(date);

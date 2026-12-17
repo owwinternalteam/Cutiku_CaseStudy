@@ -56,12 +56,16 @@ function DropdownMenuRadioGroup(props: ComponentProps<typeof DropdownMenuPrimiti
   return <DropdownMenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />;
 }
 
-/** Item pilihan tunggal: yang terpilih diberi latar dan tanda centang di kanan. */
+/**
+ * Item pilihan tunggal: yang terpilih diberi latar dan tanda centang di kanan.
+ * `indicator={false}` kalau centangnya digambar sendiri di dalam isi item.
+ */
 function DropdownMenuRadioItem({
   className,
   children,
+  indicator = true,
   ...props
-}: ComponentProps<typeof DropdownMenuPrimitive.RadioItem>) {
+}: ComponentProps<typeof DropdownMenuPrimitive.RadioItem> & { indicator?: boolean }) {
   return (
     <DropdownMenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
@@ -72,9 +76,11 @@ function DropdownMenuRadioItem({
       {...props}
     >
       {children}
-      <DropdownMenuPrimitive.ItemIndicator>
-        <Check className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
-      </DropdownMenuPrimitive.ItemIndicator>
+      {indicator ? (
+        <DropdownMenuPrimitive.ItemIndicator>
+          <Check className="size-4 shrink-0" strokeWidth={2.5} aria-hidden />
+        </DropdownMenuPrimitive.ItemIndicator>
+      ) : null}
     </DropdownMenuPrimitive.RadioItem>
   );
 }

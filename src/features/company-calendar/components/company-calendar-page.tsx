@@ -23,7 +23,7 @@ import {
 } from "../company-calendar";
 import type { CompanyCalendar } from "../types";
 import { CalendarControls, type CompanyCalendarView } from "./calendar-controls";
-import { DayOutList } from "./day-out-list";
+import { DAY_POPOVER_CLASS, DayOutList } from "./day-out-list";
 import { type ExportFormat, ExportMenu } from "./export-menu";
 import { WeekView } from "./week-view";
 
@@ -44,10 +44,12 @@ function filterDefinitions(calendar: CompanyCalendar, team: string): FilterDefin
       key: "type",
       label: "Type",
       options: types.map(([value, label]) => ({ value, label, count: counts[value] })),
+      description: "Filters calendar events by type.",
     },
     {
       key: "team",
       label: "Team",
+      description: "Shows headcount per team.",
       options: [
         { value: "all", label: "All teams", count: calendar.employees.length },
         ...calendar.teams.map((name) => ({ value: name, label: name, count: headcount(name) })),
@@ -110,6 +112,7 @@ export function CompanyCalendarPage({ calendar, today }: CompanyCalendarPageProp
             setFilter({ type: (next.type ?? "all") as TypeFilter, team: next.team ?? "all" })
           }
           label="Calendar filters"
+          variant="solid"
         />
         <ExportMenu onExport={exportView} />
       </div>
@@ -120,6 +123,8 @@ export function CompanyCalendarPage({ calendar, today }: CompanyCalendarPageProp
           events={buildCalendarEvents(teamCalendar)}
           holidays={calendar.holidays}
           busyThreshold={1}
+          detailClassName={DAY_POPOVER_CLASS}
+          detailSide="right"
           renderDayDetail={(date) => (
             <DayOutList
               date={date}
