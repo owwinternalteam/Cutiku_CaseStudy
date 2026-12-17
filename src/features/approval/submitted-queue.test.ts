@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { SubmittedRequest } from "@/features/leave-request";
 import type { TeamCalendar } from "@/features/team-calendar";
 import { matches, DEFAULT_QUEUE_FILTER } from "./approval-queue";
-import { toApprovalRequest } from "./submitted-queue";
+import { toApprovalRequest, toCancellationApproval } from "./submitted-queue";
 
 const team: TeamCalendar = {
   teamName: "Marketing",
@@ -85,5 +85,38 @@ describe("pengajuan baru di antrian admin", () => {
     const ctx = { now: new Date(2026, 11, 17), overdueAfterDays: 3 };
     expect(matches(request, { ...DEFAULT_QUEUE_FILTER, type: "late" }, ctx)).toBe(true);
     expect(request.availableBalance).toBe(5.5);
+  });
+});
+
+describe("permintaan pembatalan di antrian admin", () => {
+  it("memakai alasan dan waktu permintaan pembatalan, saldo tidak ditahan lagi", () => {
+    const requestedAt = new Date(2026, 11, 17, 10, 0);
+    const request = toCancellationApproval(
+      {
+        ...base,
+        status: "cancellation_pending",
+        cancellation: { requestedAt, reason: "Plans changed" },
+      },
+      submitter,
+      team,
+    );
+    expect(request.kind).toBe("cancellation");
+    expect(request.employeeRequestId).toBe("req-new-1");
+    expect(request.reason).toBe("Plans changed");
+    expect(request.submittedAt).toBe(requestedAt);
+    expect(request.availableBalance).toBe(6);
+  });
+
+  it("alasan kosong diberi keterangan", () => {
+    const request = toCancellationApproval(
+      {
+        ...base,
+        status: "cancellation_pending",
+        cancellation: { requestedAt: new Date(), reason: "" },
+      },
+      submitter,
+      team,
+    );
+    expect(request.reason).toBe("No reason given.");
   });
 });
