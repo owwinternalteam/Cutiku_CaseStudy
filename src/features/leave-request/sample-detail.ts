@@ -1,5 +1,10 @@
 import { formatDateRange, formatDateTime, formatDays, formatShortDate } from "@/lib/format";
-import type { LeaveRequestDetail, LeaveRequestSummary, StatusStep } from "./types";
+import type {
+  CancellationRequest,
+  LeaveRequestDetail,
+  LeaveRequestSummary,
+  StatusStep,
+} from "./types";
 
 // DATA CONTOH untuk detail (Figma 06–06g). Dibuang begitu query Supabase jalan:
 // langkah status dan dampak saldo nanti datang dari database, bukan dirakit di sini.
@@ -7,7 +12,11 @@ import type { LeaveRequestDetail, LeaveRequestSummary, StatusStep } from "./type
 const HR_ADMIN = "HR Admin 01 (ADM-001)";
 const pending = { title: "Decided", detail: "Pending approval", state: "upcoming" } as const;
 
-function stepsFor(r: LeaveRequestSummary): StatusStep[] {
+function cancellationDetail({ requestedAt, reason }: CancellationRequest): string {
+  return reason ? `${formatDateTime(requestedAt)} · "${reason}"` : formatDateTime(requestedAt);
+}
+
+function stepsFor(r: LeaveRequestSummary, cancellation?: CancellationRequest): StatusStep[] {
   const submitted: StatusStep = {
     title: "Submitted",
     detail: `${formatDateTime(r.submittedAt)} · by you`,
@@ -49,7 +58,9 @@ function stepsFor(r: LeaveRequestSummary): StatusStep[] {
     cancellation_pending: [
       {
         title: "Request cancellation",
-        detail: '2 Dec 2026, 11:30 · "Family event postponed"',
+        detail: cancellation
+          ? cancellationDetail(cancellation)
+          : '2 Dec 2026, 11:30 · "Family event postponed"',
         state: "done",
       },
       { title: "Cancellation decision", detail: "Pending approval", state: "current" },
@@ -97,14 +108,17 @@ const NOTES: Record<string, Partial<LeaveRequestDetail>> = {
   },
 };
 
-export function buildSampleDetail(r: LeaveRequestSummary): LeaveRequestDetail {
+export function buildSampleDetail(
+  r: LeaveRequestSummary,
+  cancellation?: CancellationRequest,
+): LeaveRequestDetail {
   return {
     ...r,
     durationNote: r.days < 1 ? "half day" : "full day",
     reason: r.type === "annual" ? "Family event out of town" : "—",
     attachment: r.type === "sick" ? { name: "doctors-note.pdf", url: "#" } : null,
     hrNote: null,
-    steps: stepsFor(r),
+    steps: stepsFor(r, cancellation),
     balanceImpact: balanceFor(r),
     ...NOTES[r.id],
   };
