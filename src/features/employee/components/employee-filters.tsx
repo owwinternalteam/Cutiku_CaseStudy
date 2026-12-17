@@ -13,7 +13,10 @@ type EmployeeFiltersProps = {
   shown: number;
 };
 
-/** Cari nama/email, filter tim dan status (Figma 13, 13j, 13k), dan jumlah yang tampil. */
+/**
+ * Cari nama/email (hanya menyaring tabel ini, beda dengan pencarian global ⌘K di baris atas),
+ * filter tim dan status gaya solid (Figma 13, 13j, 13k), dan jumlah yang tampil.
+ */
 export function EmployeeFilters({
   value,
   onChange,
@@ -23,7 +26,7 @@ export function EmployeeFilters({
 }: EmployeeFiltersProps) {
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex flex-col gap-2.5 sm:flex-row">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <label className="rounded-control bg-surface-default text-body focus-within:ring-ring flex h-11 items-center gap-2 px-3 focus-within:ring-2 sm:w-60">
           <Search className="text-icon-secondary size-5" strokeWidth={2.25} aria-hidden />
           <input
@@ -37,6 +40,7 @@ export function EmployeeFilters({
         </label>
         <FilterBar
           label="Employee filters"
+          variant="solid"
           value={{ team: value.team, status: value.status }}
           onChange={(next) =>
             onChange({
@@ -49,6 +53,7 @@ export function EmployeeFilters({
             {
               key: "team",
               label: "Team",
+              description: 'Filters the "Team" column.',
               options: [
                 { value: "all", label: "All teams", count: statusCounts.all },
                 ...teams.map((team) => ({ value: team.name, label: team.name, count: team.count })),
@@ -57,8 +62,15 @@ export function EmployeeFilters({
             {
               key: "status",
               label: "Status",
+              description:
+                'Filters the "Status" column. Inactive = deactivated, can no longer sign in.',
               options: [
-                { value: "all", label: "Status: All", count: statusCounts.all },
+                {
+                  value: "all",
+                  label: "All statuses",
+                  chipLabel: "Status: All",
+                  count: statusCounts.all,
+                },
                 ...STATUSES.map((status) => ({
                   value: status,
                   label: STATUS_LABEL[status],

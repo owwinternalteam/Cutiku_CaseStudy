@@ -1,17 +1,23 @@
-import { Bell, Search } from "lucide-react";
+import { Bell } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { GlobalSearch } from "./global-search";
+import type { AppRole } from "./nav-items";
+import type { SearchGroup } from "./search-items";
 
 export type Crumb = { label: string; href?: string };
 
 type TopbarProps = {
   breadcrumbs: Crumb[];
+  role: AppRole;
+  /** Hasil pencarian global dari fitur (karyawan, pengajuan) */
+  searchGroups: SearchGroup[];
   /** Lonceng notifikasi dari fitur notifikasi. Tanpa ini, tampil lonceng statis */
   notifications?: ReactNode;
 };
 
-/** Baris atas: breadcrumb, kotak cari, dan notifikasi. */
-export function Topbar({ breadcrumbs, notifications }: TopbarProps) {
+/** Baris atas: breadcrumb, pencarian global (⌘K), dan notifikasi. */
+export function Topbar({ breadcrumbs, role, searchGroups, notifications }: TopbarProps) {
   return (
     <div className="flex items-center justify-between gap-4 px-5 py-3 lg:px-12">
       <nav aria-label="Breadcrumb" className="hidden sm:block">
@@ -34,16 +40,7 @@ export function Topbar({ breadcrumbs, notifications }: TopbarProps) {
         </ol>
       </nav>
       <div className="flex flex-1 items-center justify-end gap-3">
-        <label className="rounded-control bg-surface-default text-body text-text-placeholder flex h-10 w-full max-w-70 items-center gap-2 px-3">
-          <Search className="text-icon-secondary size-5" strokeWidth={2.25} aria-hidden />
-          <span className="sr-only">Cari</span>
-          <input
-            type="search"
-            placeholder="Search…"
-            className="text-text-primary placeholder:text-text-placeholder min-w-0 flex-1 bg-transparent outline-none"
-          />
-          <kbd className="text-caption hidden sm:inline">⌘K</kbd>
-        </label>
+        <GlobalSearch role={role} groups={searchGroups} />
         {notifications ?? (
           <button
             type="button"

@@ -1,6 +1,8 @@
 import { io } from "next/cache";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shared/app-shell";
+import { getApprovalQueue, requestSearchGroup } from "@/features/approval";
+import { employeeSearchGroup, getEmployeeDirectory } from "@/features/employee";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
 // Sementara: admin contoh dari Figma. Diganti user login begitu B-01 tersambung Supabase.
@@ -18,17 +20,22 @@ type AdminShellProps = {
   children: ReactNode;
 };
 
-/** AppShell admin dengan lonceng notifikasi (B-03). Bisa dipakai semua halaman admin. */
+/** AppShell admin dengan lonceng notifikasi (B-03) dan pencarian global. Bisa dipakai semua halaman admin. */
 export async function AdminShell({ breadcrumbs, badges, children }: AdminShellProps) {
   // Jam dibaca per request (lonceng menampilkan "1 hour ago"), bukan saat prerender
   await io();
-  const notifications = await getNotifications("admin");
+  const [notifications, directory, queue] = await Promise.all([
+    getNotifications("admin"),
+    getEmployeeDirectory(),
+    getApprovalQueue(),
+  ]);
   return (
     <AppShell
       role="admin"
       user={SAMPLE_ADMIN}
       breadcrumbs={breadcrumbs}
       badges={badges}
+      searchGroups={[employeeSearchGroup(directory), requestSearchGroup(queue)]}
       notifications={
         <NotificationBell role="admin" notifications={notifications} now={new Date()} />
       }

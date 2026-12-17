@@ -63,14 +63,21 @@ type ApprovalQueuePageProps = {
   data: ApprovalQueue;
   teams: string[];
   initialFilter: QueueFilter;
+  /** Dari `?request=` (pencarian global): kartu pengajuan ini yang terbuka */
+  selectedRequestId: string | null;
 };
 
 /**
  * Isi halaman antrian approval (A-02 s/d A-05, frame Figma 09–09u):
  * daftar menunggu, kartu detail, setujui/tolak, permintaan batal, filter dan urutan.
  */
-export function ApprovalQueuePage({ data, teams, initialFilter }: ApprovalQueuePageProps) {
-  const queue = useApprovalQueue(data, initialFilter);
+export function ApprovalQueuePage({
+  data,
+  teams,
+  initialFilter,
+  selectedRequestId,
+}: ApprovalQueuePageProps) {
+  const queue = useApprovalQueue(data, initialFilter, selectedRequestId);
   const empty = queue.requests.length === 0;
 
   return (
