@@ -39,7 +39,8 @@ export function EmployeeRow({
       role="row"
       className={cn(
         EMPLOYEE_GRID,
-        "border-border hover:bg-surface-muted relative border-b py-3.5 transition-colors duration-700 last:border-b-0",
+        // Saat di-hover, garis baris ini dan garis baris di atasnya ikut hilang
+        "border-border hover:bg-surface-muted relative border-b py-3.5 transition-colors duration-700 last:border-b-0 hover:border-transparent [&:has(+[role=row]:hover)]:border-transparent",
         highlighted && "bg-surface-info-soft",
       )}
     >
