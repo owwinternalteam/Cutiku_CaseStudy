@@ -2,7 +2,7 @@ import { UserRound, Wrench } from "lucide-react";
 import { PageHeader } from "@/components/shared/page-header";
 import { Panel } from "@/components/shared/panel";
 import { PersonAvatar } from "@/components/shared/person-avatar";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { formatShortDate } from "@/lib/format";
 import { signOutAction } from "../actions";
 import type { AccountProfile } from "../queries";
@@ -50,10 +50,11 @@ export function ProfilePage({ profile }: { profile: AccountProfile }) {
               ))}
             </dl>
           </Panel>
+          {/* Keluar dari sesi contoh (B-01): hapus cookie lalu kembali ke halaman masuk */}
           <form action={signOutAction}>
-            <button type="submit" className={buttonVariants({ variant: "danger" })}>
+            <Button type="submit" variant="danger" className="w-full">
               Sign out
-            </button>
+            </Button>
           </form>
         </div>
         <Panel title="Preferences" icon={Wrench} className="gap-5">

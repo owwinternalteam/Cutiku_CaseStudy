@@ -82,7 +82,7 @@ export function ApprovalHistoryPage({ data, teams }: ApprovalHistoryPageProps) {
         teams={teams}
         value={filter}
         onChange={setFilter}
-        ctx={{ now: data.now, overdueAfterDays: 0 }}
+        ctx={{ now: data.now, overdueAfterWorkdays: 0, holidays: [] }}
         statusFilter={decisionFilter(data.decisions)}
         sortFilter={SORT_FILTER}
       />

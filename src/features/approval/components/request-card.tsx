@@ -7,8 +7,18 @@ import { ImpactBoxes } from "./impact-boxes";
 
 const JOINED = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
 
-const STATUS_TONE = { approved: "approved", completed: "completed", rejected: "overdue" } as const;
-const STATUS_LABEL = { approved: "Approved", completed: "Completed", rejected: "Rejected" };
+const STATUS_TONE = {
+  pending: "pending",
+  approved: "approved",
+  completed: "completed",
+  rejected: "overdue",
+} as const;
+const STATUS_LABEL = {
+  pending: "Pending",
+  approved: "Approved",
+  completed: "Completed",
+  rejected: "Rejected",
+};
 
 type RequestCardProps = {
   request: ApprovalRequest;
@@ -56,6 +66,9 @@ export function RequestCard({
         <div className="flex flex-col gap-1">
           <p className="text-caption text-text-secondary">Reason</p>
           <p className="text-body text-text-primary">{request.reason}</p>
+          {request.attachmentName ? (
+            <p className="text-caption text-text-secondary">Attachment: {request.attachmentName}</p>
+          ) : null}
         </div>
         <div className="flex flex-col gap-2">
           <p className="text-caption text-text-secondary">

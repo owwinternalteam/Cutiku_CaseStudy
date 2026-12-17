@@ -11,15 +11,35 @@ type ReasonFieldProps = {
   onChange: (value: string) => void;
   /** Pesan merah di bawah kolom. Kosong = tidak ada error */
   error?: string;
+  /** outline: kotak putih bergaris (dialog). filled: kotak abu besar di form pengajuan (Figma 04) */
+  variant?: "outline" | "filled";
+};
+
+const BOX_CLASS = {
+  outline: "bg-card h-24 rounded-sm border p-3",
+  filled: "bg-surface-control rounded-control h-28 border border-transparent px-4 py-3.5",
 };
 
 /** Kolom alasan/catatan di dialog konfirmasi (setujui, tolak, minta pembatalan). */
-export function ReasonField({ label, placeholder, value, onChange, error }: ReasonFieldProps) {
+export function ReasonField({
+  label,
+  placeholder,
+  value,
+  onChange,
+  error,
+  variant = "outline",
+}: ReasonFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-caption text-text-primary">
+      <label
+        htmlFor={id}
+        className={cn(
+          "text-caption",
+          variant === "filled" ? "text-text-secondary" : "text-text-primary",
+        )}
+      >
         {label}
       </label>
       <textarea
@@ -30,8 +50,11 @@ export function ReasonField({ label, placeholder, value, onChange, error }: Reas
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          "bg-card text-body text-text-primary placeholder:text-text-placeholder h-24 resize-none rounded-sm border p-3 outline-none",
-          error ? "border-destructive" : "border-border focus:border-ring",
+          "text-body text-text-primary placeholder:text-text-placeholder resize-none outline-none",
+          BOX_CLASS[variant],
+          error && "border-destructive",
+          !error &&
+            (variant === "filled" ? "focus:border-ring" : "border-border focus:border-ring"),
         )}
       />
       {error ? (

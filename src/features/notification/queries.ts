@@ -72,13 +72,6 @@ function adminSample(): Omit<AppNotification, "read">[] {
       href: "/admin/antrian",
     },
     {
-      id: "a-3",
-      kind: "approval_reminder",
-      message: "2 requests have been waiting more than 2 workdays.",
-      createdAt: minutesAgo(300),
-      href: "/admin/antrian",
-    },
-    {
       id: "a-4",
       kind: "request_submitted",
       message: "Rina Anggraini requested annual leave 17–18 Dec 2026 (2 days).",
@@ -99,12 +92,34 @@ const SAMPLE: Record<AppRole, () => Omit<AppNotification, "read">[]> = {
   admin: adminSample,
 };
 
+// Notifikasi baru dari aksi di aplikasi (keputusan admin), disimpan di memori server
+const CREATED: { role: AppRole; notification: Omit<AppNotification, "read"> }[] = [];
+
+function allFor(role: AppRole): Omit<AppNotification, "read">[] {
+  const created = CREATED.filter((entry) => entry.role === role).map((entry) => entry.notification);
+  return [...created, ...SAMPLE[role]()];
+}
+
 /** Notifikasi user yang login (karyawan atau admin), terbaru dulu. */
 export async function getNotifications(role: AppRole): Promise<AppNotification[]> {
-  return SAMPLE[role]().map((n) => ({ ...n, read: readIds.has(n.id) }));
+  return allFor(role).map((n) => ({ ...n, read: readIds.has(n.id) }));
+}
+
+/**
+ * Kirim notifikasi in-app ke satu role (B-03), misalnya hasil keputusan admin ke karyawan.
+ * Sementara ke memori server; nanti INSERT ke tabel `notifications` untuk user tujuan.
+ */
+export async function createNotification(
+  role: AppRole,
+  notification: Pick<AppNotification, "kind" | "message" | "href">,
+): Promise<void> {
+  CREATED.unshift({
+    role,
+    notification: { ...notification, id: `new-${CREATED.length + 1}`, createdAt: new Date() },
+  });
 }
 
 /** Tandai semua sudah dibaca (contoh). Dipanggil dari server action. */
 export async function markAllNotificationsRead(role: AppRole): Promise<void> {
-  for (const n of SAMPLE[role]()) readIds.add(n.id);
+  for (const n of allFor(role)) readIds.add(n.id);
 }

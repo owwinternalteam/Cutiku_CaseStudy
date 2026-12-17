@@ -11,6 +11,8 @@ type MonthPickerProps = {
   month: Date;
   today: Date;
   onChange: (month: Date) => void;
+  /** Lebar tetap tombol judul, supaya panah di kiri-kanannya tidak bergeser saat label berganti */
+  className?: string;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -19,7 +21,7 @@ const YEAR_BUTTON =
   "hover:bg-surface-control text-icon-primary flex size-8 items-center justify-center rounded-full";
 
 /** Klik judul bulan untuk lompat ke bulan dan tahun lain (Figma 10h). */
-export function MonthPicker({ label, month, today, onChange }: MonthPickerProps) {
+export function MonthPicker({ label, month, today, onChange, className }: MonthPickerProps) {
   const [open, setOpen] = useState(false);
   const [year, setYear] = useState(month.getFullYear());
 
@@ -36,7 +38,12 @@ export function MonthPicker({ label, month, today, onChange }: MonthPickerProps)
         if (next) setYear(month.getFullYear());
       }}
     >
-      <PopoverTrigger className="text-body-lg text-text-primary hover:bg-surface-control rounded-md px-2 py-1 whitespace-nowrap">
+      <PopoverTrigger
+        className={cn(
+          "text-body-lg text-text-primary hover:bg-surface-control truncate rounded-md px-2 py-1 text-center whitespace-nowrap tabular-nums",
+          className,
+        )}
+      >
         {label}
       </PopoverTrigger>
       <PopoverContent align="center" className="flex w-72 flex-col gap-3">

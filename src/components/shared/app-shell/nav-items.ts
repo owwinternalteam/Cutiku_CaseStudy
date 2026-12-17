@@ -1,5 +1,4 @@
 import {
-  Bell,
   CalendarCheck,
   CalendarDays,
   ClipboardList,
@@ -79,10 +78,9 @@ const EMPLOYEE_NAV: NavSection[] = [
   {
     items: [
       { label: "Home", icon: LayoutGrid, href: "/" },
-      { label: "Request leave", icon: ClipboardList, soon: true },
+      { label: "Request leave", icon: ClipboardList, href: "/pengajuan/baru" },
       { label: "History", icon: History, href: "/riwayat" },
       { label: "Team calendar", icon: CalendarDays, href: "/kalender" },
-      { label: "Notifications", icon: Bell, href: "/notifikasi" },
     ],
   },
 ];

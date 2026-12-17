@@ -10,6 +10,8 @@ import {
   matches,
   queueSummary,
   requestSummary,
+  workdaysLabel,
+  type OverdueContext,
   type QueueFilter,
 } from "../approval-queue";
 import type { ApprovalQueue, ApprovalRequest } from "../types";
@@ -34,11 +36,8 @@ const SORT_FILTER: FilterDefinition = {
 };
 
 /** Filter status antrian dengan jumlah per pilihan (Figma 09u) */
-function statusFilter(
-  requests: ApprovalRequest[],
-  ctx: { now: Date; overdueAfterDays: number },
-): FilterDefinition {
-  const days = ctx.overdueAfterDays;
+function statusFilter(requests: ApprovalRequest[], ctx: OverdueContext): FilterDefinition {
+  const limit = workdaysLabel(ctx.overdueAfterWorkdays);
   const option = (value: QueueFilter["status"], label: string, chipLabel: string) => ({
     value,
     label,
@@ -52,8 +51,8 @@ function statusFilter(
     description: "Filters by queue urgency.",
     options: [
       option("all", "All pending", "Status: All"),
-      option("waiting", `Waiting ≤ ${days} days`, `Status: Waiting ≤ ${days}d`),
-      option("overdue", `Waiting > ${days} days`, `Status: Waiting > ${days}d`),
+      option("waiting", `Waiting ≤ ${limit}`, `Status: Waiting ≤ ${limit}`),
+      option("overdue", `Waiting > ${limit}`, `Status: Waiting > ${limit}`),
       option("cancellation", "Cancellation requests", "Status: Cancellation"),
     ],
   };
@@ -128,9 +127,9 @@ export function ApprovalQueuePage({
                 footer={
                   <RequestDecision
                     request={queue.selected}
-                    onDecide={(decision) =>
-                      queue.selected && queue.decide(queue.selected, decision)
-                    }
+                    onDecide={async (decision, note) => {
+                      if (queue.selected) await queue.decide(queue.selected, decision, note);
+                    }}
                   />
                 }
               />

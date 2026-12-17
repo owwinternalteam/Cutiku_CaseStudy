@@ -1,16 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { DEMO_SESSION_COOKIE } from "@/lib/demo-session";
+import { getAccessRedirect, parseSessionRole, SESSION_COOKIE } from "@/features/auth";
 
-/**
- * Pengunjung yang membuka "/" tanpa pernah masuk diarahkan ke halaman masuk dulu (B-01).
- * Halaman lain sengaja tidak dijaga selama database belum ada, jadi masih bisa dibuka lewat URL.
- * Diganti pengecekan sesi Supabase begitu Auth tersambung.
- */
+/** Penjaga halaman (B-02): belum masuk ke login, role yang salah ke beranda role-nya. */
 export function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname !== "/" || request.cookies.has(DEMO_SESSION_COOKIE)) {
-    return NextResponse.next();
-  }
-  return NextResponse.redirect(new URL("/login", request.url));
+  const role = parseSessionRole(request.cookies.get(SESSION_COOKIE)?.value);
+  const target = getAccessRedirect(request.nextUrl.pathname, role);
+  return target ? NextResponse.redirect(new URL(target, request.url)) : NextResponse.next();
 }
 
-export const config = { matcher: "/" };
+export const config = {
+  // Lewati aset Next dan file statis (logo, avatar contoh) supaya halaman login tetap tampil
+  matcher: ["/((?!_next/static|_next/image|.*\\..*).*)"],
+};

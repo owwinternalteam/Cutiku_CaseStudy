@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, addMonths, getMonthGrid, isBeforeDay, toDateKey } from "./calendar";
+import { addDays, addMonths, addWorkdays, getMonthGrid, isBeforeDay, toDateKey } from "./calendar";
 
 const days = (week: (Date | null)[] | undefined) => week?.map((d) => d?.getDate() ?? null);
 
@@ -34,5 +34,13 @@ describe("calendar", () => {
     const grid = getMonthGrid(2027, 1);
     expect(days(grid[0])).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(grid).toHaveLength(4);
+  });
+
+  it("hari kerja ke-n melewati akhir pekan dan hari libur", () => {
+    const key = (date: Date) => toDateKey(date);
+    expect(key(addWorkdays(new Date(2026, 11, 16), 3))).toBe("2026-12-18");
+    expect(key(addWorkdays(new Date(2026, 11, 18), 2))).toBe("2026-12-21");
+    const holidays = [new Date(2026, 11, 24), new Date(2026, 11, 25)];
+    expect(key(addWorkdays(new Date(2026, 11, 23), 2, holidays))).toBe("2026-12-28");
   });
 });

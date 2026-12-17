@@ -13,10 +13,7 @@ export default async function ApprovalQueueRoute({ searchParams }: PageProps<"/a
     searchParams,
   ]);
   return (
-    <AdminShell
-      breadcrumbs={[{ label: "Time off" }, { label: "Approvals" }]}
-      badges={{ "/admin/antrian": data.requests.length }}
-    >
+    <AdminShell breadcrumbs={[{ label: "Time off" }, { label: "Approvals" }]}>
       <ApprovalQueuePage
         data={data}
         teams={directory.teams}

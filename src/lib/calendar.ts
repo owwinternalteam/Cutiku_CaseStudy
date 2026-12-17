@@ -35,3 +35,30 @@ export function getMonthGrid(year: number, month: number): (Date | null)[][] {
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
   return weeks;
 }
+
+/** Jumlah hari kerja dari `start` sampai `end` (termasuk): tanpa Sabtu, Minggu, dan hari libur */
+export function countWorkdays(start: Date, end: Date, holidays: Date[] = []): number {
+  const off = new Set(holidays.map(toDateKey));
+  let count = 0;
+  for (let day = start; !isBeforeDay(end, day); day = addDays(day, 1)) {
+    const weekend = day.getDay() === 0 || day.getDay() === 6;
+    if (!weekend && !off.has(toDateKey(day))) count += 1;
+  }
+  return count;
+}
+
+/**
+ * Hari kerja ke-`count` mulai dari `start` (start ikut dihitung kalau hari kerja).
+ * Contoh: Rabu 16 Des 2026, 3 hari kerja → Jumat 18 Des.
+ */
+export function addWorkdays(start: Date, count: number, holidays: Date[] = []): Date {
+  const off = new Set(holidays.map(toDateKey));
+  let day = start;
+  let counted = 0;
+  for (;;) {
+    const weekend = day.getDay() === 0 || day.getDay() === 6;
+    if (!weekend && !off.has(toDateKey(day))) counted += 1;
+    if (counted >= count) return day;
+    day = addDays(day, 1);
+  }
+}

@@ -44,3 +44,14 @@ export type LeaveRequestDetail = LeaveRequestSummary & {
 
 /** Permintaan pembatalan yang dikirim karyawan untuk cuti yang sudah disetujui (K-08). */
 export type CancellationRequest = { requestedAt: Date; reason: string };
+
+/** Pengajuan baru dari form (K-03) dengan isian yang perlu dilihat admin di kartu approval */
+export type SubmittedRequest = LeaveRequestSummary & {
+  reason: string;
+  /** "Own marriage (3 days)" untuk cuti khusus, "Arrives 10:00" untuk izin telat */
+  typeDetail: string | null;
+  attachmentName: string | null;
+};
+
+/** Permintaan pembatalan yang menunggu keputusan HR, untuk antrian admin (A-02) */
+export type PendingCancellation = LeaveRequestSummary & { cancellation: CancellationRequest };

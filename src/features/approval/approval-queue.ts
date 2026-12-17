@@ -1,7 +1,7 @@
-import { addDays } from "@/lib/calendar";
+import { addDays, countWorkdays } from "@/lib/calendar";
 import type { DateRange } from "@/components/shared/range-filter-chip";
 import { formatDateRange, formatDays } from "@/lib/format";
-import { ABSENCE_KIND_LABEL } from "./constants";
+import { REQUEST_TYPE_LABEL } from "@/features/leave-request";
 import type { ApprovalRequest, RequestType } from "./types";
 
 const DAY_MS = 86_400_000;
@@ -13,8 +13,31 @@ export function waitingDays(request: ApprovalRequest, now: Date): number {
   return Math.round((dateOnly(now).getTime() - dateOnly(request.submittedAt).getTime()) / DAY_MS);
 }
 
-export function isOverdue(request: ApprovalRequest, now: Date, overdueAfterDays: number) {
-  return waitingDays(request, now) > overdueAfterDays;
+/** Batas lama menunggu dari kebijakan admin (A-05), dalam hari kerja */
+export type OverdueContext = { now: Date; overdueAfterWorkdays: number; holidays: Date[] };
+
+/** Hari kerja yang sudah lewat sejak diajukan (Senin → Rabu = 2), tanpa akhir pekan dan hari libur */
+export function waitingWorkdays(request: ApprovalRequest, now: Date, holidays: Date[]): number {
+  return countWorkdays(addDays(dateOnly(request.submittedAt), 1), dateOnly(now), holidays);
+}
+
+export function isOverdue(request: ApprovalRequest, ctx: OverdueContext) {
+  return waitingWorkdays(request, ctx.now, ctx.holidays) > ctx.overdueAfterWorkdays;
+}
+
+/** "1 workday", "2 workdays" */
+export const workdaysLabel = (n: number) => `${n} ${n === 1 ? "workday" : "workdays"}`;
+
+/** "1 request has been waiting more than 2 workdays." / "2 requests have been …" */
+export function overdueMessage(count: number, overdueAfterWorkdays: number): string {
+  const who = count === 1 ? "1 request has been" : `${count} requests have been`;
+  return `${who} waiting more than ${workdaysLabel(overdueAfterWorkdays)}.`;
+}
+
+/** Teks pengingat admin (A-05, PRD "Admin: menunggu lama"), null kalau tidak ada yang lewat batas */
+export function overdueReminder(requests: ApprovalRequest[], ctx: OverdueContext): string | null {
+  const overdue = requests.filter((r) => isOverdue(r, ctx)).length;
+  return overdue === 0 ? null : overdueMessage(overdue, ctx.overdueAfterWorkdays);
 }
 
 /** "1 hour ago", "3 days ago" */
@@ -28,12 +51,22 @@ export function submittedAgo(request: ApprovalRequest, now: Date): string {
 
 /** "Annual leave · 17–18 Dec 2026 · 2 days" (baris kecil di kartu antrian) */
 export function requestSummary(request: ApprovalRequest): string {
-  return `${ABSENCE_KIND_LABEL[request.type]} · ${formatDateRange(request.start, request.end)} · ${formatDays(request.days)}`;
+  return `${REQUEST_TYPE_LABEL[request.type]} · ${formatDateRange(request.start, request.end)} · ${formatDays(request.days)}`;
 }
 
 /** Jenis yang memotong saldo tahunan */
 export function deductsAnnual(type: RequestType): boolean {
-  return type === "annual" || type === "late";
+  return type === "annual" || isPermit(type);
+}
+
+/** Izin telat atau pulang cepat (dihitung 0,5 hari) */
+export function isPermit(type: RequestType): boolean {
+  return type === "late" || type === "early_leave";
+}
+
+/** Filter "Late arrival" juga memuat izin pulang cepat */
+function matchesType(type: RequestType, filterType: RequestType): boolean {
+  return type === filterType || (filterType === "late" && isPermit(type));
 }
 
 /**
@@ -65,8 +98,6 @@ export const DEFAULT_QUEUE_FILTER: QueueFilter = {
   status: "all",
   sort: "nearest_start",
 };
-
-type Context = { now: Date; overdueAfterDays: number };
 
 /** Teks chip tanggal: "Any date", "This week", "Next 30 days", atau rentang bebas */
 export const DATE_LABEL: Record<Exclude<QueueFilter["date"], "custom">, string> = {
@@ -104,20 +135,28 @@ function matchesDate(request: ApprovalRequest, filter: QueueFilter, now: Date) {
   return dateOnly(request.start) <= window.end && dateOnly(request.end) >= dateOnly(window.start);
 }
 
-function matchesStatus(request: ApprovalRequest, status: QueueFilter["status"], ctx: Context) {
+function matchesStatus(
+  request: ApprovalRequest,
+  status: QueueFilter["status"],
+  ctx: OverdueContext,
+) {
   if (status === "cancellation") return request.kind === "cancellation";
-  if (status === "overdue") return isOverdue(request, ctx.now, ctx.overdueAfterDays);
-  if (status === "waiting") return !isOverdue(request, ctx.now, ctx.overdueAfterDays);
+  if (status === "overdue") return isOverdue(request, ctx);
+  if (status === "waiting") return !isOverdue(request, ctx);
   return true;
 }
 
 /** Cocok dengan satu filter tertentu (dipakai juga untuk angka di menu filter) */
-export function matches(request: ApprovalRequest, filter: QueueFilter, ctx: Context): boolean {
+export function matches(
+  request: ApprovalRequest,
+  filter: QueueFilter,
+  ctx: OverdueContext,
+): boolean {
   const typeOk =
     filter.type === "all" ||
     (filter.type === "cancellation"
       ? request.kind === "cancellation"
-      : request.kind === "request" && request.type === filter.type);
+      : request.kind === "request" && matchesType(request.type, filter.type));
   return (
     typeOk &&
     (filter.team === "all" || request.employee.team === filter.team) &&
@@ -136,18 +175,18 @@ const SORTERS: Record<QueueFilter["sort"], (a: ApprovalRequest, b: ApprovalReque
 export function filterQueue(
   requests: ApprovalRequest[],
   filter: QueueFilter,
-  ctx: Context,
+  ctx: OverdueContext,
 ): ApprovalRequest[] {
   return requests.filter((request) => matches(request, filter, ctx)).sort(SORTERS[filter.sort]);
 }
 
-/** "4 requests awaiting decision · 1 waiting more than 3 days" */
-export function queueSummary(requests: ApprovalRequest[], ctx: Context): string {
-  const overdue = requests.filter((r) => isOverdue(r, ctx.now, ctx.overdueAfterDays)).length;
+/** "4 requests awaiting decision · 2 waiting more than 2 workdays" */
+export function queueSummary(requests: ApprovalRequest[], ctx: OverdueContext): string {
+  const overdue = requests.filter((r) => isOverdue(r, ctx)).length;
   const head = `${requests.length} ${requests.length === 1 ? "request" : "requests"} awaiting decision`;
   return overdue === 0
     ? head
-    : `${head} · ${overdue} waiting more than ${ctx.overdueAfterDays} days`;
+    : `${head} · ${overdue} waiting more than ${workdaysLabel(ctx.overdueAfterWorkdays)}`;
 }
 
 /** Filter awal dari URL, misalnya "/admin/antrian?filter=overdue" dari panel Overview */
