@@ -3,77 +3,33 @@ import {
   getPendingSubmissions,
   getRequestHistory,
 } from "@/features/leave-request";
+import { getCompanyCalendar } from "@/features/company-calendar";
 import { getHolidayCalendar, getLeavePolicy } from "@/features/policy";
 import { getTeamCalendar } from "@/features/team-calendar";
 import { SAMPLE_HISTORY } from "./sample-history";
 import { RINA, RINA_CONTEXT, SAMPLE_QUEUE } from "./sample-queue";
 import { toApprovalRequest, toCancellationApproval } from "./submitted-queue";
+import { absenteesOn } from "./out-today";
 import { summarizeQueue } from "./today-queue";
 import type { ApprovalHistory, ApprovalQueue, ApprovalRequest, TodayOverview } from "./types";
 
 /**
  * Data dashboard admin hari ini (A-01). Angka antrian dan "Next in queue" dihitung dari antrian
- * approval; yang off hari ini dan kehadiran minggu ini masih DATA CONTOH. Nanti query Supabase.
+ * approval, yang off hari ini dari kalender perusahaan (A-06). Kehadiran minggu ini masih DATA CONTOH.
+ * Nanti query Supabase, bentuk datanya tetap.
  */
 export async function getTodayOverview(): Promise<TodayOverview> {
-  const queue = await getApprovalQueue();
+  const today = new Date(2026, 11, 3);
+  const [queue, calendar] = await Promise.all([getApprovalQueue(), getCompanyCalendar()]);
   const { counts, nextInQueue } = summarizeQueue(queue);
+  const absentees = absenteesOn(calendar, today);
   return {
-    today: new Date(2026, 11, 3),
+    today,
     teamSize: 42,
     overdueAfterWorkdays: queue.overdueAfterWorkdays,
-    counts: { ...counts, outOfOffice: 6 },
+    counts: { ...counts, outOfOffice: absentees.length },
+    absentees,
     nextInQueue,
-    absentees: [
-      {
-        id: "1",
-        name: "Bagus Santoso",
-        department: "Marketing",
-        avatarSrc: "/sample/avatars/bagus-santoso.png",
-        kind: "annual",
-        note: "until 4 Dec 2026",
-      },
-      {
-        id: "2",
-        name: "Eka Putri",
-        department: "Finance",
-        avatarSrc: "/sample/avatars/eka-putri.png",
-        kind: "sick",
-        note: "Today",
-      },
-      {
-        id: "3",
-        name: "Joko Susilo",
-        department: "Engineering",
-        avatarSrc: "/sample/avatars/joko-susilo.png",
-        kind: "annual",
-        note: "until 7 Dec 2026",
-      },
-      {
-        id: "4",
-        name: "Andi Wijaya",
-        department: "Marketing",
-        avatarSrc: "/sample/avatars/andi-wijaya.png",
-        kind: "late",
-        note: "Arrives 10:00",
-      },
-      {
-        id: "5",
-        name: "Citra Lestari",
-        department: "Marketing",
-        avatarSrc: "/sample/avatars/citra-lestari.png",
-        kind: "wfh",
-        note: "Today",
-      },
-      {
-        id: "6",
-        name: "Lukman Hakim",
-        department: "Engineering",
-        avatarSrc: "/sample/avatars/lukman-hakim.png",
-        kind: "wfh",
-        note: "Today",
-      },
-    ],
     attendanceWeek: [
       { day: "mon", label: "M", percent: 67, tone: "late" },
       { day: "tue", label: "T", percent: 100, tone: "present" },
