@@ -1,6 +1,10 @@
 "use client";
 
-import { FilterBar, type FilterDefinition } from "@/components/shared/filter-bar";
+import {
+  FilterChip,
+  ResetFilterButton,
+  type FilterDefinition,
+} from "@/components/shared/filter-bar";
 import { RangeFilterChip } from "@/components/shared/range-filter-chip";
 import {
   DATE_LABEL,
@@ -31,7 +35,7 @@ type RequestFiltersProps<F extends BaseRequestFilter> = {
   sortFilter: FilterDefinition;
 };
 
-/** Baris filter antrian dan riwayat approval (Figma 09f–09u, 14b, 14d). */
+/** Baris filter antrian dan riwayat approval, gaya solid: Type, Team, Date, Status, Sort (Figma 09f–09u, 14b, 14d). */
 export function RequestFilters<F extends BaseRequestFilter>({
   requests,
   teams,
@@ -51,34 +55,45 @@ export function RequestFilters<F extends BaseRequestFilter>({
   const statusValue = String((value as Record<string, unknown>)[statusFilter.key] ?? "all");
   const update = (next: Record<string, string>) => onChange({ ...value, ...next });
 
-  const filters: FilterDefinition[] = [
-    {
-      key: "type",
-      label: "Type",
-      options: [
-        option("type", "all", "All types"),
-        ...TYPE_ORDER.map((type) => option("type", type, ABSENCE_KIND_LABEL[type])),
-        option("type", "cancellation", "Cancellation requests"),
-      ],
-    },
-    {
-      key: "team",
-      label: "Team",
-      options: [option("team", "all", "All teams"), ...teams.map((t) => option("team", t, t))],
-    },
-    statusFilter,
-  ];
+  const typeFilter: FilterDefinition = {
+    key: "type",
+    label: "Type",
+    description: "Filters by leave or permit type.",
+    options: [
+      option("type", "all", "All types"),
+      ...TYPE_ORDER.map((type) => option("type", type, ABSENCE_KIND_LABEL[type])),
+      {
+        ...option("type", "cancellation", "Cancellation requests"),
+        chipLabel: "Type: Cancellation",
+      },
+    ],
+  };
+  const teamFilter: FilterDefinition = {
+    key: "team",
+    label: "Team",
+    description: "Filters by employee team.",
+    options: [option("team", "all", "All teams"), ...teams.map((t) => option("team", t, t))],
+  };
+  // Urutan tidak dihitung sebagai filter: reset mempertahankan urutan yang dipilih
+  const filtered =
+    value.type !== "all" || value.team !== "all" || statusValue !== "all" || value.date !== "any";
+  const chip = (filter: FilterDefinition, current: string) => (
+    <FilterChip
+      key={filter.key}
+      variant="solid"
+      filter={filter}
+      value={current}
+      onChange={(next) => update({ [filter.key]: next })}
+    />
+  );
 
   return (
-    <div className="flex flex-col gap-2.5 lg:flex-row lg:flex-wrap">
-      <FilterBar
-        label="Filters"
-        filters={filters}
-        value={{ type: value.type, team: value.team, [statusFilter.key]: statusValue }}
-        onChange={update}
-      />
+    <div role="group" aria-label="Filters" className="flex flex-wrap items-center gap-2">
+      {chip(typeFilter, value.type)}
+      {chip(teamFilter, value.team)}
       <RangeFilterChip
         name="Date"
+        description="Filters by requested leave dates."
         label={dateFilterLabel(value)}
         options={(["any", "this_week", "next_30"] as const).map((date) =>
           option("date", date, DATE_LABEL[date]),
@@ -88,12 +103,16 @@ export function RequestFilters<F extends BaseRequestFilter>({
         range={value.range ?? { start: ctx.now, end: ctx.now }}
         onApplyRange={(range) => onChange({ ...value, date: "custom", range })}
       />
-      <FilterBar
-        label="Sort"
-        filters={[sortFilter]}
-        value={{ sort: value.sort }}
-        onChange={update}
-      />
+      {chip(statusFilter, statusValue)}
+      {chip(sortFilter, value.sort)}
+      {filtered ? (
+        <ResetFilterButton
+          variant="solid"
+          onClick={() =>
+            update({ type: "all", team: "all", date: "any", [statusFilter.key]: "all" })
+          }
+        />
+      ) : null}
     </div>
   );
 }

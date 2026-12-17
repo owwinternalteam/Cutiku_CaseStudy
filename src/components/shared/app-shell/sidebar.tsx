@@ -21,7 +21,6 @@ type SidebarProps = {
   badges?: Partial<Record<string, number>>;
   user: ShellUser;
   homeHref: string;
-  signOutAction?: () => Promise<void>;
 };
 
 function Logo({ href }: { href: string }) {
@@ -37,7 +36,7 @@ function Logo({ href }: { href: string }) {
 }
 
 /** Menu samping. Desktop: selalu tampil. HP: buka-tutup lewat tombol menu. */
-export function Sidebar({ role, badges, user, homeHref, signOutAction }: SidebarProps) {
+export function Sidebar({ role, badges, user, homeHref }: SidebarProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const { collapsed: savedCollapsed, toggle } = useSidebarCollapsed();
@@ -114,7 +113,7 @@ export function Sidebar({ role, badges, user, homeHref, signOutAction }: Sidebar
             onNavigate={close}
           />
         </div>
-        <UserCard user={user} onNavigate={close} {...(signOutAction ? { signOutAction } : {})} />
+        <UserCard user={user} onNavigate={close} />
       </motion.aside>
     </MotionConfig>
   );

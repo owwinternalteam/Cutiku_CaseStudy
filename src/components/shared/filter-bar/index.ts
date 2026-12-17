@@ -1,3 +1,9 @@
-export { FilterBar } from "./filter-bar";
-export { CHIP_CLASS } from "./filter-chip";
+export { FilterBar, ResetFilterButton } from "./filter-bar";
+export { FilterChip } from "./filter-chip";
 export type { FilterDefinition } from "./filter-chip";
+export {
+  SOLID_MENU_CLASS,
+  SolidChevron,
+  SolidMenuDescription,
+  solidChipClass,
+} from "./solid-filter-chip";

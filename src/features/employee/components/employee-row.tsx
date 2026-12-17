@@ -37,11 +37,12 @@ export function EmployeeRow({
   return (
     <div
       role="row"
+      data-highlighted={highlighted || undefined}
       className={cn(
         EMPLOYEE_GRID,
-        // Saat di-hover, garis baris ini dan garis baris di atasnya ikut hilang
-        "border-border hover:bg-surface-muted relative border-b py-3.5 transition-colors duration-700 last:border-b-0 hover:border-transparent [&:has(+[role=row]:hover)]:border-transparent",
-        highlighted && "bg-surface-info-soft",
+        // Seperti PersonRow: saat di-hover baris abu-abu membulat, garisnya dan garis baris di atasnya hilang
+        "border-border hover:bg-surface-muted relative border-b py-3.5 transition-colors duration-200 last:border-b-0 hover:rounded-sm hover:border-transparent [&:has(+[data-highlighted])]:border-transparent [&:has(+[role=row]:hover)]:border-transparent",
+        highlighted && "bg-surface-info-soft rounded-sm border-transparent",
       )}
     >
       <span role="rowheader" className="flex min-w-0 items-center gap-3">

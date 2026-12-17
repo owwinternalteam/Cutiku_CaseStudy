@@ -1,11 +1,11 @@
 import { AdminShell } from "@/app/(admin)/admin-shell";
-import { getLeavePolicy, LeavePolicyPage } from "@/features/policy";
+import { LeavePolicyPage } from "@/features/policy";
 
-export default async function LeavePolicyRoute() {
-  const data = await getLeavePolicy();
+/** Jenis cuti & kebijakan (A-07). Datanya dari draf di layout `/admin/kebijakan`. */
+export default function LeavePolicyRoute() {
   return (
     <AdminShell breadcrumbs={[{ label: "Time off" }, { label: "Leave policy" }]}>
-      <LeavePolicyPage data={data} />
+      <LeavePolicyPage />
     </AdminShell>
   );
 }

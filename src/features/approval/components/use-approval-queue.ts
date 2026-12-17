@@ -1,8 +1,10 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import type { AdminDecision } from "@/domain/request-status";
 import { toast } from "@/lib/toast";
+import { useAdoptParam } from "@/lib/use-adopt-param";
 import { decideRequestAction } from "../actions";
 import { DEFAULT_QUEUE_FILTER, filterQueue, type QueueFilter } from "../approval-queue";
 import type { ApprovalQueue, ApprovalRequest } from "../types";
@@ -22,9 +24,14 @@ function decisionMessage(request: ApprovalRequest, decision: Decision): string {
 
 /**
  * Antrian approval beserta filter, pilihan aktif, dan keputusan setujui/tolak.
+ * `requestId` (dari `?request=`, pencarian global) membuka kartu itu dan mengosongkan filter.
  * Keputusan disimpan lewat `decideRequestAction`, lalu kartu dihapus dari daftar di browser.
  */
-export function useApprovalQueue(data: ApprovalQueue, initialFilter: QueueFilter) {
+export function useApprovalQueue(
+  data: ApprovalQueue,
+  initialFilter: QueueFilter,
+  requestId: string | null,
+) {
   const [requests, setRequests] = useState(data.requests);
   const [filter, setFilter] = useState(initialFilter);
   const ctx = {
@@ -33,7 +40,19 @@ export function useApprovalQueue(data: ApprovalQueue, initialFilter: QueueFilter
     holidays: data.holidays,
   };
   const visible = filterQueue(requests, filter, ctx);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState(requestId);
+  useAdoptParam(requestId, (id) => {
+    setSelectedId(id);
+    setFilter((current) => ({ ...DEFAULT_QUEUE_FILTER, sort: current.sort }));
+  });
+  const router = useRouter();
+  const pathname = usePathname();
+
+  /** Pilih kartu lain dan hapus ?request= supaya kartu itu bisa dibuka lagi dari pencarian global */
+  function select(id: string | null) {
+    setSelectedId(id);
+    if (requestId) router.replace(pathname, { scroll: false });
+  }
   // Tanpa pilihan (atau pilihan hilang karena filter), kartu pertama yang dibuka
   const selected = visible.find((r) => r.id === selectedId) ?? visible[0] ?? null;
 
@@ -47,7 +66,7 @@ export function useApprovalQueue(data: ApprovalQueue, initialFilter: QueueFilter
     const index = visible.findIndex((r) => r.id === request.id);
     const next = visible[index + 1] ?? visible[index - 1] ?? null;
     setRequests((current) => current.filter((r) => r.id !== request.id));
-    setSelectedId(next?.id ?? null);
+    select(next?.id ?? null);
     toast.success(decisionMessage(request, decision));
   }
 
@@ -58,7 +77,7 @@ export function useApprovalQueue(data: ApprovalQueue, initialFilter: QueueFilter
     filter,
     ctx,
     setFilter,
-    select: setSelectedId,
+    select,
     resetFilter: () => setFilter(DEFAULT_QUEUE_FILTER),
     decide,
   };

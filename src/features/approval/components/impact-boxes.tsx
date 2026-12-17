@@ -4,6 +4,7 @@ import { formatDays } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { balanceChange, deductsAnnual } from "../approval-queue";
 import type { ApprovalRequest } from "../types";
+import { getTeamCapacity } from "@/domain/team-capacity";
 
 const BOX = "border-border flex flex-1 flex-col gap-3 rounded-md border p-4";
 
@@ -47,8 +48,7 @@ function BalanceBox({ request, changed }: { request: ApprovalRequest; changed: b
 
 function TeammatesBox({ request, capacity }: { request: ApprovalRequest; capacity: number }) {
   const others = request.teammatesOff.length;
-  const off = others + 1;
-  const percent = Math.round((off / request.employee.teamSize) * 100);
+  const { off, percent, atLimit } = getTeamCapacity(others, request.employee.teamSize, capacity);
   return (
     <div className={BOX}>
       <h3 className="text-body text-text-primary">Teammates off on the same dates</h3>
@@ -80,7 +80,7 @@ function TeammatesBox({ request, capacity }: { request: ApprovalRequest; capacit
           <span
             className={cn(
               "block h-full rounded-full",
-              percent > capacity ? "bg-(image:--gradient-kind-late)" : "bg-status-approved",
+              atLimit ? "bg-(image:--gradient-kind-late)" : "bg-status-approved",
             )}
             style={{ width: `${Math.min(percent, 100)}%` }}
           />

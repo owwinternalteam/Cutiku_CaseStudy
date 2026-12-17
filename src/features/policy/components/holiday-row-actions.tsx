@@ -1,6 +1,6 @@
 "use client";
 
-import { MoreHorizontal } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Switch } from "@/components/ui/switch";
 import { formatDayMonth } from "@/lib/format";
@@ -59,7 +59,10 @@ function deleteDescription(holiday: Holiday, employeeCount: number): string {
   return `Deleting it makes ${day} a normal workday. Employee balances do not change.`;
 }
 
-/** Tombol "…" di ujung baris yang membuka konfirmasi hapus tanggal (Figma 12f). */
+/**
+ * Tombol hapus (ikon tempat sampah merah) di ujung baris, latar merah muda saat di-hover/fokus.
+ * Selalu lewat konfirmasi hapus tanggal (Figma 12f).
+ */
 export function DeleteHolidayButton({
   holiday,
   employeeCount,
@@ -72,9 +75,9 @@ export function DeleteHolidayButton({
         <button
           type="button"
           aria-label={`Delete ${day} · ${holiday.name}`}
-          className="bg-surface-muted text-icon-primary hover:bg-surface-divider focus-visible:ring-ring flex size-8 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="text-destructive hover:bg-surface-danger-tint focus-visible:bg-surface-danger-tint focus-visible:ring-ring flex size-8 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
-          <MoreHorizontal className="size-4" strokeWidth={2.25} aria-hidden />
+          <Trash2 className="size-4" strokeWidth={2.25} aria-hidden />
         </button>
       }
       title={`Delete ${day} · ${HOLIDAY_KIND_LABEL[holiday.kind]}?`}

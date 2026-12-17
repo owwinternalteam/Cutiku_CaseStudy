@@ -16,6 +16,33 @@ type FilterBarProps = {
   variant?: FilterVariant;
 };
 
+type ResetFilterButtonProps = {
+  onClick: () => void;
+  label?: string;
+  variant?: FilterVariant;
+};
+
+/** Tombol "Reset filter": chip bergaris (outline) atau teks saja (solid, Figma 09/10). */
+export function ResetFilterButton({
+  onClick,
+  label = "Reset filter",
+  variant = "outline",
+}: ResetFilterButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={
+        variant === "solid"
+          ? "text-body text-text-primary focus-visible:ring-ring shrink-0 rounded-xs px-2 whitespace-nowrap underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+          : cn(CHIP_CLASS, "px-4.5")
+      }
+    >
+      {label}
+    </button>
+  );
+}
+
 function defaultValueOf(filter: FilterDefinition) {
   return filter.options[0]?.value ?? "";
 }
@@ -51,17 +78,7 @@ export function FilterBar({
         />
       ))}
       {isFiltered ? (
-        <button
-          type="button"
-          onClick={reset}
-          className={
-            variant === "solid"
-              ? "text-body text-text-primary focus-visible:ring-ring shrink-0 rounded-xs px-2 whitespace-nowrap underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
-              : cn(CHIP_CLASS, "px-4.5")
-          }
-        >
-          {resetLabel}
-        </button>
+        <ResetFilterButton onClick={reset} label={resetLabel} variant={variant} />
       ) : null}
     </div>
   );

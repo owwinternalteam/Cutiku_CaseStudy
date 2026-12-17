@@ -26,7 +26,7 @@ function RequestButtons({ request, onDecide }: RequestDecisionProps) {
   return (
     <>
       <ConfirmDialog
-        trigger={<Button variant="outline">Reject</Button>}
+        trigger={<Button variant="danger">Reject</Button>}
         title={`Reject ${name}'s request?`}
         description={
           deductsAnnual(request.type)

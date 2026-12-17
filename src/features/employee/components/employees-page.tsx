@@ -1,11 +1,13 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { DataTable } from "@/components/shared/data-table";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { downloadCsv, toCsv } from "@/lib/csv";
 import { toast } from "@/lib/toast";
+import { useAdoptParam } from "@/lib/use-adopt-param";
 import {
   employeesCsv,
   employeeStatus,
@@ -23,17 +25,25 @@ import { useEmployeeDirectory } from "./use-employee-directory";
 const COLUMNS = ["Name", "Team", "Join date", "Leave left", "WFH allowance", "Status"];
 const ALL: EmployeeFilter = { query: "", team: "all", status: "all" };
 
-type EmployeesPageProps = { data: EmployeeDirectory; today: Date };
+type EmployeesPageProps = {
+  data: EmployeeDirectory;
+  today: Date;
+  /** Dari `?employee=` (pencarian global): drawer karyawan ini langsung terbuka */
+  openEmployeeId: string | null;
+};
 
 /**
  * Isi halaman karyawan (A-10 s/d A-13, frame Figma 13–13k): daftar, filter, tambah karyawan,
  * dan drawer detail (profil, saldo & WFH, riwayat aktivitas).
  */
-export function EmployeesPage({ data, today }: EmployeesPageProps) {
+export function EmployeesPage({ data, today, openEmployeeId }: EmployeesPageProps) {
   const directory = useEmployeeDirectory(data);
   const [filter, setFilter] = useState<EmployeeFilter>(ALL);
   const [addOpen, setAddOpen] = useState(false);
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState(openEmployeeId);
+  useAdoptParam(openEmployeeId, setOpenId);
+  const router = useRouter();
+  const pathname = usePathname();
 
   const statusOf = (employee: Employee) => employeeStatus(employee, today, data.rules);
   const { employees } = directory;
@@ -115,7 +125,11 @@ export function EmployeesPage({ data, today }: EmployeesPageProps) {
         teams={data.teams}
         activity={directory.activity}
         actions={directory}
-        onClose={() => setOpenId(null)}
+        onClose={() => {
+          setOpenId(null);
+          // Hapus ?employee= supaya karyawan yang sama bisa dibuka lagi dari pencarian global
+          if (openEmployeeId) router.replace(pathname, { scroll: false });
+        }}
       />
     </>
   );

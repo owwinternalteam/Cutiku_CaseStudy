@@ -4,10 +4,12 @@ import { CalendarDays, Info } from "lucide-react";
 import { useState } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { SearchField } from "@/components/shared/search-field";
 import { SegmentedTabs } from "@/components/shared/segmented-tabs";
 import { Button } from "@/components/ui/button";
 import {
   countHolidays,
+  filterHolidaysByName,
   hasHolidayOn,
   holidaysInYear,
   HOLIDAY_KIND_LABEL,
@@ -21,18 +23,21 @@ import { YearSwitcher } from "./year-switcher";
 
 /**
  * Isi halaman hari libur & cuti bersama (A-09, frame Figma 12–12g):
- * tambah tanggal, ubah potong saldo cuti bersama, hapus tanggal, pindah tahun, dan filter jenis.
+ * tambah tanggal, ubah potong saldo cuti bersama, hapus tanggal, pindah tahun, filter jenis, dan cari nama.
  * Sementara semua perubahan disimpan di state lokal. Simpan ke database lewat server action nanti.
  */
 export function HolidaysPage({ data }: { data: HolidayCalendar }) {
   const [year, setYear] = useState(data.year);
   const [filter, setFilter] = useState<HolidayFilter>("all");
+  const [query, setQuery] = useState("");
   const [addOpen, setAddOpen] = useState(false);
   const list = useHolidayList(data.holidays, data.employeeCount);
 
   const inYear = holidaysInYear(list.holidays, year);
   const counts = countHolidays(inYear);
-  const visible = filter === "all" ? inYear : inYear.filter((holiday) => holiday.kind === filter);
+  const ofKind = filter === "all" ? inYear : inYear.filter((holiday) => holiday.kind === filter);
+  const visible = filterHolidaysByName(ofKind, query);
+  const kindLabel = filter === "all" ? "dates" : HOLIDAY_KIND_LABEL[filter].toLowerCase();
   const source = data.sources[year];
   const openAdd = () => setAddOpen(true);
 
@@ -45,6 +50,8 @@ export function HolidaysPage({ data }: { data: HolidayCalendar }) {
       />
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          {/* Selalu tampil di paling kiri, supaya posisinya tidak bergeser saat tahun kosong */}
+          <SearchField value={query} onChange={setQuery} placeholder="Search holiday name" />
           <YearSwitcher
             year={year}
             onChange={(next) => {
@@ -95,7 +102,11 @@ export function HolidaysPage({ data }: { data: HolidayCalendar }) {
             holidays={visible}
             employeeCount={data.employeeCount}
             highlightedId={list.highlightedId}
-            emptyMessage={`No ${filter === "all" ? "dates" : HOLIDAY_KIND_LABEL[filter].toLowerCase()} in ${year}.`}
+            emptyMessage={
+              query.trim()
+                ? `No ${kindLabel} match “${query.trim()}” in ${year}.`
+                : `No ${kindLabel} in ${year}.`
+            }
             onDeductionChange={list.setDeduction}
             onDelete={list.remove}
           />

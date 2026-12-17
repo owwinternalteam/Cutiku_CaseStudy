@@ -5,7 +5,11 @@ import { signOutAction } from "@/features/auth";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
 // Sementara: karyawan contoh dari Figma. Diganti user login begitu B-01 jalan.
-export const SAMPLE_EMPLOYEE = { name: "Rina Anggraini", subtitle: "Marketing team" };
+export const SAMPLE_EMPLOYEE = {
+  name: "Rina Anggraini",
+  subtitle: "Marketing team",
+  signOut: signOutAction,
+};
 
 type EmployeeShellProps = {
   breadcrumbs: { label: string; href?: string }[];
@@ -24,7 +28,6 @@ export async function EmployeeShell({ breadcrumbs, children }: EmployeeShellProp
       user={SAMPLE_EMPLOYEE}
       breadcrumbs={breadcrumbs}
       badges={{ "/notifikasi": unread }}
-      signOutAction={signOutAction}
       notifications={
         <NotificationBell role="employee" notifications={notifications} now={new Date()} />
       }
