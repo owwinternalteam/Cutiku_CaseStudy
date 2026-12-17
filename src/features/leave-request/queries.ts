@@ -34,9 +34,19 @@ const SAMPLE: Row[] = [
   ["req-16", "wfh", 1, [2025, 10, 10], [2025, 10, 10], [2025, 10, 9], "completed"],
 ];
 
+// Pengajuan baru dari form (K-03), disimpan di memori server sampai Supabase jalan
+const SUBMITTED: LeaveRequestSummary[] = [];
+
+/** Simpan pengajuan baru dengan status pending. Mengembalikan id-nya */
+export function saveSubmittedRequest(request: Omit<LeaveRequestSummary, "id" | "status">): string {
+  const id = `req-new-${SUBMITTED.length + 1}`;
+  SUBMITTED.unshift({ ...request, id, status: "pending" });
+  return id;
+}
+
 /** Semua pengajuan karyawan yang login (riwayat K-06). */
 export async function getRequestHistory(): Promise<LeaveRequestSummary[]> {
-  return SAMPLE.map(([id, type, days, start, end, submitted, status]) => ({
+  const sample = SAMPLE.map(([id, type, days, start, end, submitted, status]) => ({
     id,
     type,
     days,
@@ -45,6 +55,7 @@ export async function getRequestHistory(): Promise<LeaveRequestSummary[]> {
     submittedAt: d(submitted),
     status,
   }));
+  return [...SUBMITTED, ...sample];
 }
 
 /**
