@@ -10,7 +10,7 @@ import type { Decision } from "./use-approval-queue";
 
 type RequestDecisionProps = {
   request: ApprovalRequest;
-  onDecide: (decision: Decision) => void;
+  onDecide: (decision: Decision, note: string) => Promise<void> | void;
 };
 
 const firstName = (request: ApprovalRequest) =>
@@ -41,7 +41,7 @@ function RequestButtons({ request, onDecide }: RequestDecisionProps) {
           required: true,
           requiredMessage: "Write a reason so the employee knows why it was rejected.",
         }}
-        onConfirm={() => onDecide("reject")}
+        onConfirm={(note) => onDecide("reject", note)}
       />
       <ConfirmDialog
         trigger={<Button>Approve</Button>}
@@ -49,7 +49,7 @@ function RequestButtons({ request, onDecide }: RequestDecisionProps) {
         description={`${REQUEST_TYPE_LABEL[request.type]} · ${dates} · ${formatDays(request.days)}.${balance}`}
         confirmLabel="Approve"
         reasonField={{ label: "Note for employee (optional)", placeholder: "Add a short note…" }}
-        onConfirm={() => onDecide("approve")}
+        onConfirm={(note) => onDecide("approve", note)}
       />
     </>
   );
@@ -73,14 +73,14 @@ function CancellationButtons({ request, onDecide }: RequestDecisionProps) {
           required: true,
           requiredMessage: "Write a reason so the employee knows why cancellation was rejected.",
         }}
-        onConfirm={() => onDecide("reject")}
+        onConfirm={(note) => onDecide("reject", note)}
       />
       <ConfirmDialog
         trigger={<Button>Approve cancellation</Button>}
         title={`Cancel ${name}'s leave?`}
         description={`${REQUEST_TYPE_LABEL[request.type]} · ${dates}. ${formatDays(request.days)} return to ${name}'s balance.`}
         confirmLabel="Approve cancellation"
-        onConfirm={() => onDecide("approve")}
+        onConfirm={(note) => onDecide("approve", note)}
       />
     </>
   );

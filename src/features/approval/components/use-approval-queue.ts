@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import type { AdminDecision } from "@/domain/request-status";
 import { toast } from "@/lib/toast";
+import { decideRequestAction } from "../actions";
 import { DEFAULT_QUEUE_FILTER, filterQueue, type QueueFilter } from "../approval-queue";
 import type { ApprovalQueue, ApprovalRequest } from "../types";
 
-export type Decision = "approve" | "reject";
+export type Decision = AdminDecision;
 
 /** Toast setelah keputusan (Figma 09j, 09k, 09h, 09i) */
 function decisionMessage(request: ApprovalRequest, decision: Decision): string {
@@ -20,7 +22,7 @@ function decisionMessage(request: ApprovalRequest, decision: Decision): string {
 
 /**
  * Antrian approval beserta filter, pilihan aktif, dan keputusan setujui/tolak.
- * Sementara disimpan di state lokal. Simpan ke database lewat server action nanti.
+ * Keputusan disimpan lewat `decideRequestAction`, lalu kartu dihapus dari daftar di browser.
  */
 export function useApprovalQueue(data: ApprovalQueue, initialFilter: QueueFilter) {
   const [requests, setRequests] = useState(data.requests);
@@ -31,7 +33,13 @@ export function useApprovalQueue(data: ApprovalQueue, initialFilter: QueueFilter
   // Tanpa pilihan (atau pilihan hilang karena filter), kartu pertama yang dibuka
   const selected = visible.find((r) => r.id === selectedId) ?? visible[0] ?? null;
 
-  function decide(request: ApprovalRequest, decision: Decision) {
+  /** Simpan keputusan di server dulu (status karyawan ikut berubah), baru hapus dari antrian */
+  async function decide(request: ApprovalRequest, decision: Decision, note: string) {
+    const result = await decideRequestAction({ requestId: request.id, decision, note });
+    if (!result.ok) {
+      toast.error(result.message);
+      return;
+    }
     const index = visible.findIndex((r) => r.id === request.id);
     const next = visible[index + 1] ?? visible[index - 1] ?? null;
     setRequests((current) => current.filter((r) => r.id !== request.id));

@@ -6,10 +6,17 @@ export { parseHistoryFilters } from "./history-filter";
 export { REQUEST_TYPE_LABEL } from "./constants";
 export {
   getActiveRequests,
+  getPendingCancellations,
   getPendingSubmissions,
   getRequestDetail,
   getRequestHistory,
+  recordAdminDecision,
 } from "./queries";
-export type { RequestType, SubmittedRequest } from "./types";
+export type {
+  LeaveRequestSummary,
+  PendingCancellation,
+  RequestType,
+  SubmittedRequest,
+} from "./types";
 export { RequestForm } from "./components/request-form";
 export { getRequestFormData } from "./form-data";

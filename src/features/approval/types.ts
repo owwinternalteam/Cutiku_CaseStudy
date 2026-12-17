@@ -79,6 +79,8 @@ export type ApprovalRequest = {
   typeDetail?: string;
   /** Nama file lampiran dari form (upload ke Storage menyusul) */
   attachmentName?: string;
+  /** id pengajuan di sisi karyawan. Diisi kalau keputusan harus mengubah status karyawan */
+  employeeRequestId?: string;
 };
 
 export type ApprovalQueue = {

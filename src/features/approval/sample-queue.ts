@@ -61,6 +61,7 @@ export const SAMPLE_QUEUE: ApprovalRequest[] = [
   },
   {
     id: "ra-annual",
+    employeeRequestId: "req-1",
     kind: "request",
     type: "annual",
     employee: RINA,
@@ -72,6 +73,7 @@ export const SAMPLE_QUEUE: ApprovalRequest[] = [
   },
   {
     id: "ra-cancel",
+    employeeRequestId: "req-2",
     kind: "cancellation",
     type: "annual",
     employee: RINA,
