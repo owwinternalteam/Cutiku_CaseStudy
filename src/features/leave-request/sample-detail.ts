@@ -4,7 +4,7 @@ import type { LeaveRequestDetail, LeaveRequestSummary, StatusStep } from "./type
 // DATA CONTOH untuk detail (Figma 06–06g). Dibuang begitu query Supabase jalan:
 // langkah status dan dampak saldo nanti datang dari database, bukan dirakit di sini.
 
-const HR_ADMIN = "HR Admin 01 (ADM-001)";
+export const HR_ADMIN = "HR Admin 01 (ADM-001)";
 const pending = { title: "Decided", detail: "Pending approval", state: "upcoming" } as const;
 
 function stepsFor(r: LeaveRequestSummary): StatusStep[] {

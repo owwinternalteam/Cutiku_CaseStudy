@@ -9,6 +9,7 @@ export {
   getPendingSubmissions,
   getRequestDetail,
   getRequestHistory,
+  recordAdminDecision,
 } from "./queries";
 export type { RequestType, SubmittedRequest } from "./types";
 export { RequestForm } from "./components/request-form";

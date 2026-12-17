@@ -122,9 +122,9 @@ export function ApprovalQueuePage({ data, teams, initialFilter }: ApprovalQueueP
                 footer={
                   <RequestDecision
                     request={queue.selected}
-                    onDecide={(decision) =>
-                      queue.selected && queue.decide(queue.selected, decision)
-                    }
+                    onDecide={async (decision, note) => {
+                      if (queue.selected) await queue.decide(queue.selected, decision, note);
+                    }}
                   />
                 }
               />

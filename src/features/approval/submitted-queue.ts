@@ -38,6 +38,7 @@ export function toApprovalRequest(
   const held = deductsAnnual(request.type) ? request.days : 0;
   return {
     id: request.id,
+    employeeRequestId: request.id,
     kind: "request",
     type: request.type,
     employee: submitter.employee,

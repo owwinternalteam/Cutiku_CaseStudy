@@ -1,4 +1,4 @@
-import { getPendingSubmissions } from "@/features/leave-request";
+import { getPendingSubmissions, getRequestHistory } from "@/features/leave-request";
 import { getLeavePolicy } from "@/features/policy";
 import { getTeamCalendar } from "@/features/team-calendar";
 import { SAMPLE_HISTORY } from "./sample-history";
@@ -103,10 +103,17 @@ export async function getTodayOverview(): Promise<TodayOverview> {
  * Sementara pakai DATA CONTOH dari Figma 09. Nanti diganti query Supabase, bentuk datanya tetap.
  */
 export async function getApprovalQueue(): Promise<ApprovalQueue> {
-  const [{ globalSettings }, submitted] = await Promise.all([
+  const [{ globalSettings }, submitted, employeeRequests] = await Promise.all([
     getLeavePolicy(),
     getPendingSubmissions(),
+    getRequestHistory(),
   ]);
+  // Data contoh yang tersambung ke pengajuan karyawan hilang dari antrian setelah diputuskan
+  const statusOf = new Map(employeeRequests.map((r) => [r.id, r.status]));
+  const waiting = SAMPLE_QUEUE.filter((request) => {
+    const status = request.employeeRequestId && statusOf.get(request.employeeRequestId);
+    return !status || status === "pending" || status === "cancellation_pending";
+  });
   // Pengajuan baru dari form karyawan (K-03). Sementara semua milik karyawan contoh (Rina)
   const submitter = {
     memberId: "rina",
@@ -123,7 +130,7 @@ export async function getApprovalQueue(): Promise<ApprovalQueue> {
     now: new Date(2026, 11, 3, 10, 0),
     overdueAfterDays: 3,
     teamCapacityPercent: globalSettings.teamCapacityPercent,
-    requests: [...fromForm, ...SAMPLE_QUEUE],
+    requests: [...fromForm, ...waiting],
   };
 }
 

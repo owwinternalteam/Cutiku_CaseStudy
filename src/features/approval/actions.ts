@@ -1,0 +1,33 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { recordAdminDecision } from "@/features/leave-request";
+import { DEFAULT_ERROR_MESSAGE } from "@/lib/toast";
+import { getApprovalQueue } from "./queries";
+import { decisionSchema } from "./schema";
+
+type DecisionResult = { ok: boolean; message?: string };
+
+const ALREADY_DECIDED = "This request has already been decided. Refresh to see the latest queue.";
+
+/**
+ * Setujui atau tolak pengajuan / permintaan pembatalan (A-04). Status di sisi karyawan
+ * ikut berubah (riwayat, detail, beranda). Pengajuan contoh yang tidak tersambung ke
+ * karyawan cukup hilang dari antrian di browser.
+ */
+export async function decideRequestAction(input: unknown): Promise<DecisionResult> {
+  const parsed = decisionSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, message: parsed.error.issues[0]?.message ?? DEFAULT_ERROR_MESSAGE };
+  }
+  const { requestId, decision, note } = parsed.data;
+  const { requests } = await getApprovalQueue();
+  const request = requests.find((r) => r.id === requestId);
+  if (!request) return { ok: false, message: ALREADY_DECIDED };
+  if (!request.employeeRequestId) return { ok: true };
+
+  const saved = await recordAdminDecision(request.employeeRequestId, decision, note);
+  if (!saved) return { ok: false, message: ALREADY_DECIDED };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}

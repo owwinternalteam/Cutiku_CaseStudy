@@ -1,12 +1,13 @@
+import { formatShortDate } from "@/lib/format";
 import { ACTIVE_STATUSES } from "./constants";
-import { buildSampleDetail } from "./sample-detail";
+import { buildSampleDetail, HR_ADMIN } from "./sample-detail";
 import type {
   LeaveRequestDetail,
   LeaveRequestSummary,
   RequestType,
   SubmittedRequest,
 } from "./types";
-import type { RequestStatus } from "@/domain/request-status";
+import { getDecisionStatus, type AdminDecision, type RequestStatus } from "@/domain/request-status";
 
 // DATA CONTOH dari Figma 05 (Rina, 14 pengajuan di 2026 + 2 di 2025).
 // Nanti diganti query Supabase (RLS: hanya milik sendiri), bentuk datanya tetap.
@@ -42,6 +43,11 @@ const SAMPLE: Row[] = [
 // Pengajuan baru dari form (K-03), disimpan di memori server sampai Supabase jalan
 const SUBMITTED: SubmittedRequest[] = [];
 
+// Keputusan admin (A-04), disimpan di memori server selama masih data contoh.
+// Nanti jadi UPDATE `leave_requests` + baris riwayat status.
+const STATUS_CHANGES = new Map<string, RequestStatus>();
+const DECISIONS = new Map<string, { at: Date; note: string }>();
+
 /** Simpan pengajuan baru dengan status pending. Mengembalikan id-nya */
 export function saveSubmittedRequest(request: Omit<SubmittedRequest, "id" | "status">): string {
   const id = `req-new-${SUBMITTED.length + 1}`;
@@ -54,7 +60,9 @@ export function saveSubmittedRequest(request: Omit<SubmittedRequest, "id" | "sta
  * Sementara dari memori server; nanti query `leave_requests` berstatus pending.
  */
 export async function getPendingSubmissions(): Promise<SubmittedRequest[]> {
-  return SUBMITTED.filter((request) => request.status === "pending");
+  return SUBMITTED.filter(
+    (request) => (STATUS_CHANGES.get(request.id) ?? request.status) === "pending",
+  );
 }
 
 /** Semua pengajuan karyawan yang login (riwayat K-06). */
@@ -68,7 +76,10 @@ export async function getRequestHistory(): Promise<LeaveRequestSummary[]> {
     submittedAt: d(submitted),
     status,
   }));
-  return [...SUBMITTED, ...sample];
+  return [...SUBMITTED, ...sample].map((request) => ({
+    ...request,
+    status: STATUS_CHANGES.get(request.id) ?? request.status,
+  }));
 }
 
 /**
@@ -82,11 +93,28 @@ export async function getActiveRequests(): Promise<LeaveRequestSummary[]> {
     .sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
 }
 
+/** Detail dengan keputusan admin yang tersimpan: tanggal keputusan asli dan catatan HR */
+function withDecision(
+  detail: LeaveRequestDetail,
+  decision: { at: Date; note: string } | undefined,
+): LeaveRequestDetail {
+  if (!decision) return detail;
+  return {
+    ...detail,
+    steps: detail.steps.map((step) =>
+      step.state === "done" && step.title !== "Submitted"
+        ? { ...step, detail: formatShortDate(decision.at) }
+        : step,
+    ),
+    ...(decision.note ? { hrNote: { author: HR_ADMIN, text: decision.note } } : {}),
+  };
+}
+
 /** Detail satu pengajuan milik karyawan yang login. `null` kalau tidak ada (atau milik orang lain). */
 export async function getRequestDetail(id: string): Promise<LeaveRequestDetail | null> {
   const summary = (await getRequestHistory()).find((r) => r.id === id);
   if (!summary) return null;
-  const detail = buildSampleDetail(summary);
+  const detail = withDecision(buildSampleDetail(summary), DECISIONS.get(id));
   const submitted = SUBMITTED.find((r) => r.id === id);
   if (!submitted) return detail;
   // Pengajuan dari form: alasan dan lampiran asli, bukan data contoh
@@ -96,4 +124,21 @@ export async function getRequestDetail(id: string): Promise<LeaveRequestDetail |
     reason,
     attachment: attachmentName ? { name: attachmentName, url: "#" } : null,
   };
+}
+
+/**
+ * Simpan keputusan admin atas pengajuan karyawan (A-04): status baru dan catatan HR
+ * yang tampil di detail pengajuan. `false` kalau pengajuan tidak ada atau sudah diputuskan.
+ */
+export async function recordAdminDecision(
+  id: string,
+  decision: AdminDecision,
+  note: string,
+): Promise<boolean> {
+  const request = (await getRequestHistory()).find((r) => r.id === id);
+  const next = request ? getDecisionStatus(request.status, decision) : null;
+  if (!next) return false;
+  STATUS_CHANGES.set(id, next);
+  DECISIONS.set(id, { at: new Date(), note });
+  return true;
 }
