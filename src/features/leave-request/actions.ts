@@ -7,6 +7,7 @@ import { createNotification } from "@/features/notification";
 import { isBeforeDay } from "@/lib/calendar";
 import { formatDays } from "@/lib/format";
 import { DEFAULT_ERROR_MESSAGE } from "@/lib/toast";
+import { cancellationRequestNotification, submissionNotification } from "./admin-notification";
 import { getRequestFormData } from "./form-data";
 import {
   getRequestDetail,
@@ -16,8 +17,8 @@ import {
 } from "./queries";
 import { findSpecialEvent, type SpecialEvent } from "./request-form-state";
 import { buildRequestSummary, requestedWorkdays } from "./request-summary";
-import { submissionNotification } from "./submission-notification";
 import { cancellationSchema, leaveRequestSchema, type LeaveRequestInput } from "./schema";
+import type { LeaveRequestSummary } from "./types";
 
 /** Keterangan jenis untuk admin: peristiwa cuti khusus atau jam izin */
 function typeDetail(request: LeaveRequestInput, events: SpecialEvent[]): string | null {
@@ -81,6 +82,15 @@ export async function submitLeaveRequestAction(input: unknown): Promise<SubmitRe
   return { ok: true, id, message: SUBMITTED_MESSAGE };
 }
 
+/** Admin HR diberi tahu ada permintaan pembatalan di antrian (PRD UX copy "Admin: minta batal") */
+async function notifyAdminOfCancellation(request: LeaveRequestSummary, now: Date): Promise<void> {
+  const { employeeName } = await getRequestFormData(now);
+  await createNotification("admin", {
+    ...cancellationRequestNotification(request, employeeName),
+    href: "/admin/antrian",
+  });
+}
+
 export type CancellationResult = { ok: boolean; message: string };
 
 const STARTED_MESSAGE = "Your leave has started, so it can't be cancelled here. Contact HR.";
@@ -108,6 +118,7 @@ export async function cancelLeaveRequestAction(input: unknown): Promise<Cancella
     await markRequestCancelled(requestId);
   } else {
     await saveCancellationRequest(requestId, { requestedAt: now, reason });
+    await notifyAdminOfCancellation(request, now);
   }
   // Status tampil di beranda, riwayat, detail, dan kalender tim
   revalidatePath("/", "layout");

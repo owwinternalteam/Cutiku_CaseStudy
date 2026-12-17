@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { submissionNotification } from "./submission-notification";
+import { cancellationRequestNotification, submissionNotification } from "./admin-notification";
 
 describe("notifikasi pengajuan baru ke admin", () => {
   it("cuti tahunan: nama, jenis, tanggal, dan jumlah hari", () => {
@@ -37,5 +37,19 @@ describe("notifikasi pengajuan baru ke admin", () => {
     expect(
       submissionNotification({ type: "wfh", startDate: start, endDate: start }, "Rina", 1).message,
     ).toBe("Rina requested WFH on 21 Dec 2026 (1 day).");
+  });
+});
+
+describe("notifikasi minta pembatalan ke admin", () => {
+  it("menyebut nama, jenis, dan tanggal cuti yang disetujui", () => {
+    const request = {
+      type: "annual" as const,
+      startDate: new Date(2027, 0, 6),
+      endDate: new Date(2027, 0, 8),
+    };
+    expect(cancellationRequestNotification(request, "Rina Anggraini")).toEqual({
+      kind: "cancellation_requested",
+      message: "Rina Anggraini requested to cancel approved annual leave 6–8 Jan 2027.",
+    });
   });
 });
