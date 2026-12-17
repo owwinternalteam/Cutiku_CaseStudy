@@ -64,6 +64,8 @@
   --surface-danger: #d64545;
   --surface-danger-soft: #d645451a; /* 10% */
   --surface-danger-tint: #ffe7e7;
+  --surface-danger-wash: #fef1f2; /* kotak error di ringkasan pengajuan (Figma 04e) */
+  --surface-danger-line: #f5c2c7;
 
   /* surface: hijau (success) */
   --surface-success: #a6cd9a;
@@ -143,6 +145,18 @@
     rgb(166 115 245 / 0.08) 64.93%,
     rgb(166 115 245 / 0.22) 100%
   );
+
+  /* Ringkasan pengajuan (Figma 04): kartu saldo ungu dan kotak peringatan tim */
+  --gradient-summary-balance: radial-gradient(circle, #c9a6f1 0%, #d3b8f5 55%, #e7d3fa 100%);
+  --gradient-alert-warning:
+    linear-gradient(
+      180deg,
+      rgb(255 176 74 / 0.1) 0%,
+      rgb(255 176 74 / 0) 18.26%,
+      rgb(255 176 74 / 0.06) 65.83%,
+      rgb(255 176 74 / 0.2) 100%
+    ),
+    linear-gradient(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.8));
 
   /* Banner gelap dan elemen aktif (menu, tab) */
   --gradient-banner: linear-gradient(180deg, #2e2f37 0%, #121318 50%, #030305 100%);
@@ -405,6 +419,8 @@
   --color-surface-danger: var(--surface-danger);
   --color-surface-danger-soft: var(--surface-danger-soft);
   --color-surface-danger-tint: var(--surface-danger-tint);
+  --color-surface-danger-wash: var(--surface-danger-wash);
+  --color-surface-danger-line: var(--surface-danger-line);
   --color-surface-success: var(--surface-success);
   --color-surface-success-soft: var(--surface-success-soft);
   --color-surface-success-bright: var(--surface-success-bright);

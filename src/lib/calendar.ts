@@ -35,3 +35,14 @@ export function getMonthGrid(year: number, month: number): (Date | null)[][] {
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
   return weeks;
 }
+
+/** Jumlah hari kerja dari `start` sampai `end` (termasuk): tanpa Sabtu, Minggu, dan hari libur */
+export function countWorkdays(start: Date, end: Date, holidays: Date[] = []): number {
+  const off = new Set(holidays.map(toDateKey));
+  let count = 0;
+  for (let day = start; !isBeforeDay(end, day); day = addDays(day, 1)) {
+    const weekend = day.getDay() === 0 || day.getDay() === 6;
+    if (!weekend && !off.has(toDateKey(day))) count += 1;
+  }
+  return count;
+}
