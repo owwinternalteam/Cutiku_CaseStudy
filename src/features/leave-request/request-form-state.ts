@@ -31,6 +31,8 @@ export type RequestFormData = {
   /** Jadwal off rekan tim (tanpa karyawan yang login) */
   teamAbsences: TeamAbsence[];
   teamSize: number;
+  /** Nama karyawan yang login, untuk notifikasi ke admin */
+  employeeName: string;
   specialEvents: SpecialEvent[];
   /** Hari ini menurut server: tanggal sebelumnya tidak bisa dipilih */
   today: Date;
