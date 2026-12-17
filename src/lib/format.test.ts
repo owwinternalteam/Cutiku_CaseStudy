@@ -5,6 +5,7 @@ import {
   formatDateRange,
   formatDateTime,
   formatDayMonth,
+  formatDayRange,
   formatDays,
   formatFileSize,
   formatLongDate,
@@ -59,6 +60,14 @@ describe("format", () => {
     [new Date(2026, 11, 30), new Date(2027, 0, 2), "30 Dec 2026 – 2 Jan 2027"],
   ])("menulis rentang %s – %s jadi %s", (start, end, expected) => {
     expect(formatDateRange(start, end)).toBe(expected);
+  });
+
+  it.each([
+    [new Date(2026, 11, 8), new Date(2026, 11, 8), "8 Dec"],
+    [new Date(2026, 11, 16), new Date(2026, 11, 18), "16–18 Dec"],
+    [new Date(2026, 10, 28), new Date(2026, 11, 2), "28 Nov – 2 Dec"],
+  ])("menulis rentang tanpa tahun %s – %s jadi %s", (start, end, expected) => {
+    expect(formatDayRange(start, end)).toBe(expected);
   });
 
   it("menulis tanggal dan jam 24", () => {

@@ -21,9 +21,14 @@ const FILTERS: FilterDefinition[] = [
   },
 ];
 
-function render(value: Record<string, string>) {
+function render(value: Record<string, string>, variant?: "solid") {
   return renderToStaticMarkup(
-    <FilterBar filters={FILTERS} value={value} onChange={() => undefined} />,
+    <FilterBar
+      filters={FILTERS}
+      value={value}
+      onChange={() => undefined}
+      {...(variant ? { variant } : {})}
+    />,
   );
 }
 
@@ -41,6 +46,20 @@ describe("FilterBar", () => {
     expect(html).toContain('aria-label="Status: Approved"');
     expect(html).toContain("Sick leave");
     expect(html).toContain("Reset filter");
+  });
+
+  it("gaya solid: chip aktif menyebut nama filter dan berlatar hitam, reset berupa teks", () => {
+    const html = render({ status: "approved" }, "solid");
+    expect(html).toContain(">Status: Approved<");
+    expect(html).toContain("bg-surface-inverse");
+    expect(html).toContain("Reset filter");
+    expect(html).not.toContain("rounded-control border-border bg-surface-default text-body");
+  });
+
+  it("gaya solid tanpa filter aktif: chip putih dengan opsi bawaan", () => {
+    const html = render({}, "solid");
+    expect(html).toContain(">All statuses<");
+    expect(html).not.toContain("bg-surface-inverse");
   });
 
   it("nilai yang tidak dikenal jatuh ke opsi pertama", () => {

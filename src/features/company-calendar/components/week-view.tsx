@@ -8,7 +8,7 @@ import { formatDayMonth } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { absencePillLabel, absencesOn, TYPE_TONE } from "../company-calendar";
 import type { CompanyAbsence, CompanyCalendar } from "../types";
-import { AbsenceDetail } from "./absence-detail";
+import { AbsenceDetail, DETAIL_POPOVER_CLASS } from "./absence-detail";
 
 type WeekViewProps = {
   weekStart: Date;
@@ -71,7 +71,7 @@ export function WeekView({ weekStart, absences, calendar }: WeekViewProps) {
                         {absencePillLabel(absence)}
                       </Pill>
                     </PopoverTrigger>
-                    <PopoverContent>
+                    <PopoverContent className={DETAIL_POPOVER_CLASS}>
                       <AbsenceDetail
                         absence={absence}
                         employee={employee}
