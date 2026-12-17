@@ -1,4 +1,5 @@
 import type { PillTone } from "@/components/shared/pill";
+import type { RequestType as LeaveRequestType } from "@/features/leave-request";
 
 /** Jenis ketidakhadiran yang tampil di dashboard hari ini */
 export type AbsenceKind = Extract<PillTone, "annual" | "sick" | "late" | "wfh">;
@@ -42,8 +43,8 @@ export type TodayOverview = {
   attendanceWeek: AttendanceDay[];
 };
 
-/** Jenis pengajuan di antrian approval (A-02) */
-export type RequestType = AbsenceKind;
+/** Jenis pengajuan di antrian approval (A-02): semua jenis dari form karyawan */
+export type RequestType = LeaveRequestType;
 
 type ApprovalHistoryEntry = {
   label: string;
@@ -74,6 +75,12 @@ export type ApprovalRequest = {
   /** Rekan satu tim yang off di tanggal yang sama, misalnya "Andi (16–18 Dec)" */
   teammatesOff: string[];
   history: ApprovalHistoryEntry[];
+  /** Keterangan jenis dari form: "Own marriage (3 days)", "Arrives 10:00" */
+  typeDetail?: string;
+  /** Nama file lampiran dari form (upload ke Storage menyusul) */
+  attachmentName?: string;
+  /** id pengajuan di sisi karyawan. Diisi kalau keputusan harus mengubah status karyawan */
+  employeeRequestId?: string;
 };
 
 export type ApprovalQueue = {

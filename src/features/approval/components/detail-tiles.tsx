@@ -7,7 +7,7 @@ import {
 } from "@/components/shared/tone-icon-box";
 import { formatDateRange, formatDayMonth } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { ABSENCE_KIND_LABEL } from "../constants";
+import { REQUEST_TYPE_LABEL } from "@/features/leave-request";
 import type { ApprovalRequest } from "../types";
 
 const TIME = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -29,7 +29,9 @@ function tilesFor(request: ApprovalRequest): Tile[] {
   return [
     {
       label: cancellation ? "Original leave" : "Type",
-      value: ABSENCE_KIND_LABEL[request.type],
+      value: request.typeDetail
+        ? `${REQUEST_TYPE_LABEL[request.type]} · ${request.typeDetail}`
+        : REQUEST_TYPE_LABEL[request.type],
       icon: FileText,
       tone: "violet",
     },

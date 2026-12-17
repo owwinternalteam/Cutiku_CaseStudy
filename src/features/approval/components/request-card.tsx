@@ -56,6 +56,9 @@ export function RequestCard({
         <div className="flex flex-col gap-1">
           <p className="text-caption text-text-secondary">Reason</p>
           <p className="text-body text-text-primary">{request.reason}</p>
+          {request.attachmentName ? (
+            <p className="text-caption text-text-secondary">Attachment: {request.attachmentName}</p>
+          ) : null}
         </div>
         <div className="flex flex-col gap-2">
           <p className="text-caption text-text-secondary">
