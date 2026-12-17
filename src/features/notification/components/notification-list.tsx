@@ -41,7 +41,7 @@ export function NotificationList({ notifications, now, emptyDescription }: Notif
       {visible.length === 0 ? (
         <EmptyState title="You're all caught up." description="No unread notifications." />
       ) : (
-        <ul className="rounded-board bg-card flex flex-col gap-1 p-2">
+        <ul className="rounded-board bg-card flex flex-col gap-1 p-3">
           {visible.map((n) => (
             <li key={n.id}>
               <NotificationItem notification={n} now={now} />

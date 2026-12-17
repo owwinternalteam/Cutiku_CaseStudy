@@ -23,14 +23,16 @@ export function NotificationItem({ notification, now, compact = false }: Notific
         </p>
       </div>
       {notification.read ? null : (
-        <span className="bg-surface-danger mt-1.5 size-2 shrink-0 rounded-full">
+        <span className="bg-surface-danger size-2 shrink-0 rounded-full">
           <span className="sr-only">Unread</span>
         </span>
       )}
     </>
   );
+  // Halaman Notifications mengikuti Figma (item 72px, radius 20, padding 16). Dropdown lonceng lebih rapat.
   const className = cn(
-    "flex items-start gap-3 rounded-sm px-3 py-3 transition-colors",
+    "flex items-center gap-3 transition-colors",
+    compact ? "rounded-sm p-3" : "rounded-md p-4",
     notification.read
       ? "hover:bg-surface-muted"
       : "bg-surface-info-subtle hover:bg-surface-info-soft",
