@@ -9,12 +9,23 @@ import {
 } from "../team-calendar-view";
 import type { TeamCalendar } from "../types";
 
-type TeamTimelineProps = { calendar: TeamCalendar; month: Date; today: Date };
+type TeamTimelineProps = {
+  calendar: TeamCalendar;
+  month: Date;
+  today: Date;
+  /** Judul kolom nama: "Team member" (K-09) atau "Employee" (kalender admin A-06) */
+  nameLabel?: string;
+};
 
 const NAME_COLUMN = "w-40 shrink-0 sm:w-50";
 
 /** Tampilan List: satu baris per anggota, batang per pengajuan sepanjang bulan (Figma 07b). */
-export function TeamTimeline({ calendar, month, today }: TeamTimelineProps) {
+export function TeamTimeline({
+  calendar,
+  month,
+  today,
+  nameLabel = "Team member",
+}: TeamTimelineProps) {
   const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   const days = Array.from({ length: daysInMonth }, (_, i) => i + 1);
   const columns: CSSProperties = { gridTemplateColumns: `repeat(${daysInMonth}, minmax(0, 1fr))` };
@@ -35,7 +46,7 @@ export function TeamTimeline({ calendar, month, today }: TeamTimelineProps) {
                   "text-body text-text-secondary block px-4 py-3 text-left font-normal",
                 )}
               >
-                Team member
+                {nameLabel}
               </span>
             </th>
             <th scope="col" className="bg-surface-control rounded-r-control px-2 py-3">
