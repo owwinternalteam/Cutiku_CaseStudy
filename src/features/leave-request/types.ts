@@ -41,3 +41,6 @@ export type LeaveRequestDetail = LeaveRequestSummary & {
   /** Kosong untuk jenis yang tidak memotong saldo tahunan (WFH, sakit, dst.) */
   balanceImpact: BalanceImpactRow[];
 };
+
+/** Permintaan pembatalan yang dikirim karyawan untuk cuti yang sudah disetujui (K-08). */
+export type CancellationRequest = { requestedAt: Date; reason: string };
