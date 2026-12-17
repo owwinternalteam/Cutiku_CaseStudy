@@ -23,7 +23,10 @@ export const SAMPLE_EMPLOYEES: CompanyEmployee[] = PEOPLE.map(([id, name, team, 
   role,
 }));
 
-/** [karyawan, jenis, mulai, selesai (Desember 2026, 0 = 30 Nov), hari kerja, alasan, pending?] */
+/**
+ * [karyawan, jenis, mulai, selesai (Desember 2026, 0 = 30 Nov), hari kerja, alasan, pending?].
+ * Pengajuan Rina tidak di sini: diambil dari pengajuan karyawan supaya keputusan admin ikut tampil.
+ */
 type Entry = [string, CompanyAbsenceType, number, number, number, string, boolean?];
 
 const ENTRIES: Entry[] = [
@@ -34,7 +37,6 @@ const ENTRIES: Entry[] = [
   ["andi", "late", 3, 3, 0.5, "Doctor's appointment"],
   ["lukman", "wfh", 3, 3, 1, "Waiting for a delivery"],
   ["hendra", "late", 4, 4, 0.5, "Doctor's appointment", true],
-  ["rina", "wfh", 8, 8, 1, "Focus day for campaign deck"],
   ["andi", "wfh", 8, 8, 1, "Car service"],
   ["dewi", "annual", 9, 10, 2, "Personal errands"],
   ["fajar", "wfh", 10, 10, 1, "Plumber visit"],
@@ -44,9 +46,7 @@ const ENTRIES: Entry[] = [
   ["andi", "annual", 16, 18, 3, "Family wedding in Bandung"],
   ["dewi", "annual", 16, 17, 2, "Family event"],
   ["fajar", "annual", 16, 17, 2, "Moving house"],
-  ["rina", "annual", 17, 18, 2, "Family event out of town", true],
   ["sari", "wfh", 21, 21, 1, "Month-end reconciliation"],
-  ["rina", "annual", 23, 23, 1, "Year-end break"],
   ["bagus", "wfh", 28, 28, 1, "Year-end planning"],
   ["hendra", "early", 28, 28, 0.5, "School pickup"],
   ["citra", "annual", 29, 30, 2, "New Year trip"],
