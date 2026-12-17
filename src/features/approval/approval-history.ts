@@ -52,7 +52,7 @@ export function filterHistory(
   filter: HistoryFilter,
   now: Date,
 ): DecidedRequest[] {
-  const ctx = { now, overdueAfterDays: 0 };
+  const ctx = { now, overdueAfterWorkdays: 0, holidays: [] };
   return records
     .filter(
       (record) =>

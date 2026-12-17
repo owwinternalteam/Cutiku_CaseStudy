@@ -1,6 +1,7 @@
 import { io } from "next/cache";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shared/app-shell";
+import { sendOverdueReminder } from "@/features/approval";
 import { signOutAction } from "@/features/auth";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
@@ -23,6 +24,7 @@ type AdminShellProps = {
 export async function AdminShell({ breadcrumbs, badges, children }: AdminShellProps) {
   // Jam dibaca per request (lonceng menampilkan "1 hour ago"), bukan saat prerender
   await io();
+  await sendOverdueReminder();
   const notifications = await getNotifications("admin");
   return (
     <AppShell

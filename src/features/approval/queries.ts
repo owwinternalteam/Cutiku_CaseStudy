@@ -3,7 +3,7 @@ import {
   getPendingSubmissions,
   getRequestHistory,
 } from "@/features/leave-request";
-import { getLeavePolicy } from "@/features/policy";
+import { getHolidayCalendar, getLeavePolicy } from "@/features/policy";
 import { getTeamCalendar } from "@/features/team-calendar";
 import { SAMPLE_HISTORY } from "./sample-history";
 import { RINA, RINA_CONTEXT, SAMPLE_QUEUE } from "./sample-queue";
@@ -15,10 +15,11 @@ import type { ApprovalHistory, ApprovalQueue, ApprovalRequest, TodayOverview } f
  * Sementara pakai DATA CONTOH. Nanti diganti query Supabase, bentuk datanya tetap.
  */
 export async function getTodayOverview(): Promise<TodayOverview> {
+  const { globalSettings } = await getLeavePolicy();
   return {
     today: new Date(2026, 11, 3),
     teamSize: 42,
-    overdueAfterDays: 3,
+    overdueAfterWorkdays: globalSettings.overdueReminderWorkdays,
     counts: { outOfOffice: 6, overdue: 2, queue: 4, cancellation: 0 },
     absentees: [
       {
@@ -133,8 +134,9 @@ async function getEmployeeQueue(linkedIds: Set<string>): Promise<ApprovalRequest
  * dari aplikasi karyawan. Nanti diganti query Supabase, bentuk datanya tetap.
  */
 export async function getApprovalQueue(): Promise<ApprovalQueue> {
-  const [{ globalSettings }, employeeRequests] = await Promise.all([
+  const [{ globalSettings }, { holidays }, employeeRequests] = await Promise.all([
     getLeavePolicy(),
+    getHolidayCalendar(),
     getRequestHistory(),
   ]);
   // Data contoh yang tersambung ke pengajuan karyawan hilang dari antrian setelah diputuskan
@@ -146,7 +148,8 @@ export async function getApprovalQueue(): Promise<ApprovalQueue> {
   const linkedIds = new Set(SAMPLE_QUEUE.flatMap((r) => r.employeeRequestId ?? []));
   return {
     now: new Date(2026, 11, 3, 10, 0),
-    overdueAfterDays: 3,
+    overdueAfterWorkdays: globalSettings.overdueReminderWorkdays,
+    holidays: holidays.map((holiday) => holiday.date),
     teamCapacityPercent: globalSettings.teamCapacityPercent,
     requests: [...(await getEmployeeQueue(linkedIds)), ...waiting],
   };

@@ -125,7 +125,7 @@ Transisi yang sah ada di `src/domain/request-status.ts`. Jangan ubah status di t
 
 | Aturan                      | Default                                   | Konstanta                                  |
 | --------------------------- | ----------------------------------------- | ------------------------------------------ |
-| Batas menunggu terlalu lama | 2 hari kerja                              | `OVERDUE_AFTER_WORKING_DAYS`               |
+| Batas menunggu terlalu lama | 2 hari kerja                              | `overdueReminderWorkdays` (kebijakan A-07) |
 | Cuti sakit wajib lampiran   | lebih dari 1 hari                         | disimpan di `leave_types`, bukan konstanta |
 | Ambang peringatan kapasitas | 30% tim                                   | `TEAM_CAPACITY_THRESHOLD`                  |
 | Pengajuan tanggal lampau    | hanya cuti sakit, maks 3 hari ke belakang | `MAX_BACKDATE_DAYS`                        |
