@@ -8,19 +8,22 @@ import { getTeamCalendar } from "@/features/team-calendar";
 import { SAMPLE_HISTORY } from "./sample-history";
 import { RINA, RINA_CONTEXT, SAMPLE_QUEUE } from "./sample-queue";
 import { toApprovalRequest, toCancellationApproval } from "./submitted-queue";
+import { summarizeQueue } from "./today-queue";
 import type { ApprovalHistory, ApprovalQueue, ApprovalRequest, TodayOverview } from "./types";
 
 /**
- * Data dashboard admin hari ini (A-01).
- * Sementara pakai DATA CONTOH. Nanti diganti query Supabase, bentuk datanya tetap.
+ * Data dashboard admin hari ini (A-01). Angka antrian dan "Next in queue" dihitung dari antrian
+ * approval; yang off hari ini dan kehadiran minggu ini masih DATA CONTOH. Nanti query Supabase.
  */
 export async function getTodayOverview(): Promise<TodayOverview> {
-  const { globalSettings } = await getLeavePolicy();
+  const queue = await getApprovalQueue();
+  const { counts, nextInQueue } = summarizeQueue(queue);
   return {
     today: new Date(2026, 11, 3),
     teamSize: 42,
-    overdueAfterWorkdays: globalSettings.overdueReminderWorkdays,
-    counts: { outOfOffice: 6, overdue: 2, queue: 4, cancellation: 0 },
+    overdueAfterWorkdays: queue.overdueAfterWorkdays,
+    counts: { ...counts, outOfOffice: 6 },
+    nextInQueue,
     absentees: [
       {
         id: "1",
@@ -69,29 +72,6 @@ export async function getTodayOverview(): Promise<TodayOverview> {
         avatarSrc: "/sample/avatars/lukman-hakim.png",
         kind: "wfh",
         note: "Today",
-      },
-    ],
-    nextInQueue: [
-      {
-        id: "q1",
-        name: "Hendra Gunawan",
-        avatarSrc: "/sample/avatars/bagus-santoso.png",
-        subtitle: "Late arrival · 4 Dec 2026",
-        submittedLabel: "1 hour ago",
-      },
-      {
-        id: "q2",
-        name: "Eka Putri",
-        avatarSrc: "/sample/avatars/eka-putri.png",
-        subtitle: "Finance",
-        overdueDays: 4,
-      },
-      {
-        id: "q3",
-        name: "Citra Lestari",
-        avatarSrc: "/sample/avatars/citra-lestari.png",
-        subtitle: "Marketing",
-        submittedLabel: "3 days ago",
       },
     ],
     attendanceWeek: [
