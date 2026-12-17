@@ -1,6 +1,11 @@
 import { ACTIVE_STATUSES } from "./constants";
 import { buildSampleDetail } from "./sample-detail";
-import type { LeaveRequestDetail, LeaveRequestSummary, RequestType } from "./types";
+import type {
+  LeaveRequestDetail,
+  LeaveRequestSummary,
+  RequestType,
+  SubmittedRequest,
+} from "./types";
 import type { RequestStatus } from "@/domain/request-status";
 
 // DATA CONTOH dari Figma 05 (Rina, 14 pengajuan di 2026 + 2 di 2025).
@@ -35,13 +40,21 @@ const SAMPLE: Row[] = [
 ];
 
 // Pengajuan baru dari form (K-03), disimpan di memori server sampai Supabase jalan
-const SUBMITTED: LeaveRequestSummary[] = [];
+const SUBMITTED: SubmittedRequest[] = [];
 
 /** Simpan pengajuan baru dengan status pending. Mengembalikan id-nya */
-export function saveSubmittedRequest(request: Omit<LeaveRequestSummary, "id" | "status">): string {
+export function saveSubmittedRequest(request: Omit<SubmittedRequest, "id" | "status">): string {
   const id = `req-new-${SUBMITTED.length + 1}`;
   SUBMITTED.unshift({ ...request, id, status: "pending" });
   return id;
+}
+
+/**
+ * Pengajuan baru yang masih menunggu keputusan, untuk antrian admin (A-02).
+ * Sementara dari memori server; nanti query `leave_requests` berstatus pending.
+ */
+export async function getPendingSubmissions(): Promise<SubmittedRequest[]> {
+  return SUBMITTED.filter((request) => request.status === "pending");
 }
 
 /** Semua pengajuan karyawan yang login (riwayat K-06). */
@@ -72,5 +85,15 @@ export async function getActiveRequests(): Promise<LeaveRequestSummary[]> {
 /** Detail satu pengajuan milik karyawan yang login. `null` kalau tidak ada (atau milik orang lain). */
 export async function getRequestDetail(id: string): Promise<LeaveRequestDetail | null> {
   const summary = (await getRequestHistory()).find((r) => r.id === id);
-  return summary ? buildSampleDetail(summary) : null;
+  if (!summary) return null;
+  const detail = buildSampleDetail(summary);
+  const submitted = SUBMITTED.find((r) => r.id === id);
+  if (!submitted) return detail;
+  // Pengajuan dari form: alasan dan lampiran asli, bukan data contoh
+  const { reason, attachmentName } = submitted;
+  return {
+    ...detail,
+    reason,
+    attachment: attachmentName ? { name: attachmentName, url: "#" } : null,
+  };
 }

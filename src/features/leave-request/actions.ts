@@ -4,8 +4,18 @@ import { revalidatePath } from "next/cache";
 import { isBeforeDay } from "@/lib/calendar";
 import { getRequestFormData } from "./form-data";
 import { saveSubmittedRequest } from "./queries";
+import { findSpecialEvent, type SpecialEvent } from "./request-form-state";
 import { buildRequestSummary, requestedWorkdays } from "./request-summary";
-import { leaveRequestSchema } from "./schema";
+import { leaveRequestSchema, type LeaveRequestInput } from "./schema";
+
+/** Keterangan jenis untuk admin: peristiwa cuti khusus atau jam izin */
+function typeDetail(request: LeaveRequestInput, events: SpecialEvent[]): string | null {
+  const event = findSpecialEvent(events, request.specialEventId);
+  if (request.type === "special" && event) return `${event.name} (${event.days} days)`;
+  if (request.type === "late" && request.time) return `Arrives ${request.time}`;
+  if (request.type === "early_leave" && request.time) return `Leaves ${request.time}`;
+  return null;
+}
 
 type SubmitResult = { ok: true; id: string; message: string } | { ok: false; message: string };
 
@@ -40,6 +50,9 @@ export async function submitLeaveRequestAction(input: unknown): Promise<SubmitRe
     startDate: request.startDate,
     endDate: request.endDate,
     submittedAt: today,
+    reason: request.reason,
+    typeDetail: typeDetail(request, data.specialEvents),
+    attachmentName: request.attachmentName ?? null,
   });
   revalidatePath("/", "layout");
   return { ok: true, id, message: SUBMITTED_MESSAGE };

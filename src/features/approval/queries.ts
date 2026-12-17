@@ -1,6 +1,9 @@
+import { getPendingSubmissions } from "@/features/leave-request";
 import { getLeavePolicy } from "@/features/policy";
+import { getTeamCalendar } from "@/features/team-calendar";
 import { SAMPLE_HISTORY } from "./sample-history";
-import { SAMPLE_QUEUE } from "./sample-queue";
+import { RINA, RINA_CONTEXT, SAMPLE_QUEUE } from "./sample-queue";
+import { toApprovalRequest } from "./submitted-queue";
 import type { ApprovalHistory, ApprovalQueue, TodayOverview } from "./types";
 
 /**
@@ -100,12 +103,27 @@ export async function getTodayOverview(): Promise<TodayOverview> {
  * Sementara pakai DATA CONTOH dari Figma 09. Nanti diganti query Supabase, bentuk datanya tetap.
  */
 export async function getApprovalQueue(): Promise<ApprovalQueue> {
-  const { globalSettings } = await getLeavePolicy();
+  const [{ globalSettings }, submitted] = await Promise.all([
+    getLeavePolicy(),
+    getPendingSubmissions(),
+  ]);
+  // Pengajuan baru dari form karyawan (K-03). Sementara semua milik karyawan contoh (Rina)
+  const submitter = {
+    memberId: "rina",
+    employee: RINA,
+    availableBalance: RINA_CONTEXT.availableBalance,
+    history: RINA_CONTEXT.history,
+  };
+  const fromForm = await Promise.all(
+    submitted.map(async (request) =>
+      toApprovalRequest(request, submitter, await getTeamCalendar(request.startDate)),
+    ),
+  );
   return {
     now: new Date(2026, 11, 3, 10, 0),
     overdueAfterDays: 3,
     teamCapacityPercent: globalSettings.teamCapacityPercent,
-    requests: SAMPLE_QUEUE,
+    requests: [...fromForm, ...SAMPLE_QUEUE],
   };
 }
 

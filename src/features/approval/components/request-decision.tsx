@@ -3,8 +3,8 @@
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { formatDateRange, formatDays } from "@/lib/format";
-import { balanceChange, deductsAnnual } from "../approval-queue";
-import { ABSENCE_KIND_LABEL } from "../constants";
+import { REQUEST_TYPE_LABEL } from "@/features/leave-request";
+import { balanceChange, deductsAnnual, isPermit } from "../approval-queue";
 import type { ApprovalRequest } from "../types";
 import type { Decision } from "./use-approval-queue";
 
@@ -45,8 +45,8 @@ function RequestButtons({ request, onDecide }: RequestDecisionProps) {
       />
       <ConfirmDialog
         trigger={<Button>Approve</Button>}
-        title={`Approve ${name}'s ${request.type === "late" ? "request" : "leave"}?`}
-        description={`${ABSENCE_KIND_LABEL[request.type]} · ${dates} · ${formatDays(request.days)}.${balance}`}
+        title={`Approve ${name}'s ${isPermit(request.type) ? "request" : "leave"}?`}
+        description={`${REQUEST_TYPE_LABEL[request.type]} · ${dates} · ${formatDays(request.days)}.${balance}`}
         confirmLabel="Approve"
         reasonField={{ label: "Note for employee (optional)", placeholder: "Add a short note…" }}
         onConfirm={() => onDecide("approve")}
@@ -78,7 +78,7 @@ function CancellationButtons({ request, onDecide }: RequestDecisionProps) {
       <ConfirmDialog
         trigger={<Button>Approve cancellation</Button>}
         title={`Cancel ${name}'s leave?`}
-        description={`${ABSENCE_KIND_LABEL[request.type]} · ${dates}. ${formatDays(request.days)} return to ${name}'s balance.`}
+        description={`${REQUEST_TYPE_LABEL[request.type]} · ${dates}. ${formatDays(request.days)} return to ${name}'s balance.`}
         confirmLabel="Approve cancellation"
         onConfirm={() => onDecide("approve")}
       />

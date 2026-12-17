@@ -1,7 +1,7 @@
 import { addDays } from "@/lib/calendar";
 import type { DateRange } from "@/components/shared/range-filter-chip";
 import { formatDateRange, formatDays } from "@/lib/format";
-import { ABSENCE_KIND_LABEL } from "./constants";
+import { REQUEST_TYPE_LABEL } from "@/features/leave-request";
 import type { ApprovalRequest, RequestType } from "./types";
 
 const DAY_MS = 86_400_000;
@@ -28,12 +28,22 @@ export function submittedAgo(request: ApprovalRequest, now: Date): string {
 
 /** "Annual leave · 17–18 Dec 2026 · 2 days" (baris kecil di kartu antrian) */
 export function requestSummary(request: ApprovalRequest): string {
-  return `${ABSENCE_KIND_LABEL[request.type]} · ${formatDateRange(request.start, request.end)} · ${formatDays(request.days)}`;
+  return `${REQUEST_TYPE_LABEL[request.type]} · ${formatDateRange(request.start, request.end)} · ${formatDays(request.days)}`;
 }
 
 /** Jenis yang memotong saldo tahunan */
 export function deductsAnnual(type: RequestType): boolean {
-  return type === "annual" || type === "late";
+  return type === "annual" || isPermit(type);
+}
+
+/** Izin telat atau pulang cepat (dihitung 0,5 hari) */
+export function isPermit(type: RequestType): boolean {
+  return type === "late" || type === "early_leave";
+}
+
+/** Filter "Late arrival" juga memuat izin pulang cepat */
+function matchesType(type: RequestType, filterType: RequestType): boolean {
+  return type === filterType || (filterType === "late" && isPermit(type));
 }
 
 /**
@@ -117,7 +127,7 @@ export function matches(request: ApprovalRequest, filter: QueueFilter, ctx: Cont
     filter.type === "all" ||
     (filter.type === "cancellation"
       ? request.kind === "cancellation"
-      : request.kind === "request" && request.type === filter.type);
+      : request.kind === "request" && matchesType(request.type, filter.type));
   return (
     typeOk &&
     (filter.team === "all" || request.employee.team === filter.team) &&

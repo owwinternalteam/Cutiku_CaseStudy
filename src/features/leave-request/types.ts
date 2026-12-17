@@ -41,3 +41,11 @@ export type LeaveRequestDetail = LeaveRequestSummary & {
   /** Kosong untuk jenis yang tidak memotong saldo tahunan (WFH, sakit, dst.) */
   balanceImpact: BalanceImpactRow[];
 };
+
+/** Pengajuan baru dari form (K-03) dengan isian yang perlu dilihat admin di kartu approval */
+export type SubmittedRequest = LeaveRequestSummary & {
+  reason: string;
+  /** "Own marriage (3 days)" untuk cuti khusus, "Arrives 10:00" untuk izin telat */
+  typeDetail: string | null;
+  attachmentName: string | null;
+};
