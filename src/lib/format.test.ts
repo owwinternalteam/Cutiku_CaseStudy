@@ -97,6 +97,13 @@ describe("format", () => {
     expect(formatMonthYear(date)).toBe("Dec 2026");
   });
 
+  it("singkatan bulan selalu 3 huruf, termasuk September", () => {
+    const september = new Date(2027, 8, 2);
+    expect(formatMonthYear(september)).toBe("Sep 2027");
+    expect(formatShortDate(september)).toBe("2 Sep 2027");
+    expect(formatDayMonth(september)).toBe("2 Sep");
+  });
+
   it("menulis tanggal dengan hari singkat", () => {
     expect(formatWeekdayDate(new Date(2026, 11, 17))).toBe("Thu, 17 Dec 2026");
   });

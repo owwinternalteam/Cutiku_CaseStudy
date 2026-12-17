@@ -43,12 +43,13 @@ export function CalendarControls(props: CalendarControlsProps) {
           label={`Previous ${unit}`}
           onClick={() => props.onStep(-1)}
         />
+        {/* Lebar tetap = label terpanjang + 20%: "May 2026" (Month) dan "28 Dec 2026 – 3 Jan 2027" (Week) */}
         <MonthPicker
           label={props.periodLabel}
           month={props.month}
           today={props.today}
           onChange={props.onJump}
-          className={unit === "week" ? "w-56" : "w-28"}
+          className={unit === "week" ? "w-61" : "w-26"}
         />
         <SquareButton icon={ChevronRight} label={`Next ${unit}`} onClick={() => props.onStep(1)} />
       </div>
