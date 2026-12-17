@@ -34,7 +34,7 @@ export function NextInQueuePanel({ items }: { items: QueueItem[] }) {
           No requests are waiting.
         </p>
       ) : (
-        <ul className="flex flex-col">
+        <ul className="flex flex-col gap-2">
           {items.map((item) => (
             <PersonRow
               key={item.id}

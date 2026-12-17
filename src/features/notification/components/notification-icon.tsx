@@ -29,11 +29,11 @@ export function NotificationIcon({ kind }: { kind: NotificationKind }) {
     <span
       aria-hidden
       className={cn(
-        "text-text-inverse shadow-pill flex size-7 shrink-0 items-center justify-center rounded-sm",
+        "text-text-inverse shadow-pill flex size-9 shrink-0 items-center justify-center rounded-sm",
         tone,
       )}
     >
-      <Icon className="size-4" strokeWidth={2.25} />
+      <Icon className="size-5" strokeWidth={2.25} />
     </span>
   );
 }
