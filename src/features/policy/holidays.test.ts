@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   balancesUpdatedLabel,
   countHolidays,
+  filterHolidaysByName,
   hasHolidayOn,
   holidaysInYear,
   isWeekend,
@@ -48,6 +49,13 @@ describe("hari libur", () => {
     expect(isWeekend(new Date(2026, 2, 23))).toBe(false);
     expect(hasHolidayOn(SAMPLE_HOLIDAYS, new Date(2026, 11, 25, 15, 30))).toBe(true);
     expect(hasHolidayOn(SAMPLE_HOLIDAYS, NEW_YEARS_EVE.date)).toBe(false);
+  });
+
+  it("mencari nama tanggal tanpa peduli huruf besar, kosong = semua", () => {
+    const list = [NEW_YEARS_EVE, ...SAMPLE_HOLIDAYS];
+    expect(filterHolidaysByName(list, "  EVE ").map((h) => h.id)).toContain("nye");
+    expect(filterHolidaysByName(list, "zzz")).toEqual([]);
+    expect(filterHolidaysByName(list, "")).toHaveLength(list.length);
   });
 
   it("menulis perubahan saldo dengan tanda", () => {

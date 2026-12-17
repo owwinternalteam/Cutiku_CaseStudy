@@ -1,5 +1,5 @@
-import { Search } from "lucide-react";
 import { FilterBar } from "@/components/shared/filter-bar";
+import { SearchField } from "@/components/shared/search-field";
 import { STATUS_LABEL, type EmployeeFilter } from "../employees";
 import type { EmployeeStatus } from "../types";
 
@@ -27,17 +27,11 @@ export function EmployeeFilters({
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <label className="rounded-control bg-surface-default text-body focus-within:ring-ring flex h-11 items-center gap-2 px-3 focus-within:ring-2 sm:w-60">
-          <Search className="text-icon-secondary size-5" strokeWidth={2.25} aria-hidden />
-          <input
-            type="search"
-            value={value.query}
-            onChange={(event) => onChange({ ...value, query: event.target.value })}
-            placeholder="Search name or email"
-            aria-label="Search name or email"
-            className="text-text-primary placeholder:text-text-placeholder min-w-0 flex-1 bg-transparent outline-none"
-          />
-        </label>
+        <SearchField
+          value={value.query}
+          onChange={(query) => onChange({ ...value, query })}
+          placeholder="Search name or email"
+        />
         <FilterBar
           label="Employee filters"
           variant="solid"

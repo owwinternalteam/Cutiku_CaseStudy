@@ -29,6 +29,13 @@ export function countHolidays(holidays: Holiday[]): Record<HolidayFilter, number
   };
 }
 
+/** Tanggal yang namanya memuat `query` (huruf besar/kecil diabaikan). Kosong = semua */
+export function filterHolidaysByName(holidays: Holiday[], query: string): Holiday[] {
+  const term = query.trim().toLowerCase();
+  if (term === "") return holidays;
+  return holidays.filter((holiday) => holiday.name.toLowerCase().includes(term));
+}
+
 /** true kalau cuti bersama ini memotong saldo tahunan */
 export function deductsBalance(holiday: Holiday): boolean {
   return holiday.kind === "collective_leave" && holiday.deductsAnnual;
