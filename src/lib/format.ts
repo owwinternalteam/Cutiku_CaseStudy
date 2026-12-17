@@ -1,5 +1,25 @@
 const LOCALE = "en-GB";
 
+// Singkatan bulan selalu 3 huruf. Intl en-GB menulis September sebagai "Sept", jadi tidak dipakai.
+const SHORT_MONTHS = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+function shortMonth(date: Date): string {
+  return SHORT_MONTHS[date.getMonth()] ?? "";
+}
+
 /** "Thursday 3 December 2026" (tanpa koma, sesuai Figma) */
 export function formatLongDate(date: Date): string {
   return new Intl.DateTimeFormat(LOCALE, {
@@ -14,13 +34,7 @@ export function formatLongDate(date: Date): string {
 
 /** "4 Dec 2026" */
 export function formatShortDate(date: Date): string {
-  return new Intl.DateTimeFormat(LOCALE, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  })
-    .format(date)
-    .replace(".", "");
+  return `${formatDayMonth(date)} ${date.getFullYear()}`;
 }
 
 /** "Thu, 17 Dec 2026" (popover kalender tim) */
@@ -54,7 +68,7 @@ export function formatDays(days: number): string {
 
 /** "30 Nov" (tanpa tahun) */
 export function formatDayMonth(date: Date): string {
-  return new Intl.DateTimeFormat(LOCALE, { day: "numeric", month: "short" }).format(date);
+  return `${date.getDate()} ${shortMonth(date)}`;
 }
 
 /**
@@ -121,9 +135,9 @@ export function formatRelativeDateTime(date: Date, now: Date): string {
   return `${dayDiff === 0 ? "Today" : "Yesterday"}, ${time}`;
 }
 
-/** "December 2026" (judul kalender) */
+/** "Dec 2026": nama bulan singkat 3 huruf, dipakai judul semua kalender */
 export function formatMonthYear(date: Date): string {
-  return new Intl.DateTimeFormat(LOCALE, { month: "long", year: "numeric" }).format(date);
+  return `${shortMonth(date)} ${date.getFullYear()}`;
 }
 
 /** 8_598_323 → "8.2 MB", 2048 → "2 KB" (ukuran lampiran) */

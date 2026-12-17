@@ -20,6 +20,8 @@ export function TeamCalendarBoard({ calendar, month, view, today }: TeamCalendar
   return (
     <Panel
       title={formatMonthYear(month)}
+      // Lebar tetap: bulan terlebar ("May 2026", ±67px) + 20%, supaya tidak terpotong atau bergeser
+      titleClassName="w-21 shrink-0 tabular-nums"
       icon={CalendarDays}
       actions={<CalendarToolbar month={month} view={view} />}
     >

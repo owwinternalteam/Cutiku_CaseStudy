@@ -4,6 +4,7 @@ import { formatMonthYear } from "@/lib/format";
 import type { CalendarEvent, CalendarHoliday } from "./calendar-chips";
 import { CalendarLegend } from "./calendar-legend";
 import { DayCell } from "./day-cell";
+import { MonthSlide } from "./month-slide";
 
 type CalendarMonthProps = {
   /** Tanggal berapa saja di bulan yang ditampilkan */
@@ -67,30 +68,32 @@ export function CalendarMonth({
               </span>
             ))}
           </div>
-          <ol className="grid grid-cols-7 gap-1">
-            {weeks.flatMap((week, w) =>
-              week.map((cell, d) => {
-                const date = cell ?? addDays(gridStart, w * 7 + d);
-                const key = toDateKey(date);
-                const dayEvents = cell ? (eventsByDay.get(key) ?? []) : [];
-                return (
-                  <DayCell
-                    key={key}
-                    date={date}
-                    muted={cell === null || d >= 5}
-                    isToday={key === todayKey}
-                    events={dayEvents}
-                    holidays={cell ? (holidaysByDay.get(key) ?? []) : []}
-                    maxVisible={maxVisible}
-                    busyThreshold={busyThreshold}
-                    detail={dayEvents.length > 0 ? renderDayDetail?.(date) : undefined}
-                    detailClassName={detailClassName}
-                    detailSide={detailSide}
-                  />
-                );
-              }),
-            )}
-          </ol>
+          <MonthSlide monthIndex={first.getFullYear() * 12 + first.getMonth()}>
+            <ol className="grid grid-cols-7 gap-1">
+              {weeks.flatMap((week, w) =>
+                week.map((cell, d) => {
+                  const date = cell ?? addDays(gridStart, w * 7 + d);
+                  const key = toDateKey(date);
+                  const dayEvents = cell ? (eventsByDay.get(key) ?? []) : [];
+                  return (
+                    <DayCell
+                      key={key}
+                      date={date}
+                      muted={cell === null || d >= 5}
+                      isToday={key === todayKey}
+                      events={dayEvents}
+                      holidays={cell ? (holidaysByDay.get(key) ?? []) : []}
+                      maxVisible={maxVisible}
+                      busyThreshold={busyThreshold}
+                      detail={dayEvents.length > 0 ? renderDayDetail?.(date) : undefined}
+                      detailClassName={detailClassName}
+                      detailSide={detailSide}
+                    />
+                  );
+                }),
+              )}
+            </ol>
+          </MonthSlide>
         </div>
       </div>
     </section>
