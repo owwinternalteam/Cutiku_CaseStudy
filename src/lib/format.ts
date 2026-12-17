@@ -131,3 +131,8 @@ export function formatFileSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   return `${Number((bytes / (1024 * 1024)).toFixed(1))} MB`;
 }
+
+/** Label di tengah kalimat: "Annual leave" → "annual leave"; singkatan seperti "WFH" tetap */
+export function midSentence(label: string): string {
+  return /^[A-Z][a-z]/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label;
+}

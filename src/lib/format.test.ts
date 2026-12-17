@@ -16,6 +16,7 @@ import {
   formatSigned,
   formatSignedDays,
   formatWeekdayDate,
+  midSentence,
 } from "./format";
 
 describe("format", () => {
@@ -115,5 +116,12 @@ describe("format", () => {
     expect(formatFileSize(5 * 1024 * 1024)).toBe("5 MB");
     expect(formatFileSize(2048)).toBe("2 KB");
     expect(formatFileSize(100)).toBe("1 KB");
+  });
+});
+
+describe("midSentence", () => {
+  it("huruf pertama kecil, singkatan tetap", () => {
+    expect(midSentence("Annual leave")).toBe("annual leave");
+    expect(midSentence("WFH")).toBe("WFH");
   });
 });
