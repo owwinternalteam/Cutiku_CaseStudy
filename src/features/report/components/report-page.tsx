@@ -3,7 +3,6 @@
 import { SearchX } from "lucide-react";
 import { useState } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
-import { FilterBar } from "@/components/shared/filter-bar";
 import { PageHeader } from "@/components/shared/page-header";
 import { SegmentedTabs } from "@/components/shared/segmented-tabs";
 import { Button } from "@/components/ui/button";
@@ -15,13 +14,12 @@ import {
   filterRecords,
   periodPresets,
   summarize,
-  TYPE_LABEL,
   type ReportFilter,
 } from "../report";
 import { employeeReportCsv, typeReportCsv } from "../report-csv";
-import type { ReportData, ReportLeaveType } from "../types";
+import type { ReportData } from "../types";
 import { EmployeeReportTable } from "./employee-report-table";
-import { PeriodPicker } from "./period-picker";
+import { ReportFilters } from "./report-filters";
 import { ReportMetrics } from "./report-metrics";
 import { TypeReportTable } from "./type-report-table";
 
@@ -32,13 +30,16 @@ const VIEWS: { value: ReportView; label: string }[] = [
   { value: "type", label: "By type" },
 ];
 const NOTE = "All numbers in workdays; holidays & collective leave excluded.";
+/** Periode bawaan: tahun ini */
+const DEFAULT_PERIOD = "this_year";
 
 type ReportPageProps = { data: ReportData; today: Date };
 
 /** Isi halaman rekap cuti dan ekspor CSV (A-14, frame Figma 14–14e). */
 export function ReportPage({ data, today }: ReportPageProps) {
   const presets = periodPresets(today);
-  const defaults: ReportFilter = { range: presets[2]!.range, type: "all", team: "all" };
+  const defaultRange = presets.find((preset) => preset.key === DEFAULT_PERIOD)!.range;
+  const defaults: ReportFilter = { range: defaultRange, type: "all", team: "all" };
   const [filter, setFilter] = useState<ReportFilter>(defaults);
   const [view, setView] = useState<ReportView>("employee");
 
@@ -68,45 +69,14 @@ export function ReportPage({ data, today }: ReportPageProps) {
         }
       />
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2.5">
-          <PeriodPicker
-            value={filter.range}
-            presets={presets}
-            onChange={(range) => setFilter({ ...filter, range })}
-          />
-          <FilterBar
-            label="Report filters"
-            value={{ type: filter.type, team: filter.team }}
-            onChange={(next) =>
-              setFilter({
-                ...filter,
-                type: (next.type ?? "all") as ReportFilter["type"],
-                team: next.team ?? "all",
-              })
-            }
-            filters={[
-              {
-                key: "type",
-                label: "Type",
-                options: [
-                  { value: "all", label: "Type: All" },
-                  ...(Object.keys(TYPE_LABEL) as ReportLeaveType[]).map((type) => ({
-                    value: type,
-                    label: TYPE_LABEL[type],
-                  })),
-                ],
-              },
-              {
-                key: "team",
-                label: "Team",
-                options: [
-                  { value: "all", label: "Team: All" },
-                  ...data.teams.map((team) => ({ value: team, label: team })),
-                ],
-              },
-            ]}
-          />
-        </div>
+        <ReportFilters
+          value={filter}
+          onChange={setFilter}
+          defaults={defaults}
+          presets={presets}
+          defaultPeriodKey={DEFAULT_PERIOD}
+          teams={data.teams}
+        />
         <div className="self-start">
           <SegmentedTabs label="Report view" tabs={VIEWS} value={view} onChange={setView} />
         </div>
