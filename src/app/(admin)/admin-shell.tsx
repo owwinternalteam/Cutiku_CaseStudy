@@ -2,6 +2,7 @@ import { io } from "next/cache";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shared/app-shell";
 import { getApprovalQueue, requestSearchGroup } from "@/features/approval";
+import { signOutAction } from "@/features/auth";
 import { employeeSearchGroup, getEmployeeDirectory } from "@/features/employee";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
@@ -11,6 +12,7 @@ export const SAMPLE_ADMIN = {
   subtitle: "HR team",
   avatarSrc: "/sample/avatars/anggraini-putri.png",
   href: "/admin/profil",
+  signOut: signOutAction,
 };
 
 type AdminShellProps = {
