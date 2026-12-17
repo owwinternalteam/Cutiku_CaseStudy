@@ -1,10 +1,15 @@
-import { createNotification } from "@/features/notification";
+import { createNotification, getNotifications } from "@/features/notification";
 import { toDateKey } from "@/lib/calendar";
 import { overdueReminder } from "./approval-queue";
 import { getApprovalQueue } from "./queries";
 
-// Tanggal yang sudah dikirimi pengingat, supaya maksimal satu pengingat per hari
-const remindedOn = new Set<string>();
+/** Sudah ada pengingat antrian untuk admin hari ini? Dicek dari notifikasi yang tersimpan */
+async function remindedToday(today: string): Promise<boolean> {
+  const notifications = await getNotifications("admin");
+  return notifications.some(
+    (n) => n.kind === "approval_reminder" && toDateKey(n.createdAt) === today,
+  );
+}
 
 /**
  * Pengingat ke admin untuk pengajuan yang menunggu melewati batas hari kerja (A-05).
@@ -12,9 +17,7 @@ const remindedOn = new Set<string>();
  * Nanti jadi job terjadwal harian di server, isi pesannya tetap.
  */
 export async function sendOverdueReminder(): Promise<void> {
-  const today = toDateKey(new Date());
-  if (remindedOn.has(today)) return;
-  remindedOn.add(today);
+  if (await remindedToday(toDateKey(new Date()))) return;
   const queue = await getApprovalQueue();
   const message = overdueReminder(queue.requests, queue);
   if (!message) return;
