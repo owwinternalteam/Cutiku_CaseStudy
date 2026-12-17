@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getCancellationOption } from "@/domain/cancellation";
+import { getSessionRole } from "@/features/auth";
 import { isBeforeDay } from "@/lib/calendar";
 import { formatDays } from "@/lib/format";
 import { DEFAULT_ERROR_MESSAGE } from "@/lib/toast";
@@ -29,6 +30,12 @@ type SubmitResult = { ok: true; id: string; message: string } | { ok: false; mes
 
 const SUBMITTED_MESSAGE = "Request submitted. We'll let you know once HR decides.";
 const INVALID_MESSAGE = "Some fields need fixing. Check the form and try again.";
+const EMPLOYEE_ONLY = "Only employees can submit or cancel their own requests.";
+
+/** Cek role di server: admin atau yang belum masuk tidak bisa memanggil action karyawan */
+async function isEmployee(): Promise<boolean> {
+  return (await getSessionRole()) === "employee";
+}
 const LATE_TYPES = new Set(["late", "early_leave"]);
 
 /**
@@ -36,6 +43,7 @@ const LATE_TYPES = new Set(["late", "early_leave"]);
  * tanggal tidak boleh lewat (kecuali sakit), saldo dan kuota WFH cukup.
  */
 export async function submitLeaveRequestAction(input: unknown): Promise<SubmitResult> {
+  if (!(await isEmployee())) return { ok: false, message: EMPLOYEE_ONLY };
   const parsed = leaveRequestSchema.safeParse(input);
   if (!parsed.success) return { ok: false, message: INVALID_MESSAGE };
   const request = parsed.data;
@@ -76,6 +84,7 @@ const CLOSED_MESSAGE = "This request can no longer be cancelled.";
  * jadi tombol yang dimanipulasi di browser tetap tidak bisa membatalkan cuti yang sudah mulai.
  */
 export async function cancelLeaveRequestAction(input: unknown): Promise<CancellationResult> {
+  if (!(await isEmployee())) return { ok: false, message: EMPLOYEE_ONLY };
   const parsed = cancellationSchema.safeParse(input);
   if (!parsed.success) return { ok: false, message: DEFAULT_ERROR_MESSAGE };
   const { requestId, reason } = parsed.data;
