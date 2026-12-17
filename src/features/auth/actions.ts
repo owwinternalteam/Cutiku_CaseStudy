@@ -1,7 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { DEMO_SESSION_COOKIE, DEMO_SESSION_MAX_AGE_SECONDS } from "@/lib/demo-session";
 import { getRoleHomePath } from "./role-home";
 import { findSampleAccountRole } from "./sample-accounts";
 import { CREDENTIAL_ERROR_MESSAGE, type SignInState, signInSchema } from "./schema";
@@ -29,5 +31,21 @@ export async function signInAction(
   if (!role) {
     return { email: parsed.data.email, fieldErrors: {}, formError: CREDENTIAL_ERROR_MESSAGE };
   }
+  // Penanda masuk sementara (lihat lib/demo-session). "Remember me" = bertahan 30 hari
+  const store = await cookies();
+  store.set(DEMO_SESSION_COOKIE, role, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    ...(parsed.data.remember ? { maxAge: DEMO_SESSION_MAX_AGE_SECONDS } : {}),
+  });
   redirect(getRoleHomePath(role));
+}
+
+/** Keluar: hapus penanda masuk, lalu kembali ke halaman masuk. */
+export async function signOutAction() {
+  const store = await cookies();
+  store.delete(DEMO_SESSION_COOKIE);
+  redirect("/login");
 }
