@@ -1,6 +1,7 @@
 import { io } from "next/cache";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shared/app-shell";
+import { signOutAction } from "@/features/auth";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
 // Sementara: karyawan contoh dari Figma. Diganti user login begitu B-01 jalan.
@@ -23,6 +24,7 @@ export async function EmployeeShell({ breadcrumbs, children }: EmployeeShellProp
       user={SAMPLE_EMPLOYEE}
       breadcrumbs={breadcrumbs}
       badges={{ "/notifikasi": unread }}
+      signOutAction={signOutAction}
       notifications={
         <NotificationBell role="employee" notifications={notifications} now={new Date()} />
       }

@@ -19,6 +19,9 @@ type CalendarMonthProps = {
   busyThreshold?: number;
   /** Isi popover untuk hari yang punya entri; sel hari itu jadi bisa diklik */
   renderDayDetail?: (date: Date) => ReactNode;
+  /** Gaya dan sisi popover hari, kalau isinya punya ukuran sendiri (kalender perusahaan, Figma 10b) */
+  detailClassName?: string;
+  detailSide?: "bottom" | "right";
 };
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -42,6 +45,8 @@ export function CalendarMonth({
   maxVisible = 3,
   busyThreshold = 3,
   renderDayDetail,
+  detailClassName,
+  detailSide,
 }: CalendarMonthProps) {
   const first = new Date(month.getFullYear(), month.getMonth(), 1);
   const gridStart = addDays(first, -((first.getDay() + 6) % 7));
@@ -79,6 +84,8 @@ export function CalendarMonth({
                     maxVisible={maxVisible}
                     busyThreshold={busyThreshold}
                     detail={dayEvents.length > 0 ? renderDayDetail?.(date) : undefined}
+                    detailClassName={detailClassName}
+                    detailSide={detailSide}
                   />
                 );
               }),

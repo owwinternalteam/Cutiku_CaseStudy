@@ -12,6 +12,8 @@ type AppShellProps = {
   badges?: Partial<Record<string, number>>;
   /** Lonceng notifikasi di baris atas (dari `features/notification`) */
   notifications?: ReactNode;
+  /** Server action keluar dari `features/auth`, dipasang di menu kartu pengguna */
+  signOutAction?: () => Promise<void>;
   children: ReactNode;
 };
 
@@ -22,6 +24,7 @@ export function AppShell({
   breadcrumbs,
   badges,
   notifications,
+  signOutAction,
   children,
 }: AppShellProps) {
   return (
@@ -31,6 +34,7 @@ export function AppShell({
         user={user}
         homeHref={role === "admin" ? "/admin" : "/"}
         {...(badges ? { badges } : {})}
+        {...(signOutAction ? { signOutAction } : {})}
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar breadcrumbs={breadcrumbs} notifications={notifications} />

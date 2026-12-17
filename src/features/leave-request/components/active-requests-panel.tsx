@@ -31,7 +31,10 @@ export function ActiveRequestsPanel({ requests }: { requests: LeaveRequestSummar
       ) : (
         <ul className="flex flex-col">
           {requests.map((request) => (
-            <li key={request.id} className="border-border border-b last:border-b-0">
+            <li
+              key={request.id}
+              className="border-border border-b last:border-b-0 has-[>a:hover]:border-transparent [&:has(+li>a:hover)]:border-transparent"
+            >
               <Link
                 href={`/riwayat/${request.id}`}
                 className="hover:bg-surface-muted focus-visible:ring-ring flex items-center gap-3 rounded-sm px-3 py-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"

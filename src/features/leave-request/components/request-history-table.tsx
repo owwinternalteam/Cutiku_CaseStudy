@@ -30,7 +30,10 @@ export function RequestHistoryTable({ rows }: { rows: LeaveRequestSummary[] }) {
       </div>
       <ul className="flex flex-col">
         {rows.map((request) => (
-          <li key={request.id} className="border-border border-b last:border-b-0">
+          <li
+            key={request.id}
+            className="border-border border-b last:border-b-0 has-[>a:hover]:border-transparent [&:has(+li>a:hover)]:border-transparent"
+          >
             <Link
               href={`/riwayat/${request.id}`}
               className={cn(
