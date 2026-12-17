@@ -1,6 +1,7 @@
 import { io } from "next/cache";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shared/app-shell";
+import { signOutAction } from "@/features/auth";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
 // Sementara: admin contoh dari Figma. Diganti user login begitu B-01 tersambung Supabase.
@@ -28,6 +29,7 @@ export async function AdminShell({ breadcrumbs, badges, children }: AdminShellPr
       user={SAMPLE_ADMIN}
       breadcrumbs={breadcrumbs}
       badges={badges}
+      signOutAction={signOutAction}
       notifications={
         <NotificationBell role="admin" notifications={notifications} now={new Date()} />
       }
