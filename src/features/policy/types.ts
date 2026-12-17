@@ -1,8 +1,3 @@
-/** Status satu langkah di stepper setup awal kebijakan */
-export type SetupStepStatus = "done" | "current" | "upcoming";
-
-export type PolicySetupStep = { label: string; status: SetupStepStatus };
-
 export type DurationUnit = "full_day" | "half_day_morning" | "half_day_afternoon";
 
 /** Peristiwa cuti khusus dengan kuota hari sendiri (menikah, duka, dst) */
@@ -77,7 +72,6 @@ export type HolidayCalendar = {
 export type HolidaySummary = { year: number; dates: number; deductingDates: number };
 
 export type LeavePolicy = {
-  setupSteps: PolicySetupStep[];
   leaveTypes: LeaveType[];
   /** Jenis cuti dari template aturan umum Indonesia, dipakai tombol "Reset to template" */
   templateLeaveTypes: LeaveType[];
@@ -110,7 +104,6 @@ export type BalancePreviewRow = {
 
 /** Isi halaman preview saldo sebelum kebijakan diaktifkan */
 export type BalancePreview = {
-  setupSteps: PolicySetupStep[];
   employeeCount: number;
   proratedCount: number;
   waitingCount: number;
@@ -119,6 +112,5 @@ export type BalancePreview = {
   /** Kasus yang perlu dicek admin. null kalau tidak ada */
   attention: { employeeName: string; message: string } | null;
   rows: BalancePreviewRow[];
-  activeTypeCount: number;
   holidaySummary: HolidaySummary;
 };
