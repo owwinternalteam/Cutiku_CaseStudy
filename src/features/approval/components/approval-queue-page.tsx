@@ -1,10 +1,8 @@
 "use client";
 
 import { ListChecks } from "lucide-react";
-import Link from "next/link";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
-import { buttonVariants } from "@/components/ui/button";
 import type { FilterDefinition } from "@/components/shared/filter-bar";
 import { Pill } from "@/components/shared/pill";
 import {
@@ -15,6 +13,7 @@ import {
   type QueueFilter,
 } from "../approval-queue";
 import type { ApprovalQueue, ApprovalRequest } from "../types";
+import { ApprovalTabs } from "./approval-tabs";
 import { QueueBadge } from "./queue-badge";
 import { RequestCard } from "./request-card";
 import { RequestDecision } from "./request-decision";
@@ -25,10 +24,12 @@ import { useApprovalQueue } from "./use-approval-queue";
 const SORT_FILTER: FilterDefinition = {
   key: "sort",
   label: "Sort",
+  description: "Orders requests in the queue.",
+  highlightActive: false,
   options: [
-    { value: "nearest_start", label: "Sort: Nearest start date" },
-    { value: "longest_waiting", label: "Sort: Longest waiting first" },
-    { value: "newest", label: "Sort: Newest submitted" },
+    { value: "nearest_start", label: "Nearest start date", chipLabel: "Sort: Nearest start date" },
+    { value: "longest_waiting", label: "Longest waiting first" },
+    { value: "newest", label: "Newest submitted" },
   ],
 };
 
@@ -38,20 +39,22 @@ function statusFilter(
   ctx: { now: Date; overdueAfterDays: number },
 ): FilterDefinition {
   const days = ctx.overdueAfterDays;
-  const option = (value: QueueFilter["status"], label: string) => ({
+  const option = (value: QueueFilter["status"], label: string, chipLabel: string) => ({
     value,
     label,
+    chipLabel,
     count: requests.filter((r) => matches(r, { ...DEFAULT_QUEUE_FILTER, status: value }, ctx))
       .length,
   });
   return {
     key: "status",
     label: "Status",
+    description: "Filters by queue urgency.",
     options: [
-      option("all", "Status: All"),
-      option("waiting", `Waiting ≤ ${days} days`),
-      option("overdue", `Waiting > ${days} days`),
-      option("cancellation", "Cancellation requests"),
+      option("all", "All pending", "Status: All"),
+      option("waiting", `Waiting ≤ ${days} days`, `Status: Waiting ≤ ${days}d`),
+      option("overdue", `Waiting > ${days} days`, `Status: Waiting > ${days}d`),
+      option("cancellation", "Cancellation requests", "Status: Cancellation"),
     ],
   };
 }
@@ -75,11 +78,7 @@ export function ApprovalQueuePage({ data, teams, initialFilter }: ApprovalQueueP
       <PageHeader
         title="Approval queue"
         description={queueSummary(queue.requests, queue.ctx)}
-        actions={
-          <Link href="/admin/antrian/riwayat" className={buttonVariants({ variant: "outline" })}>
-            Approval history
-          </Link>
-        }
+        actions={<ApprovalTabs current="queue" />}
       />
       {empty ? (
         <EmptyState

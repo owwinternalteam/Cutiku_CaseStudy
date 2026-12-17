@@ -8,6 +8,7 @@ import { FIELD_BOX } from "@/components/shared/form-field";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { SolidRangeFilterChip } from "./solid-range-filter-chip";
 
 export type DateRange = { start: Date; end: Date };
 
@@ -20,7 +21,7 @@ type RangeOption = {
   count?: number;
 };
 
-type RangeFilterChipProps = {
+export type RangeFilterChipProps = {
   /** Teks chip, misalnya "Period: 2025" atau "Any date" */
   label: string;
   /** Nama filter untuk pembaca layar */
@@ -32,13 +33,26 @@ type RangeFilterChipProps = {
   /** Rentang awal di isian "Custom range" */
   range: DateRange;
   onApplyRange: (range: DateRange) => void;
+  /** solid: chip hitam saat bukan pilihan pertama, daftar bergaris, "Custom range…" (Figma 09s) */
+  variant?: "outline" | "solid";
+  /** Keterangan kecil di bawah daftar (gaya solid) */
+  description?: string;
 };
 
 const OPTION =
   "hover:bg-surface-control flex w-full items-center justify-between gap-3 rounded-sm px-3 py-2.5 text-left";
 
 /** Chip filter tanggal: pilihan cepat + rentang bebas di popover (rekap 14c, antrian 09s). */
-export function RangeFilterChip({
+export function RangeFilterChip(props: RangeFilterChipProps) {
+  return props.variant === "solid" ? (
+    <SolidRangeFilterChip {...props} />
+  ) : (
+    <OutlineRangeFilterChip {...props} />
+  );
+}
+
+/** Gaya bawaan: chip putih, pilihan cepat, dan isian rentang selalu tampil (rekap 14c). */
+function OutlineRangeFilterChip({
   label,
   name,
   options,
