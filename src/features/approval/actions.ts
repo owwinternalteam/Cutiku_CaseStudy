@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { getSessionRole } from "@/features/auth";
 import { recordAdminDecision } from "@/features/leave-request";
+import { createNotification } from "@/features/notification";
 import { DEFAULT_ERROR_MESSAGE } from "@/lib/toast";
+import { decisionNotification } from "./decision-notification";
 import { getApprovalQueue } from "./queries";
 import { decisionSchema } from "./schema";
 
@@ -32,6 +34,11 @@ export async function decideRequestAction(input: unknown): Promise<DecisionResul
 
   const saved = await recordAdminDecision(request.employeeRequestId, decision, note);
   if (!saved) return { ok: false, message: ALREADY_DECIDED };
+  // Setiap keputusan admin memicu notifikasi ke karyawan (PRD: titik sambung Orang 3 → Orang 1)
+  await createNotification("employee", {
+    ...decisionNotification(request, decision, note),
+    href: `/riwayat/${request.employeeRequestId}`,
+  });
   revalidatePath("/", "layout");
   return { ok: true };
 }
