@@ -9,12 +9,17 @@ export function toCsv(headers: string[], rows: (string | number)[][]): string {
   return [headers, ...rows].map((row) => row.map(cell).join(",")).join("\r\n");
 }
 
-/** Unduh teks CSV sebagai file di browser */
-export function downloadCsv(filename: string, csv: string): void {
-  const url = URL.createObjectURL(new Blob([`﻿${csv}`], { type: "text/csv;charset=utf-8" }));
+/** Unduh teks sebagai file di browser (CSV, iCal, dll.) */
+export function downloadText(filename: string, text: string, type: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type }));
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+/** Unduh teks CSV sebagai file. BOM di depan supaya Excel membaca UTF-8. */
+export function downloadCsv(filename: string, csv: string): void {
+  downloadText(filename, `\uFEFF${csv}`, "text/csv;charset=utf-8");
 }
