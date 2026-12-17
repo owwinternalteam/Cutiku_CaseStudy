@@ -50,6 +50,8 @@ export function HolidaysPage({ data }: { data: HolidayCalendar }) {
       />
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          {/* Selalu tampil di paling kiri, supaya posisinya tidak bergeser saat tahun kosong */}
+          <SearchField value={query} onChange={setQuery} placeholder="Search holiday name" />
           <YearSwitcher
             year={year}
             onChange={(next) => {
@@ -58,25 +60,22 @@ export function HolidaysPage({ data }: { data: HolidayCalendar }) {
             }}
           />
           {inYear.length > 0 ? (
-            <>
-              <SearchField value={query} onChange={setQuery} placeholder="Search holiday name" />
-              <SegmentedTabs
-                label="Filter dates"
-                value={filter}
-                onChange={setFilter}
-                tabs={[
-                  { value: "all", label: `All (${counts.all})` },
-                  {
-                    value: "public_holiday",
-                    label: `Public holidays (${counts.public_holiday})`,
-                  },
-                  {
-                    value: "collective_leave",
-                    label: `Collective leave (${counts.collective_leave})`,
-                  },
-                ]}
-              />
-            </>
+            <SegmentedTabs
+              label="Filter dates"
+              value={filter}
+              onChange={setFilter}
+              tabs={[
+                { value: "all", label: `All (${counts.all})` },
+                {
+                  value: "public_holiday",
+                  label: `Public holidays (${counts.public_holiday})`,
+                },
+                {
+                  value: "collective_leave",
+                  label: `Collective leave (${counts.collective_leave})`,
+                },
+              ]}
+            />
           ) : null}
         </div>
         {source ? <p className="text-caption text-text-secondary">Source: {source}</p> : null}
