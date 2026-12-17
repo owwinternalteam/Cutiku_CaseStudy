@@ -1,10 +1,15 @@
 import { io } from "next/cache";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shared/app-shell";
+import { signOutAction } from "@/features/auth";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
 // Sementara: karyawan contoh dari Figma. Diganti user login begitu B-01 jalan.
-export const SAMPLE_EMPLOYEE = { name: "Rina Anggraini", subtitle: "Marketing team" };
+export const SAMPLE_EMPLOYEE = {
+  name: "Rina Anggraini",
+  subtitle: "Marketing team",
+  signOut: signOutAction,
+};
 
 type EmployeeShellProps = {
   breadcrumbs: { label: string; href?: string }[];
