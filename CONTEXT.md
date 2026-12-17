@@ -13,10 +13,11 @@ AI: kalau nemu istilah baru, tambahkan di sini dulu sebelum dipakai.
 
 ## Akses
 
-| Istilah           | Label UI | Nama di kode      | Arti                                                                                         |
-| ----------------- | -------- | ----------------- | -------------------------------------------------------------------------------------------- |
-| Masuk             | Sign in  | `signInAction`    | Masuk dengan email kerja + password dari HR. Belum punya akun atau lupa password: hubungi HR |
-| Halaman awal role | —        | `getRoleHomePath` | Setelah masuk: admin ke `/admin`, karyawan ke `/`                                            |
+| Istilah           | Label UI   | Nama di kode                         | Arti                                                                                                                                                                         |
+| ----------------- | ---------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Masuk             | Sign in    | `signInAction`                       | Masuk dengan email kerja + password dari HR. Belum punya akun atau lupa password: hubungi HR                                                                                 |
+| Halaman awal role | —          | `getRoleHomePath`                    | Setelah masuk: admin ke `/admin`, karyawan ke `/`                                                                                                                            |
+| Profil saya       | My profile | `AccountProfile` (`getAdminProfile`) | Data akun yang login (nama, email kerja, ID, tim, tanggal gabung, peran), pilihan bahasa, dan tombol keluar. Dibuka dari kartu user di menu samping (admin: `/admin/profil`) |
 
 ## Pengajuan
 

@@ -113,7 +113,7 @@ export function Sidebar({ role, badges, user, homeHref }: SidebarProps) {
             onNavigate={close}
           />
         </div>
-        <UserCard user={user} />
+        <UserCard user={user} onNavigate={close} />
       </motion.aside>
     </MotionConfig>
   );
