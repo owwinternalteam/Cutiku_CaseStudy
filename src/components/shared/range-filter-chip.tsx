@@ -1,30 +1,32 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
+import { Check } from "lucide-react";
 import { useState } from "react";
-import { DateField } from "@/components/shared/date-range-picker";
-import { CHIP_CLASS } from "@/components/shared/filter-bar";
-import { FIELD_BOX } from "@/components/shared/form-field";
-import { Button } from "@/components/ui/button";
+import {
+  SOLID_MENU_CLASS,
+  SolidChevron,
+  SolidMenuDescription,
+  solidChipClass,
+} from "@/components/shared/filter-bar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { SolidRangeFilterChip } from "./solid-range-filter-chip";
+import { CustomRangeFields } from "./custom-range-fields";
 
 export type DateRange = { start: Date; end: Date };
 
 type RangeOption = {
   value: string;
   label: string;
-  /** Baris kecil di bawah label, misalnya "Dec 2026" */
+  /** Keterangan kecil di kanan, misalnya "Dec 2026" */
   caption?: string;
-  /** Jumlah data, tampil di kanan */
+  /** Jumlah data, tampil di kanan (didahulukan dari caption) */
   count?: number;
 };
 
-export type RangeFilterChipProps = {
-  /** Teks chip, misalnya "Period: 2025" atau "Any date" */
+type RangeFilterChipProps = {
+  /** Teks chip, misalnya "Any date" atau "1 Jan – 31 Dec 2026" */
   label: string;
-  /** Nama filter untuk pembaca layar */
+  /** Nama filter, dipakai di chip aktif ("Date: …") dan pembaca layar */
   name: string;
   options: RangeOption[];
   /** Pilihan aktif, atau "custom" kalau memakai rentang bebas */
@@ -33,26 +35,47 @@ export type RangeFilterChipProps = {
   /** Rentang awal di isian "Custom range" */
   range: DateRange;
   onApplyRange: (range: DateRange) => void;
-  /** solid: chip hitam saat bukan pilihan pertama, daftar bergaris, "Custom range…" (Figma 09s) */
-  variant?: "outline" | "solid";
-  /** Keterangan kecil di bawah daftar (gaya solid) */
+  /** Keterangan kecil di bawah daftar */
   description?: string;
+  /** Pilihan bawaan (chip putih). Kosong = pilihan pertama */
+  defaultValue?: string;
+  /** Chip selalu bertulis "Nama: label", juga saat bawaan (misalnya "Period: 2026") */
+  alwaysShowName?: boolean;
 };
 
-const OPTION =
-  "hover:bg-surface-control flex w-full items-center justify-between gap-3 rounded-sm px-3 py-2.5 text-left";
+// Baris pilihan seperti dropdown filter solid. Hover/fokus: garisnya dan garis baris di atasnya hilang
+const ITEM =
+  "group/opt hover:bg-surface-muted focus-visible:bg-surface-muted aria-selected:bg-surface-muted flex w-full items-center rounded-sm px-3 text-left outline-none";
+const LINE =
+  "border-border flex flex-1 items-center gap-3 border-b py-3 group-hover/opt:border-transparent group-focus-visible/opt:border-transparent [[role=option]:has(+[role=option]:hover)_&]:border-transparent";
 
-/** Chip filter tanggal: pilihan cepat + rentang bebas di popover (rekap 14c, antrian 09s). */
-export function RangeFilterChip(props: RangeFilterChipProps) {
-  return props.variant === "solid" ? (
-    <SolidRangeFilterChip {...props} />
-  ) : (
-    <OutlineRangeFilterChip {...props} />
+type RowProps = {
+  label: string;
+  selected: boolean;
+  /** Angka atau keterangan kecil di kanan, misalnya "12" atau "Dec 2026" */
+  meta?: number | string | undefined;
+  onClick: () => void;
+};
+
+function Row({ label, selected, meta, onClick }: RowProps) {
+  return (
+    <button type="button" role="option" aria-selected={selected} onClick={onClick} className={ITEM}>
+      <span className={LINE}>
+        <span className="text-body text-text-primary flex-1">{label}</span>
+        {meta === undefined ? null : (
+          <span className="text-caption text-text-secondary">{meta}</span>
+        )}
+        {selected ? <Check className="text-icon-primary size-4 shrink-0" aria-hidden /> : null}
+      </span>
+    </button>
   );
 }
 
-/** Gaya bawaan: chip putih, pilihan cepat, dan isian rentang selalu tampil (rekap 14c). */
-function OutlineRangeFilterChip({
+/**
+ * Chip filter tanggal gaya solid (Figma 09s, 14c): pilihan cepat dengan jumlah/keterangan,
+ * "Custom range…" membuka isian tanggal. Chip hitam saat bukan pilihan bawaan.
+ */
+export function RangeFilterChip({
   label,
   name,
   options,
@@ -60,84 +83,58 @@ function OutlineRangeFilterChip({
   onSelect,
   range,
   onApplyRange,
+  description,
+  defaultValue,
+  alwaysShowName = false,
 }: RangeFilterChipProps) {
   const [open, setOpen] = useState(false);
-  const [custom, setCustom] = useState<DateRange>(range);
-  const invalid = custom.end < custom.start;
+  const [showCustom, setShowCustom] = useState(false);
+  const active = value !== (defaultValue ?? options[0]?.value);
+
+  const choose = (next: string) => {
+    onSelect(next);
+    setOpen(false);
+  };
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger
-        aria-label={`${name}: ${label}`}
-        className={cn(CHIP_CLASS, "data-[state=open]:bg-surface-control pr-3.5 pl-4")}
-      >
-        {label}
-        <ChevronDown className="text-text-secondary size-4" aria-hidden />
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) setShowCustom(value === "custom");
+      }}
+    >
+      <PopoverTrigger aria-label={`${name}: ${label}`} className={solidChipClass(active)}>
+        {active || alwaysShowName ? `${name}: ${label}` : label}
+        <SolidChevron active={active} />
       </PopoverTrigger>
-      <PopoverContent className="flex w-80 flex-col gap-1 p-2">
-        <div role="listbox" aria-label={name}>
-          {options.map((option) => {
-            const selected = option.value === value;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                role="option"
-                aria-selected={selected}
-                onClick={() => {
-                  onSelect(option.value);
-                  setOpen(false);
-                }}
-                className={cn(OPTION, selected && "bg-surface-info-soft")}
-              >
-                <span className="flex flex-col">
-                  <span className="text-body text-text-primary">{option.label}</span>
-                  {option.caption ? (
-                    <span className="text-caption text-text-secondary">{option.caption}</span>
-                  ) : null}
-                </span>
-                <span className="text-caption text-text-secondary flex items-center gap-2">
-                  {option.count}
-                  {selected ? (
-                    <Check className="text-text-primary size-4" strokeWidth={2.5} aria-hidden />
-                  ) : null}
-                </span>
-              </button>
-            );
-          })}
+      <PopoverContent className={cn(SOLID_MENU_CLASS, "gap-0")}>
+        <div role="listbox" aria-label={name} className="flex flex-col gap-1">
+          {options.map((option) => (
+            <Row
+              key={option.value}
+              label={option.label}
+              meta={option.count ?? option.caption}
+              selected={option.value === value}
+              onClick={() => choose(option.value)}
+            />
+          ))}
+          <Row
+            label="Custom range…"
+            selected={value === "custom"}
+            onClick={() => setShowCustom(true)}
+          />
         </div>
-        <div className="border-border flex flex-col gap-3 border-t px-1 pt-3 pb-1">
-          <div className="flex gap-2">
-            <DateField
-              label="Custom range: from"
-              value={custom.start}
-              className={`${FIELD_BOX} h-11`}
-              onChange={(start) => setCustom({ ...custom, start })}
-            />
-            <DateField
-              label="to"
-              value={custom.end}
-              className={`${FIELD_BOX} h-11`}
-              onChange={(end) => setCustom({ ...custom, end })}
-            />
-          </div>
-          {invalid ? (
-            <p role="alert" className="text-caption text-surface-danger">
-              The end date is before the start date.
-            </p>
-          ) : null}
-          <Button
-            size="sm"
-            className="self-end"
-            disabled={invalid}
-            onClick={() => {
-              onApplyRange(custom);
+        {showCustom ? (
+          <CustomRangeFields
+            initial={range}
+            onApply={(next) => {
+              onApplyRange(next);
               setOpen(false);
             }}
-          >
-            Apply
-          </Button>
-        </div>
+          />
+        ) : null}
+        <SolidMenuDescription>{description}</SolidMenuDescription>
       </PopoverContent>
     </Popover>
   );

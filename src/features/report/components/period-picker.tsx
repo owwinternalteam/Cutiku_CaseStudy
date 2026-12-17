@@ -7,16 +7,21 @@ import type { DateRange } from "../types";
 type PeriodPickerProps = {
   value: DateRange;
   presets: PeriodPreset[];
+  /** Pilihan cepat bawaan halaman: chip putih. Selain itu chip hitam */
+  defaultKey: string;
   onChange: (range: DateRange) => void;
 };
 
-/** Chip "Period: …" yang membuka pilihan cepat dan rentang bebas (Figma 14c). */
-export function PeriodPicker({ value, presets, onChange }: PeriodPickerProps) {
+/** Chip "Period: …" gaya solid: pilihan cepat dan rentang bebas (Figma 14c). */
+export function PeriodPicker({ value, presets, defaultKey, onChange }: PeriodPickerProps) {
   const selected = findPreset(value, presets);
   return (
     <RangeFilterChip
+      alwaysShowName
+      defaultValue={defaultKey}
       name="Period"
-      label={`Period: ${periodLabel(value, presets)}`}
+      description="Counts approved requests in this period."
+      label={periodLabel(value, presets)}
       options={presets.map((preset) => ({
         value: preset.key,
         label: preset.label,

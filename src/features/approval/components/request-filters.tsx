@@ -91,7 +91,6 @@ export function RequestFilters<F extends BaseRequestFilter>({
       {chip(typeFilter, value.type)}
       {chip(teamFilter, value.team)}
       <RangeFilterChip
-        variant="solid"
         name="Date"
         description="Filters by requested leave dates."
         label={dateFilterLabel(value)}
