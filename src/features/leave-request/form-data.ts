@@ -34,6 +34,7 @@ export async function getRequestFormData(today: Date): Promise<RequestFormData> 
       .filter((absence) => absence.memberId !== CURRENT_MEMBER_ID)
       .map(({ memberId, start, end }) => ({ memberId, start, end })),
     teamSize: team.members.length,
+    employeeName: team.members.find((member) => member.id === CURRENT_MEMBER_ID)?.name ?? "",
     specialEvents: types.find((type) => type.id === "special_leave")?.events ?? [],
     today,
   };

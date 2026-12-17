@@ -1,15 +1,11 @@
 import type { AdminDecision } from "@/domain/request-status";
 import { REQUEST_TYPE_LABEL } from "@/features/leave-request";
 import type { NotificationKind } from "@/features/notification";
-import { formatDateRange, formatDays } from "@/lib/format";
+import { formatDateRange, formatDays, midSentence } from "@/lib/format";
 import { balanceChange, deductsAnnual } from "./approval-queue";
 import type { ApprovalRequest } from "./types";
 
 type DecisionNotification = { kind: NotificationKind; message: string };
-
-/** "Annual leave" → "annual leave" di tengah kalimat; singkatan seperti "WFH" tetap */
-const midSentence = (label: string) =>
-  /^[A-Z][a-z]/.test(label) ? label.charAt(0).toLowerCase() + label.slice(1) : label;
 
 /**
  * Notifikasi ke karyawan setelah admin memutuskan (B-03, PRD tabel UX copy "Notifikasi"):

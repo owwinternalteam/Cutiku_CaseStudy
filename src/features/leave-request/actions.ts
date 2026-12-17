@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getCancellationOption } from "@/domain/cancellation";
 import { getSessionRole } from "@/features/auth";
+import { createNotification } from "@/features/notification";
 import { isBeforeDay } from "@/lib/calendar";
 import { formatDays } from "@/lib/format";
 import { DEFAULT_ERROR_MESSAGE } from "@/lib/toast";
@@ -15,6 +16,7 @@ import {
 } from "./queries";
 import { findSpecialEvent, type SpecialEvent } from "./request-form-state";
 import { buildRequestSummary, requestedWorkdays } from "./request-summary";
+import { submissionNotification } from "./submission-notification";
 import { cancellationSchema, leaveRequestSchema, type LeaveRequestInput } from "./schema";
 
 /** Keterangan jenis untuk admin: peristiwa cuti khusus atau jam izin */
@@ -69,6 +71,11 @@ export async function submitLeaveRequestAction(input: unknown): Promise<SubmitRe
     reason: request.reason,
     typeDetail: typeDetail(request, data.specialEvents),
     attachmentName: request.attachmentName ?? null,
+  });
+  // Admin HR diberi tahu ada pengajuan baru di antrian (PRD UX copy "Admin: pengajuan baru")
+  await createNotification("admin", {
+    ...submissionNotification(request, data.employeeName, days),
+    href: "/admin/antrian",
   });
   revalidatePath("/", "layout");
   return { ok: true, id, message: SUBMITTED_MESSAGE };
