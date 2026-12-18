@@ -149,7 +149,10 @@ export function calendarIcs(calendar: CompanyCalendar, absences: CompanyAbsence[
 
 /** Pengajuan yang menyentuh rentang tanggal (untuk ekspor bulan atau minggu yang dilihat) */
 export function absencesBetween(absences: CompanyAbsence[], start: Date, end: Date) {
-  return absences.filter((a) => a.start <= end && a.end >= start);
+  // Bandingkan per tanggal, bukan jam: tanggal dari server ber-zona UTC (Vercel) tiba di browser
+  // sebagai 07:00 WIB, sehingga cuti yang mulai di hari itu sempat tidak terhitung
+  const [from, to] = [toDateKey(start), toDateKey(end)];
+  return absences.filter((a) => toDateKey(a.start) <= to && toDateKey(a.end) >= from);
 }
 
 /** Siapa yang off di hari itu. Sabtu/Minggu kosong karena bukan hari kerja. */
