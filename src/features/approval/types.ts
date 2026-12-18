@@ -10,6 +10,8 @@ export type Absentee = {
   department: string;
   avatarSrc?: string;
   kind: AbsenceKind;
+  /** Label pill kalau beda dari jenisnya, misalnya "Special leave" atau "Early leave" */
+  label?: string;
   /** Keterangan waktu, misalnya "sampai 4 Des 2026" atau "Datang 10.00" */
   note: string;
 };
@@ -36,7 +38,8 @@ export type AttendanceDay = {
 export type TodayOverview = {
   today: Date;
   teamSize: number;
-  overdueAfterDays: number;
+  /** Batas "menunggu terlalu lama" dari kebijakan (A-05), dalam hari kerja */
+  overdueAfterWorkdays: number;
   counts: { outOfOffice: number; overdue: number; queue: number; cancellation: number };
   absentees: Absentee[];
   nextInQueue: QueueItem[];
@@ -48,7 +51,8 @@ export type RequestType = LeaveRequestType;
 
 type ApprovalHistoryEntry = {
   label: string;
-  status: "approved" | "completed" | "rejected";
+  /** pending = pengajuan lain yang masih menunggu keputusan */
+  status: "pending" | "approved" | "completed" | "rejected";
 };
 
 /** Satu pengajuan (atau permintaan batal) yang menunggu keputusan admin */
@@ -86,7 +90,10 @@ export type ApprovalRequest = {
 export type ApprovalQueue = {
   /** "Sekarang" untuk menghitung lama menunggu */
   now: Date;
-  overdueAfterDays: number;
+  /** Batas "menunggu terlalu lama" dari kebijakan (A-05), dalam hari kerja */
+  overdueAfterWorkdays: number;
+  /** Hari libur nasional dan cuti bersama, tidak dihitung sebagai hari menunggu */
+  holidays: Date[];
   /** Batas peringatan kapasitas tim dari kebijakan (A-07), dalam persen */
   teamCapacityPercent: number;
   requests: ApprovalRequest[];

@@ -5,7 +5,13 @@ type CalendarHoliday = TeamCalendar["holidays"][number];
 /** Jenis di kalender perusahaan. Admin melihat jenis lengkap, termasuk sakit */
 export type CompanyAbsenceType = "annual" | "sick" | "special" | "wfh" | "late" | "early";
 
-export type CompanyEmployee = { id: string; name: string; team: string; role: string };
+export type CompanyEmployee = {
+  id: string;
+  name: string;
+  team: string;
+  role: string;
+  avatarSrc?: string;
+};
 
 /** Satu pengajuan disetujui atau masih menunggu (A-06) */
 export type CompanyAbsence = {

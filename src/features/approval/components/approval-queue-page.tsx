@@ -12,6 +12,8 @@ import {
   matches,
   queueSummary,
   requestSummary,
+  workdaysLabel,
+  type OverdueContext,
   type QueueFilter,
 } from "../approval-queue";
 import type { ApprovalQueue, ApprovalRequest } from "../types";
@@ -33,11 +35,8 @@ const SORT_FILTER: FilterDefinition = {
 };
 
 /** Filter status antrian dengan jumlah per pilihan (Figma 09u) */
-function statusFilter(
-  requests: ApprovalRequest[],
-  ctx: { now: Date; overdueAfterDays: number },
-): FilterDefinition {
-  const days = ctx.overdueAfterDays;
+function statusFilter(requests: ApprovalRequest[], ctx: OverdueContext): FilterDefinition {
+  const limit = workdaysLabel(ctx.overdueAfterWorkdays);
   const option = (value: QueueFilter["status"], label: string) => ({
     value,
     label,
@@ -49,8 +48,8 @@ function statusFilter(
     label: "Status",
     options: [
       option("all", "Status: All"),
-      option("waiting", `Waiting ≤ ${days} days`),
-      option("overdue", `Waiting > ${days} days`),
+      option("waiting", `Waiting ≤ ${limit}`),
+      option("overdue", `Waiting > ${limit}`),
       option("cancellation", "Cancellation requests"),
     ],
   };

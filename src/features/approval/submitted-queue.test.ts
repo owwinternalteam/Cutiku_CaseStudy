@@ -82,7 +82,7 @@ describe("pengajuan baru di antrian admin", () => {
 
   it("izin pulang cepat masuk filter Late arrival", () => {
     const request = toApprovalRequest({ ...base, type: "early_leave", days: 0.5 }, submitter, team);
-    const ctx = { now: new Date(2026, 11, 17), overdueAfterDays: 3 };
+    const ctx = { now: new Date(2026, 11, 17), overdueAfterWorkdays: 2, holidays: [] };
     expect(matches(request, { ...DEFAULT_QUEUE_FILTER, type: "late" }, ctx)).toBe(true);
     expect(request.availableBalance).toBe(5.5);
   });

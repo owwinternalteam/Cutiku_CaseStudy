@@ -3,15 +3,16 @@ import { formatCount } from "@/lib/format";
 import type { TodayOverview } from "../types";
 import { KpiCard } from "@/components/shared/kpi-card";
 import { OutOfOfficeCard } from "./out-of-office-card";
+import { workdaysLabel } from "../approval-queue";
 
 type SummaryBoardProps = {
   counts: TodayOverview["counts"];
   teamSize: number;
-  overdueAfterDays: number;
+  overdueAfterWorkdays: number;
 };
 
 /** Papan ringkasan: tidak di kantor, menunggu terlalu lama, antrian, pembatalan. */
-export function SummaryBoard({ counts, teamSize, overdueAfterDays }: SummaryBoardProps) {
+export function SummaryBoard({ counts, teamSize, overdueAfterWorkdays }: SummaryBoardProps) {
   return (
     <section
       aria-label="Today's summary"
@@ -22,7 +23,7 @@ export function SummaryBoard({ counts, teamSize, overdueAfterDays }: SummaryBoar
       </div>
       <KpiCard
         title="Waiting too long"
-        description={`More than ${overdueAfterDays} days`}
+        description={`More than ${workdaysLabel(overdueAfterWorkdays)}`}
         icon={Hourglass}
         value={formatCount(counts.overdue)}
         href="/admin/antrian"
