@@ -29,8 +29,10 @@ type UserCardProps = {
   onNavigate?: () => void;
 };
 
+// shrink-0: menu samping berupa kolom flex. Tanpa ini, di layar pendek kartu ikut menyusut
+// dan overflow-hidden memotong foto atas-bawah
 const CARD =
-  "ease-smooth collapsed:px-2.5 flex w-full items-center gap-4 overflow-hidden rounded-md px-5 py-4 text-left transition-[padding] duration-300";
+  "ease-smooth collapsed:px-2.5 flex w-full shrink-0 items-center gap-4 overflow-hidden rounded-md px-5 py-4 text-left transition-[padding] duration-300";
 
 /**
  * Kartu pengguna yang sedang login di bawah menu samping. Diklik membuka menu
