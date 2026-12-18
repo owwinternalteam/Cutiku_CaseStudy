@@ -13,6 +13,7 @@ export {
   recordAdminDecision,
 } from "./queries";
 export type {
+  LeaveRequestDetail,
   LeaveRequestSummary,
   PendingCancellation,
   RequestType,

@@ -1,7 +1,7 @@
 import { io } from "next/cache";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/shared/app-shell";
-import { sendOverdueReminder } from "@/features/approval";
+import { getApprovalQueue, sendOverdueReminder } from "@/features/approval";
 import { signOutAction } from "@/features/auth";
 import { getNotifications, NotificationBell } from "@/features/notification";
 
@@ -15,17 +15,17 @@ export const SAMPLE_ADMIN = {
 
 type AdminShellProps = {
   breadcrumbs: { label: string; href?: string }[];
-  /** Angka di menu samping, misalnya antrian approval */
-  badges?: Record<string, number>;
   children: ReactNode;
 };
 
 /** AppShell admin dengan lonceng notifikasi (B-03). Bisa dipakai semua halaman admin. */
-export async function AdminShell({ breadcrumbs, badges, children }: AdminShellProps) {
+export async function AdminShell({ breadcrumbs, children }: AdminShellProps) {
   // Jam dibaca per request (lonceng menampilkan "1 hour ago"), bukan saat prerender
   await io();
   await sendOverdueReminder();
-  const notifications = await getNotifications("admin");
+  const [notifications, queue] = await Promise.all([getNotifications("admin"), getApprovalQueue()]);
+  // Badge antrian di menu samping (A-02), sama di semua halaman admin
+  const badges = { "/admin/antrian": queue.requests.length };
   return (
     <AppShell
       role="admin"

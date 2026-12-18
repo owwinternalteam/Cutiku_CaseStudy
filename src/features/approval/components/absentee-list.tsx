@@ -87,7 +87,9 @@ export function AbsenteeList({ absentees }: { absentees: Absentee[] }) {
                 subtitle={person.department}
                 meta={person.note}
                 {...(person.avatarSrc ? { avatarSrc: person.avatarSrc } : {})}
-                trailing={<Pill tone={person.kind}>{ABSENCE_KIND_LABEL[person.kind]}</Pill>}
+                trailing={
+                  <Pill tone={person.kind}>{person.label ?? ABSENCE_KIND_LABEL[person.kind]}</Pill>
+                }
               />
             ))}
           </ul>
