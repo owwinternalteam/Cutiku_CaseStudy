@@ -45,6 +45,22 @@ describe("company calendar", () => {
     expect(dayOutSummary(thursday)).toBe("6 people out · 3 leave · 2 WFH · 1 late arrival");
   });
 
+  it("hari pertama cuti tetap terhitung walau tanggalnya membawa jam (zona waktu server beda)", () => {
+    const shifted = SAMPLE_ABSENCES.map((a) => ({
+      ...a,
+      start: new Date(a.start.getTime() + 7 * 3_600_000),
+      end: new Date(a.end.getTime() + 7 * 3_600_000),
+    }));
+    const tuesday = new Date(2026, 11, 15);
+    const wednesday = new Date(2026, 11, 16);
+    expect(absencesOn(shifted, wednesday).map((a) => a.employeeId)).toEqual([
+      "andi",
+      "dewi",
+      "fajar",
+    ]);
+    expect(absencesOn(shifted, tuesday).map((a) => a.employeeId)).toEqual(["citra"]);
+  });
+
   it("minggu mulai Senin", () => {
     const start = startOfWeek(new Date(2026, 11, 3));
     expect(start).toEqual(new Date(2026, 10, 30));
