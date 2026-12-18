@@ -2,78 +2,36 @@ import {
   getPendingCancellations,
   getPendingSubmissions,
   getRequestHistory,
+  type LeaveRequestSummary,
 } from "@/features/leave-request";
+import { getCompanyCalendar } from "@/features/company-calendar";
 import { getHolidayCalendar, getLeavePolicy } from "@/features/policy";
 import { getTeamCalendar } from "@/features/team-calendar";
+import { recentHistory } from "./recent-history";
 import { SAMPLE_HISTORY } from "./sample-history";
 import { RINA, RINA_CONTEXT, SAMPLE_QUEUE } from "./sample-queue";
 import { toApprovalRequest, toCancellationApproval } from "./submitted-queue";
+import { absenteesOn } from "./out-today";
 import { summarizeQueue } from "./today-queue";
 import type { ApprovalHistory, ApprovalQueue, ApprovalRequest, TodayOverview } from "./types";
 
 /**
  * Data dashboard admin hari ini (A-01). Angka antrian dan "Next in queue" dihitung dari antrian
- * approval; yang off hari ini dan kehadiran minggu ini masih DATA CONTOH. Nanti query Supabase.
+ * approval, yang off hari ini dari kalender perusahaan (A-06). Kehadiran minggu ini masih DATA CONTOH.
+ * Nanti query Supabase, bentuk datanya tetap.
  */
 export async function getTodayOverview(): Promise<TodayOverview> {
-  const queue = await getApprovalQueue();
+  const today = new Date(2026, 11, 3);
+  const [queue, calendar] = await Promise.all([getApprovalQueue(), getCompanyCalendar()]);
   const { counts, nextInQueue } = summarizeQueue(queue);
+  const absentees = absenteesOn(calendar, today);
   return {
-    today: new Date(2026, 11, 3),
+    today,
     teamSize: 42,
     overdueAfterWorkdays: queue.overdueAfterWorkdays,
-    counts: { ...counts, outOfOffice: 6 },
+    counts: { ...counts, outOfOffice: absentees.length },
+    absentees,
     nextInQueue,
-    absentees: [
-      {
-        id: "1",
-        name: "Bagus Santoso",
-        department: "Marketing",
-        avatarSrc: "/sample/avatars/bagus-santoso.png",
-        kind: "annual",
-        note: "until 4 Dec 2026",
-      },
-      {
-        id: "2",
-        name: "Eka Putri",
-        department: "Finance",
-        avatarSrc: "/sample/avatars/eka-putri.png",
-        kind: "sick",
-        note: "Today",
-      },
-      {
-        id: "3",
-        name: "Joko Susilo",
-        department: "Engineering",
-        avatarSrc: "/sample/avatars/joko-susilo.png",
-        kind: "annual",
-        note: "until 7 Dec 2026",
-      },
-      {
-        id: "4",
-        name: "Andi Wijaya",
-        department: "Marketing",
-        avatarSrc: "/sample/avatars/andi-wijaya.png",
-        kind: "late",
-        note: "Arrives 10:00",
-      },
-      {
-        id: "5",
-        name: "Citra Lestari",
-        department: "Marketing",
-        avatarSrc: "/sample/avatars/citra-lestari.png",
-        kind: "wfh",
-        note: "Today",
-      },
-      {
-        id: "6",
-        name: "Lukman Hakim",
-        department: "Engineering",
-        avatarSrc: "/sample/avatars/lukman-hakim.png",
-        kind: "wfh",
-        note: "Today",
-      },
-    ],
     attendanceWeek: [
       { day: "mon", label: "M", percent: 67, tone: "late" },
       { day: "tue", label: "T", percent: 100, tone: "present" },
@@ -88,23 +46,32 @@ const SUBMITTER = {
   memberId: "rina",
   employee: RINA,
   availableBalance: RINA_CONTEXT.availableBalance,
-  history: RINA_CONTEXT.history,
 };
 
 /** Pengajuan baru (K-03) dan permintaan pembatalan (K-08) yang dikirim dari aplikasi karyawan */
-async function getEmployeeQueue(linkedIds: Set<string>): Promise<ApprovalRequest[]> {
+async function getEmployeeQueue(
+  linkedIds: Set<string>,
+  employeeRequests: LeaveRequestSummary[],
+): Promise<ApprovalRequest[]> {
   const [submitted, cancellations] = await Promise.all([
     getPendingSubmissions(),
     getPendingCancellations(),
   ]);
+  // Riwayat singkat per kartu: pengajuan lain yang menunggu dan keputusan tahun ini (A-03)
+  const submitterFor = (r: LeaveRequestSummary) => ({
+    ...SUBMITTER,
+    history: recentHistory(employeeRequests, r.id, r.startDate.getFullYear()),
+  });
   return Promise.all([
     ...submitted.map(async (r) =>
-      toApprovalRequest(r, SUBMITTER, await getTeamCalendar(r.startDate)),
+      toApprovalRequest(r, submitterFor(r), await getTeamCalendar(r.startDate)),
     ),
     ...cancellations
       // Yang sudah ada di data contoh antrian tidak ditampilkan dua kali
       .filter((r) => !linkedIds.has(r.id))
-      .map(async (r) => toCancellationApproval(r, SUBMITTER, await getTeamCalendar(r.startDate))),
+      .map(async (r) =>
+        toCancellationApproval(r, submitterFor(r), await getTeamCalendar(r.startDate)),
+      ),
   ]);
 }
 
@@ -131,7 +98,7 @@ export async function getApprovalQueue(): Promise<ApprovalQueue> {
     overdueAfterWorkdays: globalSettings.overdueReminderWorkdays,
     holidays: holidays.map((holiday) => holiday.date),
     teamCapacityPercent: globalSettings.teamCapacityPercent,
-    requests: [...(await getEmployeeQueue(linkedIds)), ...waiting],
+    requests: [...(await getEmployeeQueue(linkedIds, employeeRequests)), ...waiting],
   };
 }
 

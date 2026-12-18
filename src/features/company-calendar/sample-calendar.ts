@@ -16,11 +16,17 @@ const PEOPLE: [string, string, string, string][] = [
   ["sari", "Sari Dewanti", "Finance", "Finance Officer"],
 ];
 
+/** Karyawan contoh yang punya foto di `public/sample/avatars` */
+const WITH_PHOTO = new Set(["andi", "bagus", "citra", "eka", "joko", "lukman"]);
+
 export const SAMPLE_EMPLOYEES: CompanyEmployee[] = PEOPLE.map(([id, name, team, role]) => ({
   id,
   name,
   team,
   role,
+  ...(WITH_PHOTO.has(id)
+    ? { avatarSrc: `/sample/avatars/${name.toLowerCase().replace(" ", "-")}.png` }
+    : {}),
 }));
 
 /**

@@ -10,6 +10,8 @@ export type Absentee = {
   department: string;
   avatarSrc?: string;
   kind: AbsenceKind;
+  /** Label pill kalau beda dari jenisnya, misalnya "Special leave" atau "Early leave" */
+  label?: string;
   /** Keterangan waktu, misalnya "sampai 4 Des 2026" atau "Datang 10.00" */
   note: string;
 };
@@ -49,7 +51,8 @@ export type RequestType = LeaveRequestType;
 
 type ApprovalHistoryEntry = {
   label: string;
-  status: "approved" | "completed" | "rejected";
+  /** pending = pengajuan lain yang masih menunggu keputusan */
+  status: "pending" | "approved" | "completed" | "rejected";
 };
 
 /** Satu pengajuan (atau permintaan batal) yang menunggu keputusan admin */
