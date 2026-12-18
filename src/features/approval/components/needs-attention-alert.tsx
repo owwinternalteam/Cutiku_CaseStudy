@@ -1,16 +1,17 @@
 import { CircleAlert } from "lucide-react";
 import Link from "next/link";
+import { overdueMessage } from "../approval-queue";
 
 type NeedsAttentionAlertProps = {
   overdueCount: number;
-  overdueAfterDays: number;
+  overdueAfterWorkdays: number;
   href: string;
 };
 
 /** Banner gelap: ada pengajuan yang menunggu terlalu lama. Tidak tampil kalau nol. */
 export function NeedsAttentionAlert({
   overdueCount,
-  overdueAfterDays,
+  overdueAfterWorkdays,
   href,
 }: NeedsAttentionAlertProps) {
   if (overdueCount === 0) return null;
@@ -24,9 +25,10 @@ export function NeedsAttentionAlert({
           <CircleAlert className="size-4" strokeWidth={2.5} aria-hidden />
         </span>
         <p className="text-body-lg text-text-inverse font-medium">
+          {overdueMessage(overdueCount, overdueAfterWorkdays)}{" "}
           {overdueCount === 1
-            ? `1 request has been waiting more than ${overdueAfterDays} days. The employee is waiting for an answer.`
-            : `${overdueCount} requests have been waiting more than ${overdueAfterDays} days. Employees are waiting for an answer.`}
+            ? "The employee is waiting for an answer."
+            : "Employees are waiting for an answer."}
         </p>
       </div>
       <Link

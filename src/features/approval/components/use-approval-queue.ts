@@ -27,7 +27,11 @@ function decisionMessage(request: ApprovalRequest, decision: Decision): string {
 export function useApprovalQueue(data: ApprovalQueue, initialFilter: QueueFilter) {
   const [requests, setRequests] = useState(data.requests);
   const [filter, setFilter] = useState(initialFilter);
-  const ctx = { now: data.now, overdueAfterDays: data.overdueAfterDays };
+  const ctx = {
+    now: data.now,
+    overdueAfterWorkdays: data.overdueAfterWorkdays,
+    holidays: data.holidays,
+  };
   const visible = filterQueue(requests, filter, ctx);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   // Tanpa pilihan (atau pilihan hilang karena filter), kartu pertama yang dibuka

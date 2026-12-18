@@ -7,6 +7,7 @@ import {
   dateFilterLabel,
   DEFAULT_QUEUE_FILTER,
   matches,
+  type OverdueContext,
   type QueueFilter,
 } from "../approval-queue";
 import { ABSENCE_KIND_LABEL } from "../constants";
@@ -24,7 +25,7 @@ type RequestFiltersProps<F extends BaseRequestFilter> = {
   teams: string[];
   value: F;
   onChange: (value: F) => void;
-  ctx: { now: Date; overdueAfterDays: number };
+  ctx: OverdueContext;
   /** Filter ketiga: status antrian (09u) atau keputusan (14d). Nilainya dibaca dari `value[key]` */
   statusFilter: FilterDefinition;
   sortFilter: FilterDefinition;

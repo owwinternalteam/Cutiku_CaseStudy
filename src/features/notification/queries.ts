@@ -72,13 +72,6 @@ function adminSample(): Omit<AppNotification, "read">[] {
       href: "/admin/antrian",
     },
     {
-      id: "a-3",
-      kind: "approval_reminder",
-      message: "2 requests have been waiting more than 2 workdays.",
-      createdAt: minutesAgo(300),
-      href: "/admin/antrian",
-    },
-    {
       id: "a-4",
       kind: "request_submitted",
       message: "Rina Anggraini requested annual leave 17–18 Dec 2026 (2 days).",

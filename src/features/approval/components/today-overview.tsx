@@ -19,13 +19,13 @@ export function TodayOverview({ data }: { data: TodayOverviewData }) {
       />
       <NeedsAttentionAlert
         overdueCount={data.counts.overdue}
-        overdueAfterDays={data.overdueAfterDays}
+        overdueAfterWorkdays={data.overdueAfterWorkdays}
         href="/admin/antrian"
       />
       <SummaryBoard
         counts={data.counts}
         teamSize={data.teamSize}
-        overdueAfterDays={data.overdueAfterDays}
+        overdueAfterWorkdays={data.overdueAfterWorkdays}
       />
       {data.absentees.length === 0 && data.nextInQueue.length === 0 ? (
         <EmptyState
