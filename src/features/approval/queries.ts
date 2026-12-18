@@ -2,10 +2,12 @@ import {
   getPendingCancellations,
   getPendingSubmissions,
   getRequestHistory,
+  type LeaveRequestSummary,
 } from "@/features/leave-request";
 import { getCompanyCalendar } from "@/features/company-calendar";
 import { getHolidayCalendar, getLeavePolicy } from "@/features/policy";
 import { getTeamCalendar } from "@/features/team-calendar";
+import { recentHistory } from "./recent-history";
 import { SAMPLE_HISTORY } from "./sample-history";
 import { RINA, RINA_CONTEXT, SAMPLE_QUEUE } from "./sample-queue";
 import { toApprovalRequest, toCancellationApproval } from "./submitted-queue";
@@ -44,23 +46,32 @@ const SUBMITTER = {
   memberId: "rina",
   employee: RINA,
   availableBalance: RINA_CONTEXT.availableBalance,
-  history: RINA_CONTEXT.history,
 };
 
 /** Pengajuan baru (K-03) dan permintaan pembatalan (K-08) yang dikirim dari aplikasi karyawan */
-async function getEmployeeQueue(linkedIds: Set<string>): Promise<ApprovalRequest[]> {
+async function getEmployeeQueue(
+  linkedIds: Set<string>,
+  employeeRequests: LeaveRequestSummary[],
+): Promise<ApprovalRequest[]> {
   const [submitted, cancellations] = await Promise.all([
     getPendingSubmissions(),
     getPendingCancellations(),
   ]);
+  // Riwayat singkat per kartu: pengajuan lain yang menunggu dan keputusan tahun ini (A-03)
+  const submitterFor = (r: LeaveRequestSummary) => ({
+    ...SUBMITTER,
+    history: recentHistory(employeeRequests, r.id, r.startDate.getFullYear()),
+  });
   return Promise.all([
     ...submitted.map(async (r) =>
-      toApprovalRequest(r, SUBMITTER, await getTeamCalendar(r.startDate)),
+      toApprovalRequest(r, submitterFor(r), await getTeamCalendar(r.startDate)),
     ),
     ...cancellations
       // Yang sudah ada di data contoh antrian tidak ditampilkan dua kali
       .filter((r) => !linkedIds.has(r.id))
-      .map(async (r) => toCancellationApproval(r, SUBMITTER, await getTeamCalendar(r.startDate))),
+      .map(async (r) =>
+        toCancellationApproval(r, submitterFor(r), await getTeamCalendar(r.startDate)),
+      ),
   ]);
 }
 
@@ -87,7 +98,7 @@ export async function getApprovalQueue(): Promise<ApprovalQueue> {
     overdueAfterWorkdays: globalSettings.overdueReminderWorkdays,
     holidays: holidays.map((holiday) => holiday.date),
     teamCapacityPercent: globalSettings.teamCapacityPercent,
-    requests: [...(await getEmployeeQueue(linkedIds)), ...waiting],
+    requests: [...(await getEmployeeQueue(linkedIds, employeeRequests)), ...waiting],
   };
 }
 

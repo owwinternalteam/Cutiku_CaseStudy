@@ -7,8 +7,18 @@ import { ImpactBoxes } from "./impact-boxes";
 
 const JOINED = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
 
-const STATUS_TONE = { approved: "approved", completed: "completed", rejected: "overdue" } as const;
-const STATUS_LABEL = { approved: "Approved", completed: "Completed", rejected: "Rejected" };
+const STATUS_TONE = {
+  pending: "pending",
+  approved: "approved",
+  completed: "completed",
+  rejected: "overdue",
+} as const;
+const STATUS_LABEL = {
+  pending: "Pending",
+  approved: "Approved",
+  completed: "Completed",
+  rejected: "Rejected",
+};
 
 type RequestCardProps = {
   request: ApprovalRequest;
